@@ -44,13 +44,13 @@ To establish a triangulated requirements baseline, the qualitative sample consis
 The primary player target group is defined as \textbf{Tier 2: high-ELO and semi-professional players}. This group is selected because it combines high competitive pressure and advanced game knowledge with more realistic accessibility for interviews and prototype testing than fully professional Tier 1 players. 
 
 \begin{itemize}
-    \item \textbf{Target Player Groups and Stratification:} Participants are categorized into three distinct tiers based on their standing within the official LoL competitive ladder, which comprises the ranks of \textit{Iron, Bronze, Silver, Gold, Platinum, Emerald, Diamond, Master, Grandmaster,} and \textit{Challenger} \autocite{gong2020league}. The stratification is not intended to give all tiers equal authority over the final requirements. Instead, requirements are weighted according to their relevance for the Tier 2 target context:
+    \item \textbf{Target Player Groups and Stratification:} Participants are categorized into three distinct tiers based on their standing within the official LoL competitive ladder, which comprises the ranks of \textit{Iron, Bronze, Silver, Gold, Platinum, Emerald, Diamond, Master, Grandmaster,} and \textit{Challenger} \autocite{riotgames_lol}. The stratification is not intended to give all tiers equal authority over the final requirements. Instead, requirements are weighted according to their relevance for the Tier 2 target context:
     \begin{enumerate}
         \item \textbf{Professional Athletes (Tier 1):} Competitors currently active in premier professional leagues such as the \textit{LEC} (EMEA), \textit{LCS} (North America), or the \textit{Prime League Pro Division} (DACH). While players in this tier are almost exclusively ranked in \textit{Challenger}, they are defined by their professional status and contractual obligations. Tier 1 perspectives are used only for contextual orientation where available, but Tier 1 requirements are not inferred from lower-tier participants. \textit{Note: Recruiting within this tier represents a significant methodological challenge due to restricted schedules and strict contracts.}
-        
-        \item \textbf{High-ELO / Semi-Professional Players (Tier 2):} Highly skilled individuals positioned at the apex of the regional ladder. This group encompasses players in the \textbf{Diamond, Master, Grandmaster,} and \textbf{Challenger} tiers who are not currently active in Tier 1 leagues. These ranks represent the primary target population of the thesis, where the demand for flow-maintenance and the cost of interruptions are expected to be high while access for empirical work remains feasible \autocite{gong2020league}.
-        
-        \item \textbf{Casual and Intermediate Gamers (Tier 3):} Enthusiasts playing for recreation or amateur-level competition. This group covers the vast majority of the player distribution and includes all individuals ranked from \textbf{Iron, Bronze, Silver, Gold, Platinum,} through to \textbf{Emerald} \autocite{gong2020league}. Tier 3 participants are not used to infer the needs of Tier 1 or Tier 2 players. Their role is strictly to reveal accessibility issues, general usability expectations, and contrasts between casual and advanced competitive play.
+
+        \item \textbf{High-ELO / Semi-Professional Players (Tier 2):} Highly skilled individuals positioned at the apex of the regional ladder. This group encompasses players in the \textbf{Diamond, Master, Grandmaster,} and \textbf{Challenger} tiers who are not currently active in Tier 1 leagues. These ranks represent the primary target population of the thesis, where the demand for flow-maintenance and the cost of interruptions are expected to be high while access for empirical work remains feasible.
+
+        \item \textbf{Casual and Intermediate Gamers (Tier 3):} Enthusiasts playing for recreation or amateur-level competition. This group covers the vast majority of the player distribution and includes all individuals ranked from \textbf{Iron, Bronze, Silver, Gold, Platinum,} through to \textbf{Emerald}. Tier 3 participants are not used to infer the needs of Tier 1 or Tier 2 players. Their role is strictly to reveal accessibility issues, general usability expectations, and contrasts between casual and advanced competitive play.
     \end{enumerate}
 
     \item \textbf{Selection Criteria:} Inclusion and exclusion criteria are defined separately for each cohort to make participant selection transparent and comparable across groups:
@@ -115,6 +115,82 @@ The software facilitates the iterative transition between data collection and an
     \item \textbf{Selective Coding:} A central core category, such as \enquote{User-Centric Requirements for Physio-Adaptive Flow Support,} is identified. This category integrates the previously identified inhibitors and facilitators to explain the overarching conditions under which an e-sports athlete accepts or rejects autonomous system interventions. By centering the analysis on these requirements, the qualitative strand provides a direct blueprint for the technical implementation in the subsequent phase.
 \end{itemize}
 
+\subsection{Derived Requirements AF-01 to AF-10}
+
+The selective coding produced ten adaptive-system requirements (AF-01 to AF-10), summarized in Table~\ref{tab:af_requirements}. The table shows each requirement's type, target perspective, a short formulation, and its relative priority in the interview material.
+
+\begin{table}[htbp]
+    \centering
+    \scriptsize
+    \caption{Requirements AF-01 to AF-10 derived from the interviews.}
+    \renewcommand{\arraystretch}{1.4}
+    \begin{tabularx}{\linewidth}{|l|l|X|l|}
+        \hline
+        \rowcolor{black}
+        \textbf{\color{white} ID} & \textbf{\color{white} Type} & \textbf{\color{white} Requirement} & \textbf{\color{white} Priority} \\
+        \hline
+        AF-01 & Functional & Pre-game flow readiness: measure or let the player enter energy, focus, and residual frustration before the first match and output an adapted warm-up recommendation. & Medium \\
+        \hline
+        AF-02 & Functional & Context-based disturbance reduction: automatically filter or mute phone notifications, Discord alerts, and second-monitor notifications during high concentration. & Medium \\
+        \hline
+        AF-03 & Functional & Multimodal state sensing: fuse webcam-based facial cues with ECG/HRV; chest belt as optional reference. & High \\
+        \hline
+        AF-04 & Functional & Communication-safe real-time intervention: deliver interventions only at non-critical moments or at the screen edge. & Medium \\
+        \hline
+        AF-05 & Functional & Post-game flow timeline: generate a match timeline marking flow, frustration, and neutral phases linked to kills, deaths, objectives, and teamfights. & High \\
+        \hline
+        AF-06 & Functional & Replay integration and reflection prompts: jump from timeline markers to replay positions and provide reflection prompts. & Medium \\
+        \hline
+        AF-07 & Functional & Personalization and learning: learn player- and role-specific thresholds for flow and frustration. & Low \\
+        \hline
+        AF-08 & Non-functional & Privacy and transparency: process data locally or transparently, show what is stored, and allow deletion. & High \\
+        \hline
+        AF-09 & Functional & Tilt detection and break recommendation: recognize tilt indicators and recommend a break after a match. & Medium \\
+        \hline
+        AF-10 & Functional & Team-mode detection: distinguish SoloQ from team/Flex play to shape interventions and post-game analysis. & Low \\
+        \hline
+    \end{tabularx}
+    \label{tab:af_requirements}
+\end{table}
+
+\subsubsection{How the requirements were selected}
+
+Each requirement in Table~\ref{tab:af_requirements} was selected because it is supported by multiple player codes \emph{and} by at least one aligned expert requirement (EF-01 to EF-10). High-priority requirements are those that emerged repeatedly across player interviews and were strongly endorsed by experts as technically or ethically feasible. Medium- and low-priority requirements are still included because they represent distinct design concerns (preparation, real-time protection, personalization, team play) that shape the overall architecture, even if they are not fully implemented in the first prototype.
+
+\subsubsection{Representative evidence from the interviews}
+
+The following power quotes illustrate how the requirements are grounded in the interview material. They are not exhaustive but capture the most direct statements linking a participant need to a system requirement. Player quotes are reproduced in the original German to preserve nuance; expert quotes are reproduced in the language of the respective interview.
+
+\paragraph{AF-01 Pre-game readiness.}
+A high-ELO player described his team's warm-up routine: \begin{quote}Wir versuchen meistens ne Stunde vor dem Match zusammenzukommen und ein paar Spiele zusammen zu spielen, ob das jetzt geranked ist oder andere Spielmodi, Hauptsache ein bisschen die H\"ande sozusagen warm machen.\end{quote} Another player linked self-imposed session limits to climbing: \begin{quote}Ich habe, als ich von 300 LP auf die 700 hochgegangen bin \dots{} das war \"uber Wochen, wo ich konstant mir eine selbstauferlegte Regel gemacht habe, n\"amlich spiele ich maximal 3 Runden am Tag \dots{} sobald ich verliere, mache ich mindestens 3 Stunden Pause.\end{quote}
+
+\paragraph{AF-02 Disturbance reduction.}
+One player explicitly wished for automatic notification muting: \begin{quote}wenn das System dann automatisch, wenn ich im Flowzustand bin, sozusagen alle Benachrichtigungen stumm schaltet, vielleicht die Beleuchtung in meinem Zimmer anpasst, dass die halt auf die Augen angepasst ist, dann w\"ar das \dots{} gut.\end{quote} Another player named digital distractions as a frequent flow breaker: \begin{quote}Das ist also h\"aufig irgendwelche Nachrichten, ob es jetzt am Handy ist oder per Discord, wenn irgendwas reintrudelt. Das zieht einen nat\"urlich raus.\end{quote}
+
+\paragraph{AF-03 Multimodal sensing.}
+Players preferred the webcam as the least invasive sensor: \begin{quote}Von den Dingen wahrscheinlich die Kamera einfach nur, weil die am allerwenigsten invasiv ist.\end{quote} Another explained why wearables can feel intrusive during play: \begin{quote}Tats\"achlich eher die Webcam, weil ich trag zwar Uhren, aber beim Zocken geht das f\"ur mich gar nicht. \dots{} das ist immer ein st\"orender Faktor.\end{quote}
+
+\paragraph{AF-04 Communication-safe intervention.}
+One player was skeptical about real-time overlays: \begin{quote}Ich glaube, das k\"onnte mich ablenken, wenn ich diese Information \dots{} w\"ahrend des Spielens bekommen w\"urde, ich glaub das w\"urde mich ein bisschen ablenken.\end{quote} Another argued for recording and reflection instead: \begin{quote}Wenn ich in den Flow-Zustand reinkomme, dann komme ich ja direkt wieder raus, je nachdem, wie die gemacht wird. Und deshalb glaube ich, es w\"are smarter, das so zu machen, dass es aufzeichnet, was passiert ist \dots{} Und dann kann man sich das r\"uckbilden.\end{quote}
+
+\paragraph{AF-05 Post-game timeline.}
+A player valued being able to map flow phases to game events: \begin{quote}Spielanalysen, dass ich dann quasi zeitm\"a\ss{}ig gucken k\"onnte: Hey, wann in dem Spiel hat das bei mir eingesetzt? Wann hat das aufgeh\"ort? Welche Faktoren im Spiel oder au\ss{}erhalb k\"onnten vielleicht dazu gef\"uhrt haben, dass ich dann f\"ur mich selber einfach eine bessere Umgebung schaffen kann?\end{quote}
+
+\paragraph{AF-06 Replay integration.}
+A player compared the idea to existing replay-analysis tools: \begin{quote}Das finde ich deutlich besser. Also, wir haben ja bereits einzelne Programme, die dein Spiel aufnehmen und versuchen dann zu erkennen: Ja, hier hast du Fehler gemacht, hier ist es gut gemacht. \dots{} Hinter also kommt vom Gedanken her sehr, sehr gut und sehr, sehr hilfreich.\end{quote}
+
+\paragraph{AF-07 Personalization.}
+A player emphasized role-specific routines: \begin{quote}Ich habe das Gef\"uhl, ich brauche die Routine auf der Rolle, damit ich dann auch dort reinkommen kann.\end{quote} He also noted that unfamiliar champions break flow: \begin{quote}Wenn ich irgendwas blind neu spiele, komme ich auch nicht sofort in den Flow-Zustand rein.\end{quote}
+
+\paragraph{AF-08 Privacy and transparency.}
+One player expressed discomfort with camera access: \begin{quote}Und es ist ein Programm, das dich aufnimmt, das Zugriff auf deine Kamera hat. Das ist nat\"urlich dann auch ein bisschen ungewohnt und auch finde ich kein gutes Gef\"uhl zu wissen, dass da permanent Aufnahmen von dir gemacht werden.\end{quote} Another asked directly about data handling: \begin{quote}Ich denke, das kommt sehr darauf an, wie die Datenverarbeitung und Weitergabe halt ist \dots{}\end{quote} (the interviewer confirmed local storage).
+
+\paragraph{AF-09 Tilt detection and break recommendation.}
+A player described his self-imposed break rule: \begin{quote}Ich habe, als ich von 300 LP auf die 700 hochgegangen bin \dots{} sobald ich verliere, mache ich mindestens 3 Stunden Pause.\end{quote} Another described using short physical breaks as mental resets: \begin{quote}wenn ich zum Beispiel gerade gestorben bin im Spiel und merke, dass ich unkonzentriert bin, dann steh ich einfach auch manchmal kurz auf \dots{} Das hilft mir dann ein bisschen, so ein Mental Reset zu machen.\end{quote}
+
+\paragraph{AF-10 Team-mode detection.}
+One player found team play easier to enter flow in: \begin{quote}am einfachsten komm ich, wenn ich zum Beispiel mit meinem Team einfach so spiele. Also einfach aus Spa\ss{}, so diese 5 Leute, einfach Flex, fertig ist.\end{quote} Another noted that team-wide notifications could be disruptive: \begin{quote}Ich glaube, f\"ur wenn Teammitglieder 'ne Nachricht bekommen, dann k\"onnte es potenziell einfach auch st\"orend sein. Ich denke, man merkt das sehr viel, auch wenn 'n Mitstreiter gerade in so einem Zustand ist, dass er da komplett drinne ist.\end{quote}
+
 \subsection{Implemention: Computational Experimentation}
 
 \subsubsection{Secondary Data Sources}
@@ -124,7 +200,7 @@ Rather than collecting primary physiological data for model training, this thesi
     \begin{itemize}
         \item \textbf{Selection Rationale:} BIRAFFE2 was selected because it captures affective responses in a gaming context and therefore provides high relevance for the gaming-oriented model-development track. Its main advantage is its \textbf{multimodal scope}: physiological signals are synchronized with gamepad telemetry and \textbf{video-based facial expressions}. This makes it possible to examine internal physiological patterns alongside external behavioral and visual indicators of player state.
 
-        \item \textbf{Dataset Context and Available Modalities:} Participants completed affective gaming tasks, such as a \textit{Space Invaders} clone, while multiple synchronized data streams were recorded. The available BIRAFFE2 data includes physiological signals (\textbf{EEG, ECG, and EDA}), visual and behavioral data (\textbf{webcam-based facial recordings/photos} and \textbf{full gameplay screencasts}), and physical interaction metrics (\textbf{gamepad telemetry}).
+        \item \textbf{Dataset Context and Available Modalities:} Participants completed several affective mini-games (e.g., \textit{Room of the Ghosts}, \textit{Jump!}, and \textit{Labyrinth}) while multiple synchronized data streams were recorded. The available BIRAFFE2 data includes physiological signals (\textbf{EEG, ECG, and EDA}), visual and behavioral data (\textbf{webcam-based facial recordings/photos} and \textbf{full gameplay screencasts}), and physical interaction metrics (\textbf{gamepad telemetry}).
 
         In the comparative model-development strategy, BIRAFFE2 is treated as the basic dataset because it contains both the shared physiological modalities and the additional webcam-based facial data. The BIRAFFE2-derived models therefore define the full multimodal benchmark as well as the ECG--webcam deployment-oriented prototype path. For cross-dataset comparison, however, the physiological feature space remains limited to \textbf{EEG, ECG, and EDA}, since these modalities also exist in the Irshad et al. / PhySF dataset.
 
@@ -143,7 +219,7 @@ Rather than collecting primary physiological data for model training, this thesi
     \begin{itemize}
         \item \textbf{Selection Rationale:} The Irshad et al. / PhySF dataset was selected because it was specifically curated for flow recognition with consumer-grade and research-grade wearable sensors. It therefore complements BIRAFFE2 by providing a flow-focused physiological benchmark and by reflecting the type of non-invasive sensing that is relevant for home, training, or facility-based e-sports settings.
 
-        \item \textbf{Dataset Context and Available Modalities:} The PhySF dataset used by Irshad et al. was collected during work-related tasks and is used for binary flow recognition rather than for modeling boredom, flow, and stress as three separate target states. Participants first completed a baseline recording and then performed mathematical and reading tasks while multimodal physiological signals were recorded. The dataset combines three hardware devices: an \textbf{EMOTIV Insight} headset for EEG, an \textbf{Empatica} wristband for PPG, infrared thermopile skin temperature, and EDA, and a \textbf{Biosignalsplux RespiBAN} chest wearable for respiration, EOG, ECG, and EMG \autocite{irshad2023wearable}. Importantly, this dataset does \textbf{not} contain webcam images or facial video data; it contributes strictly wearable physiological signals to this thesis \autocite{irshad2023wearable}.
+        \item \textbf{Dataset Context and Available Modalities:} The PhySF dataset used by Irshad et al. was collected during work-related tasks and is used for binary flow recognition rather than for modeling boredom, flow, and stress as three separate target states. Participants first completed a baseline recording and then performed mathematical and reading tasks while multimodal physiological signals were recorded. The dataset combines three hardware devices: an \textbf{Emotiv Epoc X} headset for EEG, an \textbf{Empatica} wristband for PPG, infrared thermopile skin temperature, and EDA, and a \textbf{Biosignalsplux RespiBAN} chest wearable for respiration, EOG, ECG, and EMG \autocite{irshad2023wearable}. Importantly, this dataset does \textbf{not} contain webcam images or facial video data; it contributes strictly wearable physiological signals to this thesis \autocite{irshad2023wearable}.
         
         \item \textbf{Ground Truth Strategy:} The ground truth in the Irshad et al. dataset is not based on the \textit{Flow Short Scale (FSS)} and is not collected through continuous in-task self-reporting, because such interruptions would disturb the target state. Instead, task recordings are retrospectively segmented using participants' post-task self-reports. After each task, participants indicated whether they had experienced flow and, if so, in which third of the task the flow episode occurred \autocite{irshad2023wearable}. Physiological windows from the reported flow interval are labeled as \textit{flow}, whereas the remaining task windows and recordings without reported flow are labeled as \textit{non-flow}. This produces temporally localized binary labels for flow/no-flow classification rather than continuous questionnaire scores \autocite{irshad2023wearable}.
     \end{itemize}
@@ -165,7 +241,7 @@ The development and optimization of the supervised learning pipeline are impleme
 
 The model-development process explicitly distinguishes between dataset-specific full and deployment-oriented configurations to separate offline benchmarking from practical runtime capabilities. The full benchmark tracks use the overlapping physiological modalities \textbf{EEG, ECG, and EDA} in both datasets; webcam-based affect features are added only for BIRAFFE2. The deployment-oriented tracks use the signals that can inform the planned prototype path: \textbf{ECG only} for both BIRAFFE2 and Irshad/PhySF, because the live app performs real-time inference exclusively from ECG-derived HRV features. Webcam recordings are retained in the app for post-hoc reflection but are not used as online classification input. Additional modalities available in the source datasets (e.g., gamepad telemetry in BIRAFFE2; Respiration, EOG, and EMG in the Irshad dataset) are excluded because they are either structurally incompatible with LoL's mouse-and-keyboard setting or highly susceptible to movement and voice-chat artifacts in e-sports.
 
-Figure~\ref{fig:classification_pipeline} summarizes the complete classification workflow from the two secondary datasets to real-time flow/non-flow prediction. It makes the dataset-specific deployment paths explicit: BIRAFFE2 can feed the ECG--webcam prototype model, whereas the Irshad et al. / PhySF dataset can only feed an ECG-only deployment baseline because it contains no webcam recordings.
+Figure~\ref{fig:classification_pipeline} summarizes the complete classification workflow from the two secondary datasets to real-time flow/non-flow prediction. It makes the dataset-specific deployment paths explicit: BIRAFFE2 supports both full-multimodal benchmarking and the ECG-only deployment path, whereas the Irshad et al. / PhySF dataset can only feed an ECG-only deployment baseline because it contains no webcam recordings. In the final live app, webcam video is recorded for post-hoc reflection but is not used for online classification.
 
 \begin{figure}[htbp]
     \centering
@@ -199,7 +275,7 @@ Figure~\ref{fig:classification_pipeline} summarizes the complete classification 
         % --- ROW 4 (Deployment Path) ---
         % Selection drops below Training, continuing the flow
         \node[process, below=of training] (selection) {Model Selection\\Accuracy, F1, Latency};
-        \node[model, right=of selection] (deploy_b) {BIRAFFE2 Prototype Model\\ECG + Webcam Only};
+        \node[model, right=of selection] (deploy_b) {BIRAFFE2 Prototype Model\\ECG Only (Webcam Recorded)};
         \node[process, right=of deploy_b] (prediction) {Real-Time Prediction\\Flow / Non-Flow};
 
         % --- ROW 5 ---
@@ -271,7 +347,7 @@ The extracted features are categorized into three domains:
 \begin{itemize}
     \item \textbf{Statistical Features (Arousal Baseline):} These provide a baseline measure of physiological arousal and capture sudden shifts in engagement. For example, sudden shifts in Mean Heart Rate (ECG) represent acute stress responses to in-game events, while stable Neutral affect probabilities (Webcam) establish an immersion baseline.
     
-    \item \textbf{Frequency-Domain / Temporal Features (Balance and Immersion):} For HRV, this includes Low Frequency (LF) power, High Frequency (HF) power, and the LF/HF ratio to capture the complex autonomic dual-branch co-activation patterns that characterize physiological flexibility during flow \autocite{uechtritz2026neurophysiological}. For the full multimodal benchmark, EEG power ratios (Alpha/Theta) are included to characterize the depth of cognitive immersion \autocite{katahira2018eeg}, while EDA contributes frequency-domain descriptors of arousal dynamics. In the final live evaluation, this is restricted to the ECG and Webcam temporal features (e.g., fixation durations).
+    \item \textbf{Frequency-Domain / Temporal Features (Balance and Immersion):} For HRV, this includes Low Frequency (LF) power, High Frequency (HF) power, and the LF/HF ratio to capture the autonomic dual-branch co-activation patterns that characterize physiological flexibility during flow \autocite{uechtritz2026neurophysiological}. For the full multimodal benchmark, EEG power ratios (Alpha/Theta) are included to characterize the depth of cognitive immersion \autocite{katahira2018eeg}, while EDA contributes frequency-domain descriptors of arousal dynamics. In the final live evaluation, this is restricted to the ECG and Webcam temporal features (e.g., fixation durations).
     
     \item \textbf{Non-linear Features (Signal Complexity):} Measures such as Sample Entropy quantify the complexity and regularity of the signals. In flow states, physiological signals often exhibit more \enquote{efficient} regularity, whereas the chaotic patterns seen in states of high anxiety or \enquote{tilt} result in higher entropy values.
 \end{itemize}
@@ -295,7 +371,7 @@ To map the complex dynamics of the "Flow Channel," this research additionally ev
     \item \textbf{Multi-Layer Perceptron (MLP):} Included to model \textbf{non-linear sensor fusion}. The MLP maps the interactions between disparate data sources—for example, evaluating if a specific decrease in heart rate variability interacting with a simultaneous increase in "Neutral" facial affect probabilities outperforms linear baseline models.
 \end{itemize}
 
-The final model selection is determined by an empirical comparison of accuracy, F1-score, precision, recall, and \textit{inference latency} across both the full multimodal and deployment-aligned configurations. The full multimodal models provide a comparative benchmark, while the model selected for the prototype must remain compatible with the deployment-aligned ECG--webcam feature space and real-time latency constraints.
+The final model selection is determined by an empirical comparison of accuracy, F1-score, precision, recall, and \textit{inference latency} across both the full multimodal and deployment-aligned configurations. The full multimodal models provide a comparative benchmark, while the models selected for the live prototype must remain compatible with the ECG-only deployment feature space and real-time latency constraints.
 \end{itemize}
 
 \subsection{Research Environment: LoL}
@@ -321,7 +397,7 @@ Because the League of Legends game client is a closed system and real-time flow 
 
     \item \textbf{Replay Integration and Reflection Prompts (AF-06):} The app scans the League of Legends replay folder (\texttt{.rofl} files), links replays to recorded sessions by timestamp, and offers reflection prompts such as jumping to the replay segment where flow dropped after a death or objective loss.
 
-    \item \textbf{Future-Proof Context-Aware Intervention Layer:} Although the current prototype does not autonomously suppress notifications, attenuate audio, or trigger peripheral cues during gameplay, the architecture retains hooks for these interventions. Once real-time prediction accuracy and trust are validated, the same state signal can be used to gate external distractions in a future iteration, preserving player agency through manual override and configurable thresholds.
+    \item \textbf{Context-Aware Intervention Layer:} Notification suppression and adaptive volume attenuation are already implemented in the app but disabled by default. The architecture applies them only when the user explicitly enables them and the flow label is \textit{flow}, preserving player agency through manual override and configurable thresholds. Peripheral light cues are not implemented and remain a future option.
 \end{enumerate}
 
 
@@ -331,7 +407,7 @@ Following the model-development phase, the implementation of the physio-adaptive
 
 \begin{itemize}
     \item \textbf{Input Layer:} A single real-time data stream—\textbf{ECG-derived HRV metrics} from the Polar H10 chest belt—is continuously acquired and segmented into 60-second sliding windows with a 30-second step size. Webcam video is recorded in the background for post-hoc review, but it is \textit{not} fed into the online classifier. This restriction keeps the runtime feature space identical to the best-performing offline ECG-only configurations and avoids introducing webcam-related latency or privacy exposure during live play.
-    \item \textbf{Inference Layer:} An ensemble of five pre-trained ECG-only classifiers (three from BIRAFFE2, one from Irshad/PhySF, one deep-learning MLP) predicts flow versus non-flow states for each window. A hard majority vote across the ensemble produces the final label. Each model can be toggled in the settings, but an odd number must remain enabled to guarantee a majority.
+    \item \textbf{Inference Layer:} An ensemble of up to eleven pre-trained ECG-only classifiers predicts flow versus non-flow states for each window. A hard majority vote across the enabled models produces the final label, with probability-based tie-breaking if needed. Each model can be toggled in the settings, but an odd number must remain enabled to guarantee a majority.
     \item \textbf{Adaptation Layer:} This layer translates the inferred state into post-game reflection outputs rather than autonomous in-game adaptations. It generates the flow timeline, tilt/break recommendation, and replay-linked reflection prompts. The rules are derived from the qualitative requirements (AF-05, AF-06, AF-09), ensuring that the feedback is contextually meaningful for e-sports athletes.
     \item \textbf{Safety and Override Mechanism:} To preserve user agency, the system includes manual session and match controls, configurable classifier toggles, storage-path overrides, and per-session data deletion.
 \end{itemize}

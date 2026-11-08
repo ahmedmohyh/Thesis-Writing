@@ -9,7 +9,7 @@ The implementation is divided into two connected artifacts: a \textbf{research p
 Two secondary datasets are used for model development:
 
 \begin{itemize}
-    \item \textbf{BIRAFFE2} \autocite{kutt2022biraffe2}: 102 subjects playing an affective game while ECG, EDA, EEG, and webcam footage are recorded. The flow label is derived from the Game Experience Questionnaire (GEQ) Core Module, specifically the five-item GEQ-R 2018 Flow subscale \autocite{ijsselsteijn2013game}. The 2018 revised scoring is preferred over the 2013 version because it removes cross-loading items and is the current best practice.
+    \item \textbf{BIRAFFE2} \autocite{kutt2022biraffe2}: 102 subjects playing three affective mini-games (\textit{Room of the Ghosts}, \textit{Jump!}, \textit{Labyrinth}) while ECG, EDA, EEG, and webcam footage are recorded. The flow label is derived from the Game Experience Questionnaire (GEQ) Core Module, specifically the five-item GEQ-R 2018 Flow subscale \autocite{ijsselsteijn2013game}. The 2018 revised scoring is preferred over the 2013 version because it removes cross-loading items and is the current best practice.
     \item \textbf{Irshad/PhySF} \autocite{irshad2023wearable}: 25 subjects performing work-like tasks while ECG, EDA, and EEG are recorded. Flow labels are binary and come from retrospective self-reports about in which third of the task flow occurred.
 \end{itemize}
 
@@ -27,7 +27,7 @@ Several labeling strategies are compared to understand how much the apparent pre
 
 \subsubsection{Preprocessing and Windowing}
 
-ECG is cleaned with NeuroKit2 \autocite{makowski2021neurokit2} and converted to R-R intervals. From these intervals, HRV features are computed in 60-second sliding windows with a 30-second step (50\% overlap). This windowing matches the best offline setup and is reproduced in the live app. EDA and EEG features are extracted for offline multimodal benchmarks but are not deployed live. Z-standardisation is applied per cross-validation fold, and an optional IQR outlier handler is evaluated.
+ECG is cleaned with NeuroKit2 \autocite{makowski2021neurokit2} and converted to R-R intervals. From these intervals, HRV features are computed in 60-second sliding windows with a 30-second step (50\% overlap). This 60-second window size is chosen as a deployment-oriented compromise between the longer epochs used in prior lab studies such as \textcite{9296229} and the real-time latency required during competitive play; the same windowing is reproduced in the live app. EDA and EEG features are extracted for offline multimodal benchmarks but are not deployed live. Z-standardisation is applied per cross-validation fold, and an optional IQR outlier handler is evaluated.
 
 \subsection{Research Pipeline: Feature Extraction}
 
@@ -133,7 +133,7 @@ The webcam records an MP4 file per session using OpenCV with an \texttt{avc1} co
 
 \subsubsection{Exported Model Ensemble}
 
-The app loads five ECG-only models exported from the research pipeline:
+The app loads eleven ECG-only model bundles exported from the research pipeline, listed in Table~\ref{tab:app_models}. Users may toggle individual models in the settings dialog; the dialog enforces an odd number of enabled models so the hard-majority vote always yields a decision. By default all eleven bundles are active.
 
 \begin{table}[htbp]
     \centering
@@ -150,12 +150,18 @@ The app loads five ECG-only models exported from the research pipeline:
         \texttt{biraffe2\_rf.joblib} & BIRAFFE2 baseline-corrected & classical & 0.725 & Robust ensemble member \\
         \texttt{irshad\_rf.joblib} & Irshad/PhySF ECG-only & classical & 0.692 & Cross-dataset validation \\
         \texttt{biraffe2\_mlp.joblib} & BIRAFFE2 baseline-corrected & deep & 0.730 & Exported as weight/scaler dict \\
+        \texttt{biraffe2\_lr.joblib} & BIRAFFE2 baseline-corrected & classical & -- & Linear baseline \\
+        \texttt{biraffe2\_xgb.joblib} & BIRAFFE2 baseline-corrected & classical & -- & Gradient boosting; disabled in deployed build if native DLL missing \\
+        \texttt{biraffe2\_lstm.joblib} & BIRAFFE2 baseline-corrected & deep & -- & Sequential model \\
+        \texttt{biraffe2\_cnn.joblib} & BIRAFFE2 baseline-corrected & deep & -- & 1-D CNN on feature vector \\
+        \texttt{irshad\_lr.joblib} & Irshad/PhySF ECG-only & classical & -- & Cross-dataset linear perspective \\
+        \texttt{irshad\_mlp.joblib} & Irshad/PhySF ECG-only & deep & -- & Cross-dataset neural network \\
         \hline
     \end{tabularx}
     \label{tab:app_models}
 \end{table}
 
-The AUC values in Table~\ref{tab:app_models} come from the best offline configurations used for export and represent the intended ensemble composition. During live use, each model classifies the current 60-second window, and the ensemble label is the hard majority vote. With five binary classifiers, a majority is always guaranteed when an odd number of models is enabled.
+The AUC values in Table~\ref{tab:app_models} come from the best offline configurations used for export and represent the intended ensemble composition. During live use, each model classifies the current 60-second window, and the ensemble label is the hard majority vote. If the vote is tied, the ensemble breaks the tie using the mean predicted probability of flow among the models that voted for each label. The settings dialog rejects an even number of enabled models because a tie would then be possible.
 
 \subsubsection{Feature Extraction at Runtime}
 
@@ -175,24 +181,64 @@ During a match, the app polls the \textbf{Riot Games Live Client Data API} (\url
 
 \subsection{Live App: Adaptation Layer}
 
-The current adaptation layer is entirely post-game:
+The adaptation layer ships two groups of measures. Reflection features are enabled by default; real-time interventions are implemented but disabled by default and can be toggled in the settings dialog.
 
+\textbf{Post-game reflection (enabled by default):}
 \begin{itemize}
     \item \textbf{Flow timeline:} a per-window flow/non-flow trajectory is drawn together with event markers (green for self kills, red for self deaths, blue for objectives).
     \item \textbf{Match summary:} a rule-based analyzer computes the percentage of flow windows, the early-game versus late-game trend, and the correlation between deaths and no-flow windows. It outputs one of four recommendations: Continue, ShortBreak, LongBreak, or WarmUp.
     \item \textbf{Replay linking:} the app scans \texttt{\%USERPROFILE\%/Documents/League of Legends/Replays}, reads the \texttt{.rofl} metadata header, and links replays to recorded sessions by timestamp. A reflection prompt can direct the player to the replay segment around a detected no-flow/death event.
 \end{itemize}
 
+\textbf{Real-time interventions (disabled by default):}
+\begin{itemize}
+    \item \textbf{Notification muting:} when the flow label is \textit{flow} and the feature is enabled, the app writes a registry value to disable Windows toast notifications; the original value is restored when flow ends or the session stops.
+    \item \textbf{Adaptive volume attenuation:} when the flow label is \textit{flow} and the feature is enabled, the app lowers the Windows master volume to a configurable level (default 30\%) and restores it afterwards.
+    \item \textbf{Screen-edge status box:} a small always-on-top window shows the latest flow prediction and sensor/game status. It is a normal window, so it cannot overlay exclusive-fullscreen games unless LoL runs in borderless or windowed mode or the box is placed on a secondary monitor.
+\end{itemize}
+
+Listing~\ref{lst:intervention_manager} shows the core logic that enters and leaves the flow state and applies or restores the two interventions.
+
+\begin{lstlisting}[language=Python, caption={Excerpt from \texttt{interventions.py}: applying and restoring interventions on flow transitions.}, label={lst:intervention_manager}]
+def on_prediction(self, prediction_dict: dict) -> None:
+    if not self._session_active:
+        return
+    if not (self.settings.notification_muting_enabled
+            or self.settings.adaptive_cues_enabled):
+        return
+    label = prediction_dict.get("ensemble_label", 0)
+    if label == 1 and not self._flow_active:
+        self._enter_flow()
+    elif label == 0 and self._flow_active:
+        self._exit_flow()
+
+def _enter_flow(self) -> None:
+    self._flow_active = True
+    if self.settings.adaptive_cues_enabled:
+        self._original_volume = self._volume.get_volume()
+        target = max(0.0, min(1.0,
+            self.settings.adaptive_volume_percent / 100.0))
+        self._volume.set_volume(target)
+    if self.settings.notification_muting_enabled:
+        self._notifications.mute()
+
+def _exit_flow(self) -> None:
+    self._flow_active = False
+    self._restore_all()
+\end{lstlisting}
+
 \subsection{Live App: Persistence and Privacy}
 
-All data remain on the local machine. The SQLite database stores sessions, matches, predictions, game events, and sensor events. ECG is written as gzipped CSV, the webcam as MP4, and logs as text files. The user can choose storage paths in the Settings dialog and delete individual sessions from the dashboard.
+The app stores all data on the PC that runs it; no cloud service or external upload is used. The SQLite database stores sessions, matches, predictions, game events, and sensor events. ECG is written as gzipped CSV, the webcam as MP4, and logs as text files. The user can choose storage paths in the Settings dialog and delete individual sessions from the dashboard; a \textit{Delete all local data} button removes ECG, webcam, log, and database files after confirmation.
+
+For the supervised lab pilot described in Chapter~\ref{chap:evaluation}, the same local-first app is run on a university lab PC, and the resulting pseudonymised ECG and webcam recordings are retained on that lab PC for research validation. This is a deliberate deviation from the final-product vision (where data stay on the player's own machine) and is documented in the approved ethics application. End-user deployments outside the study always keep all data on the player's PC.
 
 \subsection{Deployment}
 
 The app is built with:
 
 \begin{itemize}
-    \item \texttt{scripts/export\_models.py} trains and exports the five model bundles from the research pipeline.
+    \item \texttt{scripts/export\_models.py} trains and exports the eleven model bundles from the research pipeline.
     \item \texttt{scripts/build\_app.py} runs PyInstaller to produce a single-folder or one-file distribution.
     \item \texttt{scripts/installer.iss} is an Inno Setup script that creates \texttt{FlowLoL\_Setup.exe} for lab PCs.
 \end{itemize}
@@ -201,4 +247,4 @@ The installed app stores user data under \texttt{\%LOCALAPPDATA\%/FlowLoL/Data} 
 
 \subsection{Summary}
 
-The implementation connects an offline research pipeline with a live Windows companion app. The pipeline establishes that ECG-only models with baseline correction provide the best deployment-ready signal, while the app turns that signal into a privacy-preserving, post-game reflection tool. The most ambitious real-time interventions identified in the qualitative requirements are deliberately deferred until the live classification signal is validated with real players.
+The implementation connects an offline research pipeline with a live Windows companion app. The pipeline establishes that ECG-only models with baseline correction provide the best deployment-ready signal, while the app turns that signal into a privacy-preserving, post-game reflection tool. Reflection features are enabled by default. Notification suppression, adaptive volume attenuation, and the screen-edge status box are implemented but disabled by default, allowing players to opt in once the live classification signal has been validated.

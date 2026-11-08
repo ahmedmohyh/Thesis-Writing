@@ -10,7 +10,7 @@ Third, the thesis proposes a \textbf{reflection-first design strategy} for adapt
 
 \subsection{Novelty and Practical Relevance}
 
-The practical novelty lies in the end-to-end prototype: a local Windows app that streams ECG from a consumer chest belt, detects flow in real time, and links predictions to in-game events and replays. Existing systems such as FlowShield \autocite{ubt_eref88160} target office work with fNIRS and notification suppression; this thesis transfers the biocybernetic-loop idea to esports but adapts the intervention layer to the constraints of a closed game client and competitive play.
+The practical novelty lies in the end-to-end prototype: a local Windows app that streams ECG from a consumer chest belt, detects flow in real time, and links predictions to in-game events and replays. Existing systems such as FlowShield \autocite{ubt_eref88160} target office work with heart-rate variability and EEG-based state detection plus notification suppression; this thesis transfers the biocybernetic-loop idea to esports but adapts the intervention layer to the constraints of a closed game client and competitive play.
 
 For practitioners, the app offers a low-friction training companion. Players can review after a match \textit{when} they were likely in flow or tilt, correlate these states with kills, deaths, and objectives, and receive a data-informed break recommendation. Coaches could use aggregated session data to structure training and recovery routines. Because all data remain local, the system also addresses the privacy concerns that often block physiological monitoring in competitive teams.
 
@@ -26,7 +26,7 @@ The best AUCs rely on baseline correction and extreme-percentile labeling. Real-
 
 \subsubsection{Scope Limitations}
 
-The current prototype does not implement the most desired real-time interventions (notification suppression, audio attenuation, peripheral cues). These are explicitly deferred until the live signal is validated. The app also does not yet include the pre-game readiness widget (AF-01), player-specific threshold learning (AF-07), or team-mode dashboard (AF-10 team part).
+Notification suppression, audio attenuation, and the screen-edge status box are already implemented in the app but are disabled by default; peripheral light cues are not implemented and remain deferred until the live signal is validated. The app also does not yet include the pre-game readiness widget (AF-01), player-specific threshold learning (AF-07), or a multi-user team-mode dashboard (AF-10).
 
 \subsubsection{Evaluation Limitations}
 
@@ -37,10 +37,11 @@ The live-pilot evaluation has not yet been conducted. Claims about user acceptan
 Four directions follow naturally from this work:
 
 \begin{enumerate}
-    \item \textbf{Live validation and personalization:} collect primary LoL data with continuous or post-match flow labels, and learn player- and role-specific thresholds rather than relying on cross-subject baselines.
-    \item \textbf{Real-time intervention escalation:} once the live signal is validated, implement and evaluate notification suppression, adaptive audio, or peripheral light cues in a way that preserves competitive integrity.
+    \item \textbf{Pre-game readiness widget (AF-01):} add a short pre-match screen that records a resting baseline, asks the player to self-report energy/focus/frustration, and outputs a warm-up or queueing recommendation. The existing baseline-correction infrastructure can be reused, and the qualitative interviews already show that players value warm-up routines before ranked sessions.
+    \item \textbf{Live validation and personalization (AF-07):} collect primary LoL data with continuous or post-match flow labels, and learn player- and role-specific thresholds rather than relying on cross-subject baselines. Longitudinal recordings per player would enable personalized baselines and improve the accuracy of both reflection outputs and real-time interventions.
+    \item \textbf{Real-time intervention escalation (AF-02/AF-04):} notification suppression and adaptive volume attenuation are already implemented but disabled by default. Future work should evaluate whether enabling them improves perceived flow and whether the screen-edge status box is a sufficiently non-intrusive cue during actual ranked play. Peripheral light cues remain a future option once the live signal is validated.
+    \item \textbf{Team and coach views (AF-10):} extend the single-player dashboard to a team-mode view that aggregates flow/tilt signals from multiple players, each wearing their own H10. The app architecture already stores per-session data locally; a coach dashboard could synchronize these sessions over a local network and visualize team-wide flow alignment, which would be valuable for scrims and team training without exposing individual data externally.
     \item \textbf{Multimodal online fusion:} reintroduce webcam affect or additional physiological signals only when robust, low-latency online extraction is available and the added modality demonstrably improves live accuracy.
-    \item \textbf{Team and coach views:} extend the single-player dashboard to a team-mode view that respects player privacy while giving coaches aggregate flow-load information for training planning.
 \end{enumerate}
 
 \subsection{Summary}

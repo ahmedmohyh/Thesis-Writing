@@ -29,27 +29,27 @@ The key offline results are summarized in Table~\ref{tab:main_results}. After th
 \begin{itemize}
     \item \textbf{Confusion-matrix analysis:} per-class precision/recall for the exported models.
     \item \textbf{Feature-importance summary:} which HRV features drive predictions.
-    \item \textbf{Model-selection justification:} why the five-model ensemble was chosen for deployment.
+    \item \textbf{Model-selection justification:} why the eleven-model ensemble was chosen for deployment and how the odd-number constraint guarantees a majority vote.
 \end{itemize}
 
 \subsection{Live Pilot: Design and Protocol}
 
-The live-pilot evaluation will be conducted in a supervised lab setting. Participants will wear the Polar H10 chest belt and play one or more \textit{League of Legends} matches while the Flow-LoL app runs in the background. Webcam recording is optional and serves only post-hoc reflection.
+The live-pilot evaluation will be conducted in a supervised lab setting. Participants will wear the Polar H10 chest belt and play one or more \textit{League of Legends} matches while the Flow-LoL app runs on a university lab PC in the background. Webcam recording is optional and serves only post-hoc reflection; the webcam data are not processed automatically and are stored only for manual review.
 
 \subsubsection{Participants}
 
 \begin{itemize}
-    \item Target group: Tier 2 competitive LoL players (Diamond+).
-    \item Planned sample size: [to be inserted].
-    \item Recruitment channel: [to be inserted].
+    \item Target group: competitive LoL players ranked Platinum or higher. Diamond+ players are preferred, but the inclusion criterion is Platinum+ to ensure a sufficient participant pool.
+    \item Planned sample size: at least five participants; as many participants as can be recruited within the study period. The minimum of five is acceptable for an exploratory, qualitative live pilot.
+    \item Recruitment channel: flyers and announcements in German university esports leagues, competitive Discord servers, public LoL player forums, and personal contacts.
 \end{itemize}
 
 \subsubsection{Procedure}
 
 \begin{enumerate}
-    \item \textbf{Pre-session briefing:} informed consent, explanation of local data handling, and H10 fitting.
+    \item \textbf{Pre-session briefing:} informed consent, explanation of the lab-PC data handling, and H10 fitting. Each session lasts approximately 45--60 minutes, including a gameplay phase of roughly 20--30 minutes.
     \item \textbf{Baseline recording:} short resting segment to document individual HRV baseline.
-    \item \textbf{Gameplay phase:} participants play ranked or custom LoL matches while the app records ECG and in-game events.
+    \item \textbf{Gameplay phase:} participants play ranked or custom LoL matches while the app records ECG and in-game events on the lab PC.
     \item \textbf{Post-game review:} participant inspects the dashboard (flow timeline, event markers, break recommendation, replay links).
     \item \textbf{Semi-structured interview:} feedback on perceived accuracy, usefulness, trust, and suggestions.
 \end{enumerate}
@@ -70,8 +70,8 @@ The follow-up interviews are structured around the qualitative requirements (AF-
 \begin{enumerate}
     \item \textbf{Perceived flow-detection accuracy:} Does the timeline match the player's own flow/tilt perception?
     \item \textbf{Utility of post-game outputs:} Are the break recommendation, event markers, and replay links helpful?
-    \item \textbf{Trust and transparency:} Is the local-only processing acceptable? Is the feedback understandable?
-    \item \textbf{Readiness for real-time interventions:} Under what conditions would the player accept autonomous adaptations in the future?
+    \item \textbf{Trust and transparency:} Is the local-on-PC processing acceptable? Is the feedback understandable?
+    \item \textbf{Readiness for real-time interventions:} Notification suppression and adaptive volume attenuation are already implemented but disabled by default. Under what conditions would the player enable them, and what safeguards would be required?
 \end{enumerate}
 
 \subsection{Results Sections to Fill After the Live Pilot}
@@ -110,4 +110,4 @@ The follow-up interviews are structured around the qualitative requirements (AF-
 
 \subsection{Summary}
 
-The quantitative baseline supports the design decision to deploy an ECG-only ensemble. The live pilot, conducted in approximately two weeks, will provide the subjective evidence needed to judge whether the reflection-first prototype fulfills its grounded-theory requirements and is accepted by competitive players.
+The quantitative baseline supports the design decision to deploy an ECG-only ensemble of up to eleven models. The live pilot will provide the subjective evidence needed to judge whether the reflection-first prototype fulfills its grounded-theory requirements and is accepted by competitive players.

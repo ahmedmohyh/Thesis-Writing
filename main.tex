@@ -101,6 +101,26 @@
 \setlist[itemize,2]{label=\raisebox{-0.2ex}{\scalebox{1.5}{\textopenbullet}}}
 \setlist[itemize,3]{label=\raisebox{0.3ex}{\scalebox{0.4}{\ding{110}}}}
 
+% Code listings
+\usepackage{listings}
+\lstset{
+  language=Python,
+  basicstyle=\small\ttfamily,
+  keywordstyle=\bfseries\color{blue!70!black},
+  commentstyle=\itshape\color{gray},
+  stringstyle=\color{orange!80!black},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  numbersep=8pt,
+  frame=single,
+  breaklines=true,
+  showstringspaces=false,
+  captionpos=b,
+  tabsize=4,
+  xleftmargin=2em,
+  framexleftmargin=1.5em
+}
+
 % For tables
 \usepackage{tabularx}
 \usepackage{colortbl}
