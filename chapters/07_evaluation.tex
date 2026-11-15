@@ -34,7 +34,7 @@ The key offline results are summarized in Table~\ref{tab:main_results}. After th
 
 \subsection{Live Pilot: Design and Protocol}
 
-The live-pilot evaluation will be conducted in a supervised lab setting. Participants will wear the Polar H10 chest belt and play one or more \textit{League of Legends} matches while the Flow-LoL app runs on a university lab PC in the background. Webcam recording is optional and serves only post-hoc reflection; the webcam data are not processed automatically and are stored only for manual review.
+The live-pilot evaluation will be conducted in a supervised lab setting. Participants will wear the Polar H10 chest belt and play one or more \textit{League of Legends} matches while the Flow-LoL app runs on a university lab PC in the background. The webcam is recorded only for later qualitative review; no automated facial-affect analysis is performed, and the webcam stream is \textit{not} used for real-time flow inference. Only the ECG-derived HRV signal is processed in real time to infer the flow state.
 
 \subsubsection{Participants}
 
@@ -47,11 +47,12 @@ The live-pilot evaluation will be conducted in a supervised lab setting. Partici
 \subsubsection{Procedure}
 
 \begin{enumerate}
-    \item \textbf{Pre-session briefing:} informed consent, explanation of the lab-PC data handling, and H10 fitting. Each session lasts approximately 45--60 minutes, including a gameplay phase of roughly 20--30 minutes.
+    \item \textbf{Pre-session briefing:} informed consent (participant information, image/audio consent, and data-protection declaration), explanation of the lab-PC data handling, and H10 fitting. Each session lasts approximately 45--60 minutes, including a gameplay phase of roughly 20--30 minutes.
     \item \textbf{Baseline recording:} short resting segment to document individual HRV baseline.
     \item \textbf{Gameplay phase:} participants play ranked or custom LoL matches while the app records ECG and in-game events on the lab PC.
     \item \textbf{Post-game review:} participant inspects the dashboard (flow timeline, event markers, break recommendation, replay links).
     \item \textbf{Semi-structured interview:} feedback on perceived accuracy, usefulness, trust, and suggestions.
+    \item \textbf{Debriefing:} participants receive a written debriefing summarising the purpose of the study and their rights regarding data deletion.
 \end{enumerate}
 
 \subsubsection{Materials to Insert}

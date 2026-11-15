@@ -9,7 +9,7 @@ The implementation is divided into two connected artifacts: a \textbf{research p
 Two secondary datasets are used for model development:
 
 \begin{itemize}
-    \item \textbf{BIRAFFE2} \autocite{kutt2022biraffe2}: 102 subjects playing three affective mini-games (\textit{Room of the Ghosts}, \textit{Jump!}, \textit{Labyrinth}) while ECG, EDA, EEG, and webcam footage are recorded. The flow label is derived from the Game Experience Questionnaire (GEQ) Core Module, specifically the five-item GEQ-R 2018 Flow subscale \autocite{ijsselsteijn2013game}. The 2018 revised scoring is preferred over the 2013 version because it removes cross-loading items and is the current best practice.
+    \item \textbf{BIRAFFE2} \autocite{kutt2022biraffe2}: 102 subjects playing three affective mini-games (\textit{Room of the Ghosts}, \textit{Jump!}, \textit{Labyrinth}) while ECG, EDA, EEG, and webcam footage are recorded. The flow label is derived from the Game Experience Questionnaire (GEQ) Core Module, specifically the five-item GEQ-R 2018 Flow subscale \autocite{law2018geqr}. The 2018 revised scoring is preferred over the 2013 version because it removes cross-loading items and is the current best practice \autocite{law2018geqr}.
     \item \textbf{Irshad/PhySF} \autocite{irshad2023wearable}: 25 subjects performing work-like tasks while ECG, EDA, and EEG are recorded. Flow labels are binary and come from retrospective self-reports about in which third of the task flow occurred.
 \end{itemize}
 
@@ -96,7 +96,7 @@ The main findings are:
     \item \textbf{Irshad/PhySF ECG-only is competitive.} The Irshad RandomForest ECG-only model reaches AUC = 0.712 on 25 subjects, providing a cross-dataset validation of the ECG-only approach.
 \end{itemize}
 
-Permutation importance analysis confirms that the most informative ECG features are RMSSD, SDNN, LF, and pNN50, with no single feature dominating. Feature-group permutation shows that ECG contributes more than EDA or webcam affect in the multimodal setup, reinforcing the decision to deploy ECG-only.
+Permutation importance analysis confirms that the most informative ECG features are RMSSD, SDNN, LF, and pNN50, with no single feature dominating. Feature-group permutation shows that ECG contributes more than EDA or webcam affect in the multimodal setup. The original exposé plan envisaged a live prototype that fused ECG with webcam-based affect features for real-time inference; however, offline experiments showed that the webcam component added complexity and privacy exposure without reliably improving the ECG-only signal. Consequently, the deployed app performs real-time inference exclusively from ECG-derived HRV features, while the webcam is recorded only for post-hoc reflection and qualitative validation.
 
 \subsection{Live App: Architecture}
 
@@ -133,7 +133,7 @@ The webcam records an MP4 file per session using OpenCV with an \texttt{avc1} co
 
 \subsubsection{Exported Model Ensemble}
 
-The app loads eleven ECG-only model bundles exported from the research pipeline, listed in Table~\ref{tab:app_models}. Users may toggle individual models in the settings dialog; the dialog enforces an odd number of enabled models so the hard-majority vote always yields a decision. By default all eleven bundles are active.
+The app loads eleven ECG-only model bundles exported from the research pipeline, listed in Table~\ref{tab:app_models}. Users may toggle individual models in the settings dialog; the dialog enforces an odd number of enabled models so the hard-majority vote always yields a decision. By default all eleven bundles are active. This user-configurable ensemble is an instance of interactive model selection: the player decides which models participate in the live vote, balancing system autonomy with user control \autocite{ude-wiwi-17260}. The original plan in the exposé considered a between-subject model allocation in the live pilot (half of the participants using a BIRAFFE2-derived model, half using an Irshad-derived model). Because no single dataset-specific model was sufficiently robust, the final design merges both sources into one ensemble that votes jointly for every participant.
 
 \begin{table}[htbp]
     \centering
@@ -197,6 +197,8 @@ The adaptation layer ships two groups of measures. Reflection features are enabl
     \item \textbf{Screen-edge status box:} a small always-on-top window shows the latest flow prediction and sensor/game status. It is a normal window, so it cannot overlay exclusive-fullscreen games unless LoL runs in borderless or windowed mode or the box is placed on a secondary monitor.
 \end{itemize}
 
+The exposé originally discussed additional ambient interventions such as peripheral light cues. These were not implemented because they require dedicated hardware that was outside the scope of this thesis, and because the qualitative interviews indicated that the most valued first step was post-game reflection rather than autonomous in-game modulation.
+
 Listing~\ref{lst:intervention_manager} shows the core logic that enters and leaves the flow state and applies or restores the two interventions.
 
 \begin{lstlisting}[language=Python, caption={Excerpt from \texttt{interventions.py}: applying and restoring interventions on flow transitions.}, label={lst:intervention_manager}]
@@ -231,7 +233,7 @@ def _exit_flow(self) -> None:
 
 The app stores all data on the PC that runs it; no cloud service or external upload is used. The SQLite database stores sessions, matches, predictions, game events, and sensor events. ECG is written as gzipped CSV, the webcam as MP4, and logs as text files. The user can choose storage paths in the Settings dialog and delete individual sessions from the dashboard; a \textit{Delete all local data} button removes ECG, webcam, log, and database files after confirmation.
 
-For the supervised lab pilot described in Chapter~\ref{chap:evaluation}, the same local-first app is run on a university lab PC, and the resulting pseudonymised ECG and webcam recordings are retained on that lab PC for research validation. This is a deliberate deviation from the final-product vision (where data stay on the player's own machine) and is documented in the approved ethics application. End-user deployments outside the study always keep all data on the player's PC.
+For the supervised lab pilot described in Chapter~\ref{chap:evaluation}, the same local-first app is run on a university lab PC, and the resulting pseudonymised ECG and webcam recordings are retained on that lab PC for research validation. This is a deliberate deviation from the final-product vision (where data stay on the player's own machine) and is documented in the approved ethics application and in the participant information sheet (\texttt{Probandeninformation\_und\_Einwilligung\_REVISED}), the separate image/audio consent (\texttt{Einwilligung\_Bild\_Tonaufnahmen}), and the data-protection declaration (\texttt{Datenschutzerklaerung}). End-user deployments outside the study always keep all data on the player's PC.
 
 \subsection{Deployment}
 

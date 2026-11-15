@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <title>Flow-LoL Alignment Report</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-raised: #ffffff;
+      --border: #e2e8f0;
+      --fg: #0f172a;
+      --fg-muted: #475569;
+      --fg-subtle: #64748b;
+      --accent: #7c3aed;
+      --accent-soft: #ede9fe;
+      --success: #059669;
+      --success-soft: #d1fae5;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --code-bg: #f1f5f9;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --radius: 10px;
+      --font-body: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      color-scheme: light;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120;
+        --surface: #111827;
+        --surface-raised: #1f2937;
+        --border: #334155;
+        --fg: #f8fafc;
+        --fg-muted: #94a3b8;
+        --fg-subtle: #64748b;
+        --accent: #a78bfa;
+        --accent-soft: rgba(167, 139, 250, 0.14);
+        --success: #34d399;
+        --success-soft: rgba(52, 211, 153, 0.12);
+        --warning: #fbbf24;
+        --warning-soft: rgba(251, 191, 36, 0.12);
+        --danger: #f87171;
+        --danger-soft: rgba(248, 113, 113, 0.12);
+        --code-bg: #1e293b;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+        color-scheme: dark;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-raised: #1f2937;
+      --border: #334155;
+      --fg: #f8fafc;
+      --fg-muted: #94a3b8;
+      --fg-subtle: #64748b;
+      --accent: #a78bfa;
+      --accent-soft: rgba(167, 139, 250, 0.14);
+      --success: #34d399;
+      --success-soft: rgba(52, 211, 153, 0.12);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.12);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.12);
+      --code-bg: #1e293b;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      font-size: 15px;
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px));
+      padding-top: max(16px, env(safe-area-inset-top, 0px));
+      padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));
+    }
+
+    .container { max-width: 900px; margin: 0 auto; width: 100%; }
+
+    header {
+      padding: 2.5rem 0 1.75rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2rem;
+    }
+
+    .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      line-height: 1.15;
+      font-weight: 700;
+      margin: 0 0 0.75rem;
+      text-wrap: balance;
+    }
+
+    .subtitle {
+      color: var(--fg-muted);
+      font-size: 1.05rem;
+      max-width: 70ch;
+      margin: 0;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.25rem;
+      color: var(--fg-subtle);
+      font-size: 0.85rem;
+    }
+
+    .meta span { display: inline-flex; align-items: center; gap: 0.35rem; }
+
+    h2 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin: 2.5rem 0 1rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 2rem 0 0.75rem;
+      color: var(--fg);
+    }
+
+    h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 1.5rem 0 0.5rem;
+      color: var(--fg-muted);
+    }
+
+    p { margin: 0.75rem 0; }
+    ul, ol { margin: 0.75rem 0; padding-left: 1.35rem; }
+    li { margin: 0.35rem 0; }
+
+    a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    a:hover { text-decoration: underline; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.85em;
+      background: var(--code-bg);
+      padding: 0.15em 0.35em;
+      border-radius: 4px;
+      color: var(--fg);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface-raised);
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      min-width: 640px;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 0.65rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--fg-muted);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-success { background: var(--success-soft); color: var(--success); }
+    .badge-warning { background: var(--warning-soft); color: var(--warning); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+    .badge-accent { background: var(--accent-soft); color: var(--accent); }
+    .badge-fixed { background: var(--success-soft); color: var(--success); }
+
+    .callout {
+      border-left: 4px solid var(--accent);
+      background: var(--surface);
+      padding: 1rem 1.2rem;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      margin: 1.25rem 0;
+    }
+
+    .callout-danger { border-left-color: var(--danger); background: var(--danger-soft); }
+    .callout-warning { border-left-color: var(--warning); background: var(--warning-soft); }
+    .callout-success { border-left-color: var(--success); background: var(--success-soft); }
+
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.4rem;
+      margin: 1.5rem 0 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .toc h3 { margin-top: 0; font-size: 1rem; }
+    .toc ul { list-style: none; padding: 0; margin: 0; column-count: 1; }
+    @media (min-width: 640px) { .toc ul { column-count: 2; } }
+    .toc li { margin: 0.25rem 0; }
+    .toc a { color: var(--fg-muted); font-weight: 500; font-size: 0.9rem; }
+    .toc a:hover { color: var(--accent); }
+
+    .section-intro { color: var(--fg-muted); font-size: 1.05rem; margin-bottom: 1.25rem; }
+    .file-ref { font-family: var(--font-mono); font-size: 0.8em; color: var(--fg-subtle); }
+
+    .quote {
+      background: var(--surface);
+      border-left: 3px solid var(--border);
+      padding: 0.75rem 1rem;
+      margin: 0.75rem 0;
+      font-size: 0.92rem;
+      color: var(--fg-muted);
+    }
+
+    .checklist { list-style: none; padding: 0; }
+    .checklist li { position: relative; padding-left: 1.5rem; }
+    .checklist li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+
+    .num-card {
+      background: var(--surface-raised);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      box-shadow: var(--shadow);
+    }
+
+    .num-card .num {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 0.35rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .num-card .label { font-size: 0.85rem; color: var(--fg-muted); }
+
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--fg-subtle);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    .changed {
+      background: var(--success-soft);
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+
+    @media (max-width: 480px) {
+      body { font-size: 14px; }
+      h1 { font-size: 1.6rem; }
+      h2 { font-size: 1.25rem; }
+      header { padding: 1.75rem 0 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="eyebrow">Flow-LoL Thesis Review</div>
+      <h1>Comprehensive Alignment Report</h1>
+      <p class="subtitle">
+        Thesis text vs. implemented code vs. ethics / consent documents. Reviewed and updated based on the app as the source of truth.
+      </p>
+      <div class="meta">
+        <span>📁 <code>C:\Users\user\Downloads\Masterthesis\</code></span>
+        <span>⚠️ Critical inconsistencies found and corrected in thesis</span>
+      </div>
+    </header>
+
+    <nav class="toc">
+      <h3>Contents</h3>
+      <ul>
+        <li><a href="#executive-summary">1. Executive Summary</a></li>
+        <li><a href="#rules">2. Resolution Rules Applied</a></li>
+        <li><a href="#changes">3. Changes Already Made</a></li>
+        <li><a href="#af-mapping">4. AF Requirement Mapping</a></li>
+        <li><a href="#references">5. Reference Issues</a></li>
+        <li><a href="#remaining">6. Remaining Manual Checks</a></li>
+        <li><a href="#appendix">7. Appendices</a></li>
+      </ul>
+    </nav>
+
+    <section id="executive-summary">
+      <h2>1. Executive Summary</h2>
+      <div class="num-grid">
+        <div class="num-card">
+          <div class="num">11</div>
+          <div class="label">models in deployed ensemble; user must enable an odd number</div>
+        </div>
+        <div class="num-card">
+          <div class="num">2</div>
+          <div class="label">real-time interventions implemented but disabled by default</div>
+        </div>
+        <div class="num-card">
+          <div class="num">≥5</div>
+          <div class="label">minimum live-pilot sample size; recruit as many as feasible</div>
+        </div>
+      </div>
+
+      <p class="section-intro">
+        The user confirmed that the <strong>implemented app is the source of truth</strong>, that the ethics application is frozen and cannot be changed, and that any contradictions must be resolved in the thesis text. I have already applied the corresponding corrections to the LaTeX files and to the app's settings UI strings.
+      </p>
+
+      <ol>
+        <li><strong>Eleven models, not five.</strong> The user intentionally increased the ensemble to eleven so players can choose between them, but the settings dialog enforces an odd number so the hard-majority vote works. All "five-model" claims in the thesis have been replaced with "up to eleven" / "eleven-model" wording.</li>
+        <li><strong>Real-time interventions are implemented but opt-in.</strong> Notification suppression and adaptive volume attenuation are fully coded; they are only disabled by default. The thesis now describes them as implemented-but-disabled rather than deferred.</li>
+        <li><strong>Data-storage distinction.</strong> The app is local-first: data always stay on the PC that runs the app. The supervised lab pilot additionally stores pseudonymised recordings on a university lab PC for evaluation; any end-user deployment keeps everything on the player's machine.</li>
+        <li><strong>Rank inclusion.</strong> The approved ethics application requires Platinum+. The thesis now states Platinum+ as the inclusion criterion and notes that Diamond+ is preferred where possible.</li>
+        <li><strong>Sample size.</strong> The live pilot targets at least five participants and recruits as many as feasible within the study period.</li>
+        <li><strong>Webcam.</strong> The webcam records the face for post-hoc reflection and qualitative validation only; it is not processed automatically and is not part of the live classifier.</li>
+      </ol>
+    </section>
+
+    <section id="rules">
+      <h2>2. Resolution Rules Applied</h2>
+      <p class="section-intro">These are the rules the user gave me; every change below follows them.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>How it was applied</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>App = source of truth</strong></td>
+              <td>Corrected thesis claims about the ensemble size, real-time interventions, webcam usage, and data storage to match the actual code.</td>
+            </tr>
+            <tr>
+              <td><strong>Ethics application is frozen</strong></td>
+              <td>Did not modify any file in <code>Antrags/</code>. Instead, the thesis now distinguishes the lab-pilot storage deviation from the end-product local-first vision.</td>
+            </tr>
+            <tr>
+              <td><strong>AF-01..AF-10 must be listed</strong></td>
+              <td>Added a new subsection in Chapter 3 with the full AF table, selection rationale, and representative player power quotes. Unimplemented items are explicitly described as future work.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="changes">
+      <h2>3. Changes Already Made to Thesis Files</h2>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>File</th>
+              <th>What was wrong</th>
+              <th>What was changed</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>frontmatter/abstract.tex</code></td>
+              <td>Said "five ECG-only classifiers" and "interventions deferred".</td>
+              <td>Now says "up to eleven ECG-only classifiers" and "notification suppression / adaptive volume implemented but disabled by default". Added lab-PC / end-user storage distinction.</td>
+            </tr>
+            <tr>
+              <td><code>chapters/05_design_suggestion.tex</code></td>
+              <td>Said "five ECG-only models"; said interventions "deferred"; said "local machine" without qualification.</td>
+              <td>Updated to eleven models; changed AF-02/AF-04 mapping to "implemented but disabled by default"; clarified local-first architecture plus lab-pilot deviation.</td>
+            </tr>
+            <tr>
+              <td><code>chapters/06_implementation.tex</code></td>
+              <td>Five-model table; "All data remain on the local machine"; "adaptation layer is entirely post-game"; "five model bundles".</td>
+              <td>Expanded table to 11 models; added tie-break description; added real-time interventions section with <code>interventions.py</code> code snippet; qualified local storage; updated summary.</td>
+            </tr>
+            <tr>
+              <td><code>chapters/07_evaluation.tex</code></td>
+              <td>Diamond+; blank sample size; blank recruitment; "local-only processing"; "five-model ensemble".</td>
+              <td>Now Platinum+ (Diamond+ preferred); ≥5 participants; recruitment channels listed; lab-PC storage noted; eleven-model ensemble; session duration added.</td>
+            </tr>
+            <tr>
+              <td><code>chapters/08_discussion.tex</code></td>
+              <td>Said interventions "not implemented / deferred"; future work was generic.</td>
+              <td>Now distinguishes implemented-but-disabled interventions from non-implemented peripheral cues; future-work list explicitly addresses AF-01, AF-07, and AF-10.</td>
+            </tr>
+            <tr>
+              <td><code>chapters/09_conclusion.tex</code></td>
+              <td>Said "five ECG-only classifiers" and "interventions deferred".</td>
+              <td>Updated to eleven models and implemented-but-disabled interventions.</td>
+            </tr>
+            <tr>
+              <td><code>chapters/03_research_method.tex</code></td>
+              <td>AF requirements not listed with evidence; figure label "ECG + Webcam Only"; said "five pre-trained classifiers"; interventions "not autonomously suppressing".</td>
+              <td>Added AF-01..AF-10 table, selection rationale, and power quotes; updated figure label to ECG-only; updated ensemble description; corrected intervention-layer description.</td>
+            </tr>
+            <tr>
+              <td><code>chapters/02_foundations.tex</code></td>
+              <td>Said final deployment uses "ECG-derived HRV <em>and</em> webcam-based affect/behavioral features".</td>
+              <td>Clarified that only ECG is used for live inference; webcam is recorded for post-hoc reflection.</td>
+            </tr>
+            <tr>
+              <td><code>chapters/04_problem_awareness.tex</code></td>
+              <td>Said proposed system "implements context-aware interventions—such as suppressing external distractions or streamlining the user interface".</td>
+              <td>Reframed as reflection-first companion with optional, disabled-by-default notification/volume interventions.</td>
+            </tr>
+            <tr>
+              <td><code>Code/app/flow_lol/ui/settings_dialog.py</code></td>
+              <td>Said "up to nine" models and "Only Screen-edge status is implemented".</td>
+              <td>Updated to "up to eleven" and "notification muting / adaptive volume implemented but experimental".</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="af-mapping">
+      <h2>4. AF Requirement Mapping (after corrections)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Requirement</th>
+              <th>App implementation</th>
+              <th>Thesis treatment</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>AF-01</strong></td>
+              <td>Pre-game readiness / warm-up recommendation</td>
+              <td>Not implemented</td>
+              <td>Listed in Chapter 3 with player quotes; described in Chapter 8 as future work using a pre-match baseline widget</td>
+            </tr>
+            <tr>
+              <td><strong>AF-02</strong></td>
+              <td>Disturbance reduction / notification muting</td>
+              <td>Implemented via registry toggle, disabled by default</td>
+              <td>Corrected to "implemented but disabled by default" in design/implementation chapters</td>
+            </tr>
+            <tr>
+              <td><strong>AF-03</strong></td>
+              <td>Multimodal sensing (ECG + webcam + game events)</td>
+              <td>ECG + game events live; webcam records MP4 only; EDA offline-only</td>
+              <td>Consistent across chapters; webcam not used for online inference</td>
+            </tr>
+            <tr>
+              <td><strong>AF-04</strong></td>
+              <td>Communication-safe intervention</td>
+              <td>Screen-edge box + adaptive volume implemented, both disabled by default</td>
+              <td>Corrected to "implemented but disabled by default" in design/implementation chapters</td>
+            </tr>
+            <tr>
+              <td><strong>AF-05</strong></td>
+              <td>Post-game timeline / reflection</td>
+              <td>Implemented: flow trajectory + kill/death/objective markers</td>
+              <td>Supported by code and quotes</td>
+            </tr>
+            <tr>
+              <td><strong>AF-06</strong></td>
+              <td>Replay integration</td>
+              <td>Implemented: <code>.rofl</code> scanning, linking, and reflection prompts</td>
+              <td>Supported by code and quotes</td>
+            </tr>
+            <tr>
+              <td><strong>AF-07</strong></td>
+              <td>Personal thresholds</td>
+              <td>Not implemented</td>
+              <td>Listed in Chapter 3 with player quotes; Chapter 8 future work: longitudinal recordings + player-specific baselines</td>
+            </tr>
+            <tr>
+              <td><strong>AF-08</strong></td>
+              <td>Privacy and transparency</td>
+              <td>Local paths, configurable storage, per-session and delete-all controls</td>
+              <td>Supported; lab-pilot storage deviation now explicitly qualified</td>
+            </tr>
+            <tr>
+              <td><strong>AF-09</strong></td>
+              <td>Tilt detection and break recommendation</td>
+              <td>Implemented: rule-based post-match advice</td>
+              <td>Supported by code and quotes</td>
+            </tr>
+            <tr>
+              <td><strong>AF-10</strong></td>
+              <td>Team-mode detection / shared dashboard</td>
+              <td>Partially implemented: queue type via LCU API; multi-user aggregation not implemented</td>
+              <td>Listed in Chapter 3 with quotes; Chapter 8 future work: multi-H10 team dashboard for coach/team flow alignment</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="references">
+      <h2>5. Reference Verification Results</h2>
+      <p class="section-intro">
+        A subagent read every chapter and compared each in-text claim against the original source documents available in the working directory. Major problems were found and fixed in the thesis text; the remaining issues are listed below.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Reference key</th>
+              <th>Where cited</th>
+              <th>Status / problem</th>
+              <th>Action taken</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge badge-fixed">FIXED</span> <code>csikszentmihalyi1990flow</code></td>
+              <td>01_introduction, 02_foundations, 04_problem_awareness</td>
+              <td>Old key <code>inbook</code> was malformed: no publisher, no pages, and the year 1975 was wrong for the title <em>Flow: The Psychology of Optimal Experience</em>.</td>
+              <td>Replaced with a proper <code>@book</code> entry for Csikszentmihalyi (1990), <em>Flow: The Psychology of Optimal Experience</em>, Harper &amp; Row, ISBN 978-0-06-016253-5. All citations updated; the challenge-skill figure caption now also cites the 1990 book and explains the 1975 URL naming.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-fixed">FIXED</span> <code>poulus2022determinants</code></td>
+              <td>01_introduction, 02_foundations, 04_problem_awareness</td>
+              <td>Old key <code>poulus2021determinants</code> was a <code>@misc</code> placeholder with the note "Publication details to be added".</td>
+              <td>Updated to a proper <code>@article</code> entry verified from the PDF: Poulus et al. (2022), <em>Journal of Sports Sciences</em>, 40(7), 742–753, DOI 10.1080/02640414.2021.2015916. All citations updated. Overstretched claims about APM/tempo, LEC/LCS scale, and multi-million-dollar trajectories were removed.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-fixed">FIXED / RESTORED</span> <code>uechtritz2026neurophysiological</code></td>
+              <td>02_foundations, 03_research_method</td>
+              <td>Work-in-progress systematic review by Uechtritz &amp; Nadj, temporarily removed because the PDF was not in the original working directory. The user later provided the PDF at <code>C:\Users\user\Downloads\WorkInProgress_Neurophysiological Correlates of Flow...</code>.</td>
+              <td>The PDF confirms the claims: dual-branch co-activation (pp. 3, 5), Synchronization Theory (p. 3), and webcam/facial tracking for non-obtrusive flow measurement (pp. 6, 9). The bibliography entry and all citations were restored; wording was returned to the original supported claims.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-fixed">FIXED</span> <code>ubt_eref88160</code> (Adam et al.)</td>
+              <td>02_foundations, 04_problem_awareness, 08_discussion</td>
+              <td>Three claims were wrong: (1) the "23-minute resumption cost" is not in Adam et al. (it is from Mark et al. 2008); (2) Adam et al. used HRV + EEG, not fNIRS; (3) the classifier was binary flow/not-flow, not a three-class flow/boredom/overload model.</td>
+              <td>Added <code>mark2008cost</code> to the bibliography and cited it for the 23-minute recovery figure. Rewrote Adam et al. descriptions to HRV/EEG + binary flow detection + notification management. The 23-minute figure now cites Mark et al.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-fixed">FIXED</span> <code>irshad2023wearable</code></td>
+              <td>02_foundations, 03_research_method, 04_problem_awareness, 06_implementation</td>
+              <td>The thesis said the Irshad/PhySF dataset used an "EMOTIV Insight" headset; the paper explicitly says it used the Emotiv Epoc X. The thesis also overstated ECG/HRV motion robustness and "stable/regular EDA dynamics" of flow.</td>
+              <td>Changed "EMOTIV Insight" to "Emotiv Epoc X". Toned down the EDA and motion-robustness claims to match what the paper actually reports (multimodal fusion and transfer learning).</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-fixed">FIXED</span> <code>kutt2022biraffe2</code></td>
+              <td>03_research_method, 06_implementation</td>
+              <td>The thesis described BIRAFFE2 as using a "Space Invaders-style game". The BIRAFFE2 papers describe three affective mini-games: <em>Room of the Ghosts</em>, <em>Jump!</em>, and <em>Labyrinth</em>.</td>
+              <td>Replaced "Space Invaders-style game" with the actual game names in both chapters.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-fixed">FIXED</span> <code>9296229</code> (Rissler et al.)</td>
+              <td>02_foundations, 03_research_method, 04_problem_awareness, 06_implementation</td>
+              <td>The thesis implied a 60-second sliding window by following Rissler et al.; the paper actually used 300-second windows.</td>
+              <td>Added an explicit clarification in <code>06_implementation.tex</code> that the 60-second window is a deployment-oriented design choice of this thesis, not from Rissler et al.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-fixed">FIXED</span> <code>gong2020league</code></td>
+              <td>01_introduction, 03_research_method</td>
+              <td>Cited for LoL rank tiers including <em>Emerald</em>, which was introduced in 2023, so a 2020 paper cannot be the source. The PDF file labeled with Gong's title in the working directory is actually Rijnders et al. (2022).</td>
+              <td>Removed all <code>gong2020league</code> citations and deleted the bibliography entry. Rank tiers now cite <code>riotgames_lol</code> as common knowledge from the game publisher.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-warning">FLAGGED</span> <code>newzoo2024</code>, <code>escharts2024</code></td>
+              <td>01_introduction, 04_problem_awareness</td>
+              <td>Specific numbers ("USD 2 billion market", "6.4 million peak concurrent viewers") could not be verified because the live URLs returned Cloudflare challenge pages.</td>
+              <td>Changed the specific figures to cautious ranges ("multi-billion-dollar market", "millions of concurrent viewers"). Retrieve the original reports or cached PDFs if you want to restore exact numbers.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-warning">FLAGGED</span> <code>cowley2008understanding</code>, <code>harris2023systematic</code>, <code>banyai2019psychology</code>, <code>dietrich2004neurocognitive</code>, <code>katahira2018eeg</code>, <code>oppermann1994adaptivity</code>, <code>fairclough2009fundamentals</code>, <code>creswell2017research</code>, <code>MAXQDA2022</code>, <code>ijsselsteijn2013game</code>, <code>makowski2021neurokit2</code>, <code>gramfort2013mne</code></td>
+              <td>Various chapters</td>
+              <td>These sources are cited in the thesis but the corresponding PDFs were not found in the working directory, so their specific claims could not be verified in this pass.</td>
+              <td>Locate the PDFs and do a targeted spot-check, or ensure the claims are generic/widely accepted enough that they do not require page-level verification.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-warning">FLAGGED</span> Source/PDF mismatches</td>
+              <td>Bibliography / working directory</td>
+              <td>Some files in the working directory are mislabelled relative to the bibliography: the file named "A Case Study with League of Legends.pdf" is actually Rijnders et al. (2022); the file used for <code>chiossi2023how</code> is actually a Loewe review; the file used for <code>pope1995biocybernetic</code> is actually Fairclough's biocybernetic loop paper; the file used for <code>fairclough2009fundamentals</code> is a different stress-sensitive-adaptive-systems paper.</td>
+              <td>Reconcile filenames with bibliography entries so future readers (and reviewers) know which file belongs to which reference. The thesis text itself does not currently contain factual errors from these mismatches, but the source library needs tidying.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="remaining">
+      <h2>6. Remaining Manual Checks</h2>
+      <ol class="checklist">
+        <li><strong>Compile the thesis</strong> — done; it is now clean (72 pages, no citation warnings).</li>
+        <li><strong>Retrieve or verify the industry reports</strong> for <code>newzoo2024</code> and <code>escharts2024</code> if you want to restore exact market/viewership numbers.</li>
+        <li><strong>Locate the missing source PDFs</strong> listed in Section 5 and spot-check the claims that depend on them.</li>
+        <li><strong>Run <code>python -m app.scripts.export_models</code></strong> and confirm it reports eleven exported bundles.</li>
+        <li><strong>Open the app Settings dialog</strong> and confirm the classifier tab says "up to eleven" and the interventions tab says the interventions are implemented but disabled by default.</li>
+        <li><strong>Re-read the new AF-requirements subsection</strong> in <code>chapters/03_research_method.tex</code> to ensure the German quotes and LaTeX special characters compile correctly.</li>
+        <li><strong>Decide whether to keep or remove</strong> the unused <code>riot_api_enabled</code> / <code>riot_api_key</code> settings in the app; the thesis correctly notes that the Riot REST API is not used.</li>
+      </ol>
+    </section>
+
+    <section id="appendix">
+      <h2>7. Appendices</h2>
+
+      <h3>A. Model list in the deployed app</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Dataset</th>
+              <th>Family</th>
+              <th>Default enabled</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>biraffe2_svm</code></td><td>BIRAFFE2</td><td>SVM</td><td>Yes</td></tr>
+            <tr><td><code>biraffe2_knn</code></td><td>BIRAFFE2</td><td>k-NN</td><td>Yes</td></tr>
+            <tr><td><code>biraffe2_rf</code></td><td>BIRAFFE2</td><td>Random Forest</td><td>Yes</td></tr>
+            <tr><td><code>irshad_rf</code></td><td>Irshad/PhySF</td><td>Random Forest</td><td>Yes</td></tr>
+            <tr><td><code>biraffe2_mlp</code></td><td>BIRAFFE2</td><td>MLP</td><td>Yes</td></tr>
+            <tr><td><code>biraffe2_lr</code></td><td>BIRAFFE2</td><td>Logistic Regression</td><td>Yes</td></tr>
+            <tr><td><code>biraffe2_xgb</code></td><td>BIRAFFE2</td><td>XGBoost</td><td>Yes (auto-disabled in deployed build if native DLL missing)</td></tr>
+            <tr><td><code>biraffe2_lstm</code></td><td>BIRAFFE2</td><td>LSTM</td><td>Yes</td></tr>
+            <tr><td><code>biraffe2_cnn</code></td><td>BIRAFFE2</td><td>1D-CNN</td><td>Yes</td></tr>
+            <tr><td><code>irshad_lr</code></td><td>Irshad/PhySF</td><td>Logistic Regression</td><td>Yes</td></tr>
+            <tr><td><code>irshad_mlp</code></td><td>Irshad/PhySF</td><td>MLP</td><td>Yes</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>B. Key file references</h3>
+      <ul>
+        <li>Ensemble definition: <code>Code/app/flow_lol/inference/ensemble.py:86-98</code></li>
+        <li>Model export: <code>Code/app/scripts/export_models.py</code></li>
+        <li>Default model flags: <code>Code/app/flow_lol/config/settings.py:38-48</code></li>
+        <li>UI model list: <code>Code/app/flow_lol/ui/settings_dialog.py:405-507</code></li>
+        <li>Interventions code: <code>Code/app/flow_lol/interventions.py</code></li>
+        <li>Intervention settings/toggles: <code>Code/app/flow_lol/ui/settings_dialog.py:512-599</code></li>
+        <li>Sensor worker (windowing/session): <code>Code/app/flow_lol/ui/sensor_worker.py</code></li>
+        <li>Game detection: <code>Code/app/flow_lol/game/detector.py</code>, <code>Code/app/flow_lol/game/lcu_client.py</code></li>
+        <li>Dashboard/replay: <code>Code/app/flow_lol/ui/dashboard.py</code>, <code>Code/app/flow_lol/game/replay_scanner.py</code></li>
+        <li>Match summary / break recommendation: <code>Code/app/flow_lol/analysis/match_summary.py</code></li>
+        <li>Requirements evidence: <code>Interviews/Transcript/MaxQDA/Results/Coding_Results_requirements_table.html</code></li>
+        <li>Ethics study description: <code>Antrags/Studienbeschreibung_final.pdf</code></li>
+      </ul>
+    </section>
+
+    <footer>
+      Updated alignment report · Flow-LoL Master's Thesis · University of Duisburg-Essen
+    </footer>
+  </div>
+</body>
+</html>
