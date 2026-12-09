@@ -76,12 +76,13 @@ Table~\ref{tab:req_mapping} maps each AF requirement to the concrete feature or 
 
 \subsection{Rationale for the Reflection-First Scope}
 
-Three arguments justify the decision to ship reflection features before autonomous in-game interventions:
+Four arguments justify the decision to ship reflection features before autonomous in-game interventions:
 
 \begin{enumerate}
     \item \textbf{Signal quality.} The best offline AUC on the BIRAFFE2 deployment-relevant path is 0.677 (Setup 12, MLP, normal median split) and 0.790 in the extreme-percentile setting, but these numbers come from a pseudo-subject design that is closer to leave-one-level-out than to true cross-person generalization. Real-time, person-independent flow detection from a single ECG stream is therefore not yet reliable enough to autonomously alter the player's competitive environment.
     \item \textbf{Competitive integrity.} Interviews with game-design experts emphasized that any automated change to audio, visual, or communication channels during ranked play could be perceived as unfair or distracting. Reflection features do not touch the game client and therefore avoid competitive-integrity concerns.
     \item \textbf{Grounded-theory alignment.} Several player interviews described the value of \enquote{looking back} at a match to understand tilt and flow. Post-game feedback therefore addresses a genuine user need identified in Phase 1, rather than being a technical compromise.
+    \item \textbf{Formative-evaluation fit.} The prototype is a mid-fidelity artifact. \textcite{robinson2024notgood} argue that such artifacts should be examined in \textit{formative situations} rather than prematurely subjected to summative evaluation. Reflection-oriented outputs let participants experience and react to the system in a situation whose weight matches the prototype's provisionality, while keeping risky autonomous interventions disabled by default.
 \end{enumerate}
 
 \subsection{Summary}

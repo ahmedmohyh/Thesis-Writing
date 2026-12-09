@@ -416,6 +416,38 @@ Following the model-development phase, the implementation of the physio-adaptive
 
 In practical terms, the implementation is treated as a prototype companion app that supports training and reflection in game-adjacent environments rather than as a full autonomous production system.
 
+\subsection{Formative Situations as an Evaluation Stance}
+
+The live-pilot evaluation is not framed as a summative test of a finished product. The Flow-LoL prototype is a mid-fidelity artifact, and the supervised gameplay sessions are deliberately treated as \textbf{formative situations} in the sense proposed by \textcite{robinson2024notgood}. Robinson et al. argue that Research-through-Design (RtD) artifacts at intermediate stages of development should be examined in situations that match their provisionality, rather than being forced into premature summative evaluation. The purpose of such formative situations is to elicit rich, subjective feedback that informs subsequent design iterations and produces shareable design knowledge.
+
+The five criteria proposed by \textcite{robinson2024notgood} map directly onto the evaluation planned for this thesis:
+
+\begin{table}[htbp]
+    \centering
+    \scriptsize
+    \caption{Mapping the live-pilot evaluation to the formative-situation criteria of \textcite{robinson2024notgood}.}
+    \renewcommand{\arraystretch}{1.4}
+    \begin{tabularx}{\linewidth}{|l|X|X|}
+        \hline
+        \rowcolor{black}
+        \textbf{\color{white} Criterion} & \textbf{\color{white} Meaning} & \textbf{\color{white} How this thesis satisfies it} \\
+        \hline
+        C1 & Well fitted to the RtD questions & RQ2 concerns design requirements and intervention mechanisms; the pilot asks whether reflection outputs are useful and trustworthy. \\
+        \hline
+        C2 & Draws upon related best practices & The pilot uses semi-structured interviews, GTM coding, established HRV analysis, and LOSO cross-validation from prior work. \\
+        \hline
+        C3 & Of appropriate weight for the prototype & Reflection features are enabled by default; autonomous notification suppression and audio attenuation remain opt-in, matching the prototype's provisional state. \\
+        \hline
+        C4 & Designer positioned appropriately & The researcher observes and interviews; the app keeps the player and researcher in control through manual overrides and configurable thresholds. \\
+        \hline
+        C5 & Participants have an active role & Players can toggle models, enable or disable interventions, delete their own data, and shape the feedback through qualitative responses. \\
+        \hline
+    \end{tabularx}
+    \label{tab:formative_situations}
+\end{table}
+
+By positioning the live pilot as a formative situation, the thesis avoids claiming that the prototype already improves ranked performance or reliably induces flow. Instead, it collects the situated feedback needed to decide which reflection features and interventions are worth refining in future iterations.
+
 \subsection{Evaluation of the Adaptive System}
 The evaluation of the developed solution follows a qualitative validation approach designed to assess the practical utility and experiential acceptance of the system. Crucially, the success criteria for the evaluation are \textbf{directly mapped back to the design requirements identified in the first phase}, ensuring that the system's performance is judged against the actual needs of e-sports practitioners.
 
