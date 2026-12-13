@@ -85,6 +85,21 @@ Four arguments justify the decision to ship reflection features before autonomou
     \item \textbf{Formative-evaluation fit.} The prototype is a mid-fidelity artifact. \textcite{robinson2024notgood} argue that such artifacts should be examined in \textit{formative situations} rather than prematurely subjected to summative evaluation. Reflection-oriented outputs let participants experience and react to the system in a situation whose weight matches the prototype's provisionality, while keeping risky autonomous interventions disabled by default.
 \end{enumerate}
 
+\subsection{Post-Game Dashboard Design}
+
+The concrete layout and visual design of the post-game dashboard are not defined solely by the researcher; they will be co-designed with competitive LoL players in the interviews described in Chapter~\ref{chap:method}, Section~\ref{subsec:dashboard_coding}. Until those results are available, this subsection remains a placeholder that points forward to the empirically grounded design decisions.
+
+\begin{itemize}
+    \item \textbf{[PLACEHOLDER]} Final dashboard layout derived from the co-design whiteboards.
+    \item \textbf{[PLACEHOLDER]} Placement and visualisation of the flow timeline, event markers, break recommendation, replay links, and model-confidence indicators.
+    \item \textbf{[PLACEHOLDER]} Prioritised feature set (Must have / Nice to have / Not needed) from card sorting and dot voting.
+    \item \textbf{[PLACEHOLDER]} Context-specific adaptations revealed by the persona comparison (competitive vs. casual ranked player).
+    \item \textbf{[PLACEHOLDER]} Mock-up figures and screenshots to be inserted after the co-design interviews.
+\end{itemize}
+
+\noindent
+The final dashboard design will be integrated here once the co-design interviews are completed and analysed. For the current reflection-first architecture, the dashboard remains the primary adaptation layer: it translates the classifier output into player-facing, actionable feedback without touching the game client.
+
 \subsection{Summary}
 
-The design suggestion translates the ten qualitative requirements into a concrete, deployable prototype. The core decision is a \textbf{reflection-first, ECG-only companion app} that uses an ensemble of up to eleven ECG-only classifiers for live inference and exposes the results through a post-game dashboard. Reflection features are enabled by default; notification suppression and adaptive volume attenuation are implemented but disabled by default so players can opt in once the live signal is validated.
+The design suggestion translates the ten qualitative requirements into a concrete, deployable prototype. The core decision is a \textbf{reflection-first, ECG-only companion app} that uses an ensemble of up to eleven ECG-only classifiers for live inference and exposes the results through a post-game dashboard. The detailed dashboard layout will be informed by the co-design interviews described in Chapter~\ref{chap:method}, Section~\ref{subsec:dashboard_coding}. Reflection features are enabled by default; notification suppression and adaptive volume attenuation are implemented but disabled by default so players can opt in once the live signal is validated.
