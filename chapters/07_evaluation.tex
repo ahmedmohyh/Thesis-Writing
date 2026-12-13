@@ -1,13 +1,14 @@
 \subsection{Evaluation Objectives}
 
-The evaluation pursues two objectives:
+The evaluation pursues three objectives:
 
 \begin{enumerate}
     \item \textbf{Objective performance check:} Verify that the offline classification pipeline reaches sufficient discriminative performance to justify live deployment.
-    \item \textbf{Subjective utility check:} Assess whether the live prototype and its post-game outputs are perceived as useful, trustworthy, and contextually appropriate by competitive LoL players.
+    \item \textbf{Subjective utility check:} Gather formative feedback on the implemented Flow-LoL prototype through one exploratory live session and, if feasible, a small number of follow-up digital interviews.
+    \item \textbf{Dashboard design check:} Co-design the post-game dashboard with competitive LoL players using Microsoft Whiteboard and translate the resulting design decisions into concrete implementation priorities.
 \end{enumerate}
 
-The first objective is addressed quantitatively through the offline benchmark reported in this chapter. The second objective will be addressed in a supervised live-pilot study with the Polar H10 chest belt, scheduled to take place in approximately two weeks. The structure below prepares every section so that the empirical results can be inserted once available.
+The first objective is addressed quantitatively through the offline benchmark reported in this chapter. The second and third objectives are qualitative and are positioned as \textit{formative situations} \autocite{robinson2024notgood}: they are designed to elicit design-relevant feedback rather than to deliver a controlled proof of efficacy.
 
 \subsection{Quantitative Baseline Assessment}
 
@@ -22,9 +23,9 @@ Models are evaluated with leave-one-subject-out (LOSO) cross-validation on the s
     \item \textbf{Inference latency:} time to classify one 60-second window, relevant for real-time deployment.
 \end{itemize}
 
-\subsubsection{Offline Results to Insert}
+\subsubsection{Offline Results}
 
-The key offline results are summarized in Table~\ref{tab:main_results}. After the live pilot, the following subsections should be added:
+The key offline results are summarized in Table~\ref{tab:main_results}. Based on these results, the following additional analyses should be added once the final model-export run is complete:
 
 \begin{itemize}
     \item \textbf{Confusion-matrix analysis:} per-class precision/recall for the exported models.
@@ -32,65 +33,112 @@ The key offline results are summarized in Table~\ref{tab:main_results}. After th
     \item \textbf{Model-selection justification:} why the eleven-model ensemble was chosen for deployment and how the odd-number constraint guarantees a majority vote.
 \end{itemize}
 
-\subsection{Live Pilot: Design and Protocol}
+\subsection{Dashboard Co-Design Interviews}
 
-The live-pilot evaluation will be conducted in a supervised lab setting. Participants will wear the Polar H10 chest belt and play one or more \textit{League of Legends} matches while the Flow-LoL app runs on a university lab PC in the background. The webcam is recorded only for later qualitative review; no automated facial-affect analysis is performed, and the webcam stream is \textit{not} used for real-time flow inference. Only the ECG-derived HRV signal is processed in real time to infer the flow state.
+The primary qualitative evaluation activity is a series of online co-design interviews with competitive \textit{League of Legends} players. The purpose is not to evaluate the existing Flow-LoL app but to co-design the post-game dashboard from scratch. The procedure is described in Chapter~\ref{chap:method}, Section~\ref{subsec:dashboard_coding}.
 
 \subsubsection{Participants}
 
 \begin{itemize}
-    \item Target group: competitive LoL players ranked Platinum or higher. Diamond+ players are preferred, but the inclusion criterion is Platinum+ to ensure a sufficient participant pool.
-    \item Planned sample size: at least five participants; as many participants as can be recruited within the study period. The minimum of five is acceptable for an exploratory, qualitative live pilot.
-    \item Recruitment channel: flyers and announcements in German university esports leagues, competitive Discord servers, public LoL player forums, and personal contacts.
+    \item \textbf{Target group:} competitive LoL players, preferably high-ELO / Diamond+ or active ranked players. The focus is on players who can reason about post-match reflection needs.
+    \item \textbf{Planned sample size:} 2--3 participants. This is sufficient for an exploratory, design-oriented co-design study.
+    \item \textbf{Recruitment channel:} personal contacts, competitive Discord servers, university esports structures, and public LoL player forums.
 \end{itemize}
+
+\subsubsection{Tool and Setting}
+
+All interviews are conducted online via Microsoft Teams. The collaborative whiteboard \textbf{Microsoft Whiteboard} is used as the design canvas. Participants can add, move, and annotate sticky notes, shapes, and freehand drawings in real time. The final whiteboard state is exported as PDF/image for later analysis and for the thesis appendix.
+
+\subsubsection{Iterative Procedure}
+
+\begin{enumerate}
+    \item \textbf{Interview 1 --- blank-page brainstorming:} The participant starts from an empty whiteboard and freely sketches a post-game dashboard for flow, tilt, and match reflection. The outcome is saved as the starting point for Interview 2.
+    \item \textbf{Interview 2 --- iterative refinement:} The previous whiteboard is loaded and refined. Features are challenged, moved, removed, or added based on the participant's feedback.
+    \item \textbf{Interview 3 (optional) --- final convergence:} If a third interview is conducted, it focuses on prioritisation and final layout decisions.
+\end{enumerate}
+
+\subsubsection{Creative Methods}
+
+The following methods are applied directly on Microsoft Whiteboard:
+
+\begin{itemize}
+    \item \textbf{Priority card sorting:} dashboard elements are sorted into Must have, Nice to have, and Remove.
+    \item \textbf{Love / Break / Improve:} existing or proposed elements are evaluated in three zones.
+    \item \textbf{Persona comparison:} the dashboard is first designed for a competitive high-ELO player, then adapted for a casual ranked player.
+    \item \textbf{Timeline storytelling:} the participant walks through a recent match phase by phase and states what they would want to see at each point.
+    \item \textbf{Magic wand question:} the participant is asked what the dashboard would show if anything were possible.
+    \item \textbf{Dot voting:} the participant places a limited number of dots on the most important dashboard elements.
+\end{itemize}
+
+\subsubsection{Analysis}
+
+The co-design data are analysed through:
+
+\begin{itemize}
+    \item \textbf{Thematic analysis} of the interview transcripts and screen recordings.
+    \item \textbf{Visual analysis} of the whiteboard exports (added, removed, moved, and prioritised elements).
+    \item \textbf{Priority matrix} based on card sorting and dot voting.
+    \item \textbf{Translation} of findings into concrete dashboard mock-ups and implementation decisions for Chapter~\ref{chap:design}.
+\end{itemize}
+
+\subsection{Exploratory Live Session with the Flow-LoL Prototype}
+
+In addition to the dashboard co-design interviews, one exploratory live session with the implemented Flow-LoL prototype was conducted in a supervised lab setting. The participant wore the Polar H10 chest belt and played one or more \textit{League of Legends} matches while the app ran on a university lab PC in the background. The webcam was recorded only for later qualitative review; no automated facial-affect analysis was performed, and the webcam stream was \textit{not} used for real-time flow inference. Only the ECG-derived HRV signal was processed in real time to infer the flow state.
+
+\subsubsection{Participant}
+
+[PLACEHOLDER: demographic information about the participant, e.g., age, gender, rank, competitive experience.]
 
 \subsubsection{Procedure}
 
 \begin{enumerate}
-    \item \textbf{Pre-session briefing:} informed consent (participant information, image/audio consent, and data-protection declaration), explanation of the lab-PC data handling, and H10 fitting. Each session lasts approximately 45--60 minutes, including a gameplay phase of roughly 20--30 minutes.
-    \item \textbf{Baseline recording:} short resting segment to document individual HRV baseline.
-    \item \textbf{Gameplay phase:} participants play ranked or custom LoL matches while the app records ECG and in-game events on the lab PC.
-    \item \textbf{Post-game review:} participant inspects the dashboard (flow timeline, event markers, break recommendation, replay links).
-    \item \textbf{Semi-structured interview:} feedback on perceived accuracy, usefulness, trust, and suggestions.
-    \item \textbf{Debriefing:} participants receive a written debriefing summarising the purpose of the study and their rights regarding data deletion.
+    \item \textbf{Pre-session briefing:} informed consent (participant information, image/audio consent, and data-protection declaration), explanation of the lab-PC data handling, and H10 fitting.
+    \item \textbf{Gameplay phase:} the participant played ranked or custom LoL matches while the app recorded ECG and in-game events on the lab PC.
+    \item \textbf{Post-game review:} the participant inspected the dashboard (flow timeline, event markers, break recommendation, replay links).
+    \item \textbf{Semi-structured debrief:} feedback on perceived accuracy, usefulness, trust, and suggestions.
+    \item \textbf{Debriefing:} the participant received a written debriefing summarising the purpose of the study and their rights regarding data deletion.
 \end{enumerate}
 
-\subsubsection{Materials to Insert}
+\subsubsection{Observations}
 
-\begin{itemize}
-    \item Recruitment flyer / information sheet.
-    \item Consent form.
-    \item Interview guideline (semi-structured questions).
-    \item Participant demographic table.
-\end{itemize}
+[PLACEHOLDER: technical observations from the session, e.g., sensor connection quality, number of matches, average session duration, predicted flow versus non-flow distribution, replay-linking success, any dropouts or artifacts.]
+
+\subsubsection{Participant Feedback}
+
+[PLACEHOLDER: summary of the debrief themes and representative quotes. Topics: perceived accuracy of the flow timeline, usefulness of the break recommendation, trust in the local processing, clarity of the dashboard, and any suggestions for real-time interventions.]
+
+\subsection{Optional Follow-Up Digital Interviews}
+
+If time permits after the co-design interviews, one or two short digital interviews may be conducted remotely via Microsoft Teams to gather additional feedback on the implemented Flow-LoL prototype. These interviews are optional and serve as supplementary formative input. They focus on the dashboard, perceived accuracy of the flow predictions, trust in the system, and suggestions for improvement.
 
 \subsection{Qualitative Evaluation Framework}
 
-The follow-up interviews are structured around the qualitative requirements (AF-01 to AF-10) and assess four dimensions:
+The qualitative evaluation is structured around the requirements (AF-01 to AF-10) and assesses:
 
 \begin{enumerate}
+    \item \textbf{Dashboard alignment:} Do the features prioritised by players match the reflection-oriented requirements (AF-05, AF-06, AF-09) derived in Phase 1?
     \item \textbf{Perceived flow-detection accuracy:} Does the timeline match the player's own flow/tilt perception?
     \item \textbf{Utility of post-game outputs:} Are the break recommendation, event markers, and replay links helpful?
     \item \textbf{Trust and transparency:} Is the local-on-PC processing acceptable? Is the feedback understandable?
     \item \textbf{Readiness for real-time interventions:} Notification suppression and adaptive volume attenuation are already implemented but disabled by default. Under what conditions would the player enable them, and what safeguards would be required?
 \end{enumerate}
 
-\subsection{Results Sections to Fill After the Live Pilot}
+\subsection{Results Sections to Fill After the Co-Design Interviews}
 
-\subsubsection{Descriptive Statistics}
+\subsubsection{Dashboard Design Results}
 
 \begin{itemize}
-    \item Number of matches recorded.
-    \item Average session duration.
-    \item Sensor connection quality (dropouts, artifacts).
-    \item Distribution of predicted flow versus non-flow windows.
+    \item Final whiteboard layout and grouped dashboard areas.
+    \item Feature prioritisation (Must have / Nice to have / Remove).
+    \item Persona-specific adaptations (competitive versus casual ranked player).
+    \item Mock-up figures derived from the whiteboards.
 \end{itemize}
 
 \subsubsection{Subjective Evaluation Results}
 
 \begin{itemize}
-    \item Summary of interview themes (coded with the same GTM workflow as Phase 1).
-    \item Representative quotes per dimension.
+    \item Summary of interview themes from the co-design sessions and the exploratory live session.
+    \item Representative quotes per evaluation dimension.
     \item Degree of requirement fulfillment (AF-01 to AF-10).
 \end{itemize}
 
@@ -99,17 +147,19 @@ The follow-up interviews are structured around the qualitative requirements (AF-
 \begin{itemize}
     \item Comparison of offline model confidence with subjective flow reports.
     \item Convergences and divergences between physiological signal and player experience.
+    \item Match between co-design dashboard priorities and implemented Flow-LoL features.
 \end{itemize}
 
 \subsection{Limitations of the Evaluation}
 
 \begin{itemize}
     \item Offline models are trained on secondary datasets with retrospective labels; generalization to live LoL is not guaranteed.
-    \item The planned live-pilot sample may be small and regionally constrained.
+    \item The co-design sample is small and design-oriented, not representative of all LoL players.
+    \item The exploratory live session includes only one participant and therefore provides formative impressions rather than generalisable findings.
     \item Self-reported flow/tilt remains subjective and may be influenced by match outcome.
-    \item The live pilot is positioned as a \textit{formative situation} \autocite{robinson2024notgood}: its purpose is to elicit rich design feedback from a mid-fidelity prototype, not to deliver a summative proof of system efficacy.
+    \item The evaluation is positioned as a \textit{formative situation} \autocite{robinson2024notgood}: its purpose is to elicit rich design feedback, not to deliver a summative proof of system efficacy.
 \end{itemize}
 
 \subsection{Summary}
 
-The quantitative baseline supports the design decision to deploy an ECG-only ensemble of up to eleven models. The live pilot will provide the subjective evidence needed to judge whether the reflection-first prototype fulfills its grounded-theory requirements and is accepted by competitive players. Because the pilot is framed as a formative situation \autocite{robinson2024notgood}, its primary contribution will be situated design knowledge about player acceptance and utility, rather than a controlled proof of performance impact.
+The quantitative baseline supports the design decision to deploy an ECG-only ensemble of up to eleven models. The dashboard co-design interviews provide the empirically grounded design decisions for the post-game dashboard. The exploratory live session and any optional follow-up digital interviews offer formative feedback on the Flow-LoL prototype. Together, these activities position the evaluation as a formative situation \autocite{robinson2024notgood} whose primary contribution is situated design knowledge about dashboard priorities, player acceptance, and prototype utility.

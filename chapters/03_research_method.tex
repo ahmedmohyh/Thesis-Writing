@@ -468,60 +468,62 @@ In practical terms, the implementation is treated as a prototype companion app t
 
 \subsection{Formative Situations as an Evaluation Stance}
 
-The live-pilot evaluation is not framed as a summative test of a finished product. The Flow-LoL prototype is a mid-fidelity artifact, and the supervised gameplay sessions are deliberately treated as \textbf{formative situations} in the sense proposed by \textcite{robinson2024notgood}. Robinson et al. argue that Research-through-Design (RtD) artifacts at intermediate stages of development should be examined in situations that match their provisionality, rather than being forced into premature summative evaluation. The purpose of such formative situations is to elicit rich, subjective feedback that informs subsequent design iterations and produces shareable design knowledge.
+The evaluation is not framed as a summative test of a finished product. The Flow-LoL prototype and the dashboard co-design sessions are deliberately treated as \textbf{formative situations} in the sense proposed by \textcite{robinson2024notgood}. Robinson et al. argue that Research-through-Design (RtD) artifacts at intermediate stages of development should be examined in situations that match their provisionality, rather than being forced into premature summative evaluation. The purpose of such formative situations is to elicit rich, subjective feedback that informs subsequent design iterations and produces shareable design knowledge.
 
-The five criteria proposed by \textcite{robinson2024notgood} map directly onto the evaluation planned for this thesis:
+The five criteria proposed by \textcite{robinson2024notgood} map directly onto the evaluation planned for this thesis (see Table~\ref{tab:formative_situations}).
 
 \begin{table}[htbp]
     \centering
     \scriptsize
-    \caption{Mapping the live-pilot evaluation to the formative-situation criteria of \textcite{robinson2024notgood}.}
+    \caption{Mapping the evaluation to the formative-situation criteria of \textcite{robinson2024notgood}.}
     \renewcommand{\arraystretch}{1.4}
     \begin{tabularx}{\linewidth}{|l|X|X|}
         \hline
         \rowcolor{black}
         \textbf{\color{white} Criterion} & \textbf{\color{white} Meaning} & \textbf{\color{white} How this thesis satisfies it} \\
         \hline
-        C1 & Well fitted to the RtD questions & RQ2 concerns design requirements and intervention mechanisms; the pilot asks whether reflection outputs are useful and trustworthy. \\
+        C1 & Well fitted to the RtD questions & RQ2 concerns design requirements and intervention mechanisms; the co-design interviews ask how the post-game dashboard should look and feel. \\
         \hline
-        C2 & Draws upon related best practices & The pilot uses semi-structured interviews, GTM coding, established HRV analysis, and LOSO cross-validation from prior work. \\
+        C2 & Draws upon related best practices & The qualitative strand uses semi-structured interviews, GTM coding, and established co-design methods; the quantitative strand uses validated HRV analysis and LOSO cross-validation. \\
         \hline
-        C3 & Of appropriate weight for the prototype & Reflection features are enabled by default; autonomous notification suppression and audio attenuation remain opt-in, matching the prototype's provisional state. \\
+        C3 & Of appropriate weight for the prototype & The dashboard is designed iteratively with players; real-time autonomous interventions remain opt-in, matching the prototype's provisional state. \\
         \hline
-        C4 & Designer positioned appropriately & The researcher observes and interviews; the app keeps the player and researcher in control through manual overrides and configurable thresholds. \\
+        C4 & Designer positioned appropriately & The researcher facilitates the co-design sessions and observes; the app keeps the player in control through manual overrides and configurable thresholds. \\
         \hline
-        C5 & Participants have an active role & Players can toggle models, enable or disable interventions, delete their own data, and shape the feedback through qualitative responses. \\
+        C5 & Participants have an active role & Players create dashboard elements, rank features, compare personas, and shape the design through qualitative feedback. \\
         \hline
     \end{tabularx}
     \label{tab:formative_situations}
 \end{table}
 
-By positioning the live pilot as a formative situation, the thesis avoids claiming that the prototype already improves ranked performance or reliably induces flow. Instead, it collects the situated feedback needed to decide which reflection features and interventions are worth refining in future iterations.
+By positioning the evaluation as a formative situation, the thesis avoids claiming that the prototype already improves ranked performance or reliably induces flow. Instead, it collects the situated feedback needed to decide which dashboard features and interventions are worth refining in future iterations.
 
 \subsection{Evaluation of the Adaptive System}
-The evaluation of the developed solution follows a qualitative validation approach designed to assess the practical utility and experiential acceptance of the system. Crucially, the success criteria for the evaluation are \textbf{directly mapped back to the design requirements identified in the first phase}, ensuring that the system's performance is judged against the actual needs of e-sports practitioners.
+The evaluation of the developed solution follows a mixed-method validation approach designed to assess the practical utility, experiential acceptance, and design appropriateness of the system. The success criteria are \textbf{directly mapped back to the design requirements identified in the first phase}, ensuring that the system's performance is judged against the actual needs of e-sports practitioners.
 
-\subsubsection{Interview-Based Evaluation Process}
-To assess the system's effectiveness, a second round of \textbf{semi-structured interviews} is conducted, utilizing a live pilot approach. In this phase, participants are equipped with the \textbf{Polar H10 ECG chest belt} and the \textbf{webcam} records the session while they play LoL. The app runs in the background, classifies flow in real time from the ECG stream, and generates post-game outputs (timeline, break recommendation, replay links). This setup allows for immediate post-game feedback regarding the perceived accuracy of flow detection and the utility of the reflection-oriented interventions.
+\subsubsection{Dashboard Co-Design Interviews}
+The primary evaluation activity is a series of online co-design interviews with competitive \textit{League of Legends} players. These interviews do not evaluate the existing Flow-LoL app directly; instead, they co-design the post-game dashboard from scratch. The goal is to understand which information players want to see after a match, how flow, tilt, kills, deaths, and objectives should be visualised, and which features are essential versus optional. The interviews use Microsoft Whiteboard as a collaborative canvas and follow the iterative procedure described in Section~\ref{subsec:dashboard_coding}.
 
-The prototype deployed in the live pilot is identical for all participants: an ensemble of ECG-only classifiers trained on the best-performing BIRAFFE2 and Irshad/PhySF configurations. A between-subject model allocation was not performed, because the final app architecture deliberately merges both data sources into one ensemble rather than exposing participants to a single dataset-specific model. Webcam data are not used for online classification; they are available only for post-hoc reflection and qualitative validation.
+\subsubsection{Exploratory Live Session with the Prototype}
+In addition to the co-design interviews, one exploratory live session with the implemented Flow-LoL prototype was conducted in a supervised lab setting. The participant wore the Polar H10 chest belt while playing one or more ranked or custom \textit{League of Legends} matches. The app recorded ECG and in-game events, generated post-game outputs, and was followed by a short semi-structured debrief. Webcam recording was available for post-hoc review but was not used for real-time inference. This session provides formative feedback on the prototype's technical fit and the perceived usefulness of the reflection outputs; it is not treated as a controlled summative evaluation. [PLACEHOLDER: detailed participant information, session duration, number of matches, technical observations, and participant quotes will be inserted here once the narrative is provided.]
 
-For participants who are unable to attend the live sessions, a \textbf{video-elicitation methodology} can be employed. These interviewees are shown recordings of a LoL session where the physio-adaptive system was applied to another player, including the synchronized ECG-derived predictions, webcam footage, and the post-game dashboard outputs. Based on this demonstration, participants provide expert feedback on the system's logic and its perceived impact on the gaming experience. This dual approach combines direct user experience with broader expert assessment.
-
-During these interviews, e-sports athletes are presented with the functional logic and adaptive responses of the prototype (e.g., through a demonstration of the dashboard or a guided walkthrough of the intervention triggers). The interviews aim to capture the "expert-in-the-loop" perspective, allowing participants to evaluate whether the system's actions align with their professional experience of competitive play. By using the same semi-structured format as the first phase, the study ensures a consistent dialogue that tracks how the initial requirements have been translated into technical features.
+\subsubsection{Optional Follow-Up Digital Interviews}
+If time permits after the co-design interviews, one or two short digital interviews may be conducted to gather additional feedback on the implemented Flow-LoL prototype. These interviews would be conducted remotely via Microsoft Teams and would focus on the dashboard, perceived accuracy, trust, and suggestions for improvement. They are optional and serve as supplementary formative input rather than as a separate evaluation phase.
 
 \subsubsection{Triangulation and Validity Strategy}
-The validity of the research is established through a triangulation strategy that compares the technical outputs of the implementation with the subjective feedback of the players:
+The validity of the research is established through a triangulation strategy that compares the technical outputs of the implementation with the subjective feedback of the players and the design decisions from the co-design sessions:
 
 \begin{enumerate}
     \item \textbf{Quantitative Baseline Assessment:} The underlying machine learning models, developed using the secondary physiological datasets in the previous phase, are evaluated using \textit{Leave-One-Subject-Out (LOSO)} Cross-Validation. Standard metrics such as Accuracy, F1-score, AUC, and inference latency are used to verify the objective reliability of the state-inference logic before it is subjected to user evaluation. The best BIRAFFE2-derived and Irshad/PhySF-derived ECG-only models are exported and combined into the live ensemble. Offline benchmarking includes the full multimodal space (ECG, EDA, EEG, webcam affect) for interpretability, but only ECG-only models are admitted to the live prototype.
 
-    \item \textbf{Qualitative Requirement Fulfillment:} The primary evaluation of the adaptive system is the \textbf{degree of requirement fulfillment} as determined through the follow-up semi-structured interviews. The evaluation focuses on:
+    \item \textbf{Qualitative Requirement Fulfillment:} The primary evaluation of the adaptive system is the \textbf{degree of requirement fulfillment} as determined through the co-design interviews and the exploratory live session. The evaluation focuses on:
     \begin{itemize}
-        \item \textbf{Heuristic Alignment:} Does the system's post-game feedback accurately address the specific triggers and inhibitors of focus identified by players in the first phase?
-        \item \textbf{Perceived Trust and Transparency:} Do the players find the reflection-oriented outputs trustworthy, and is the system's behavior clear enough to avoid causing "automation surprise" during or after a match?
-        \item \textbf{Contextual Practical Suitability:} Based on participants' experience in ranked, semi-professional, or professional-adjacent LoL contexts, is the proposed reflection companion perceived as useful for structured training, scrims, or tournament-like preparation? Since the study does not deploy the system in official high-stakes tournaments, this criterion assesses perceived transferability and practical plausibility rather than definitive suitability for professional match settings.
+        \item \textbf{Dashboard alignment:} Do the features prioritised by players match the reflection-oriented requirements (AF-05, AF-06, AF-09) derived in Phase 1?
+        \item \textbf{Perceived trust and transparency:} Do participants find the dashboard and the flow signal trustworthy, and is the system's behaviour clear enough to avoid causing "automation surprise"?
+        \item \textbf{Contextual practical suitability:} Is the proposed reflection companion perceived as useful for structured training, ranked play, or post-match review?
     \end{itemize}
+
+    \item \textbf{Design-Implementation Convergence:} The final dashboard design from the co-design interviews is compared with the implemented Flow-LoL prototype to identify matches, gaps, and future implementation priorities.
 \end{enumerate}
 
-By comparing the technical performance metrics of the models with the qualitative feedback from the expert interviews, the study identifies points of convergence or divergence. This ensures that the final evaluation determines whether the system provides a contextually appropriate solution that effectively supports the player's state.
+By comparing the technical performance metrics of the models with the qualitative feedback from the co-design sessions and the exploratory live session, the study identifies points of convergence or divergence. This ensures that the final evaluation determines whether the system provides a contextually appropriate solution that effectively supports the player's state.
