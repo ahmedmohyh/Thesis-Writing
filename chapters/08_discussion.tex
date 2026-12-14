@@ -2,7 +2,7 @@
 
 This thesis contributes to the intersection of physiological computing, adaptive systems, and competitive gaming in three ways.
 
-First, it provides a \textbf{domain-specific requirements baseline} for flow-support systems in \textit{League of Legends}. By triangulating active players, game-design experts, and physiological-computing specialists through grounded-theory coding, the study identifies ten concrete requirements (AF-01 to AF-10) that go beyond generic flow theory. These requirements make the abstract concept of \enquote{flow support} actionable for system design.
+First, it provides a \textbf{domain-specific requirements baseline} for flow-support systems in \textit{League of Legends}. By triangulating active players, game-design experts, and physiological-computing specialists through grounded-theory coding, the study identifies ten concrete requirements (summarised in Chapter~\ref{chap:method}, Section~\ref{subsec:requirements}) that go beyond generic flow theory. These requirements make the abstract concept of \enquote{flow support} actionable for system design.
 
 Second, the thesis adds \textbf{empirical evidence on the predictability of flow from ECG}. The offline experiments confirm prior work showing that HRV carries flow-related signal \autocite{9296229}, but they also highlight a critical methodological confound: subject-specific resting physiology can dominate between-subject HRV differences. The finding that baseline correction raises AUC from near-chance levels to 0.677 (and 0.790 in the extreme-percentile setting) is a methodological insight that should inform future wearable flow-detection studies.
 
@@ -26,7 +26,7 @@ The best AUCs rely on baseline correction and extreme-percentile labeling. Real-
 
 \subsubsection{Scope Limitations}
 
-Notification suppression, audio attenuation, and the screen-edge status box are already implemented in the app but are disabled by default; peripheral light cues are not implemented and remain deferred until the live signal is validated. The app also does not yet include the pre-game readiness widget (AF-01), player-specific threshold learning (AF-07), or a multi-user team-mode dashboard (AF-10).
+Notification suppression, audio attenuation, and the screen-edge status box are already implemented in the app but are disabled by default; peripheral light cues are not implemented and remain deferred until the live signal is validated. The app also does not yet include the pre-game readiness widget, player-specific threshold learning, or a multi-user team-mode dashboard.
 
 \subsubsection{Evaluation Limitations}
 
@@ -37,10 +37,10 @@ The live-pilot evaluation has not yet been conducted. Claims about user acceptan
 Four directions follow naturally from this work:
 
 \begin{enumerate}
-    \item \textbf{Pre-game readiness widget (AF-01):} add a short pre-match screen that records a resting baseline, asks the player to self-report energy/focus/frustration, and outputs a warm-up or queueing recommendation. The existing baseline-correction infrastructure can be reused, and the qualitative interviews already show that players value warm-up routines before ranked sessions.
-    \item \textbf{Live validation and personalization (AF-07):} collect primary LoL data with continuous or post-match flow labels, and learn player- and role-specific thresholds rather than relying on cross-subject baselines. Longitudinal recordings per player would enable personalized baselines and improve the accuracy of both reflection outputs and real-time interventions.
-    \item \textbf{Real-time intervention escalation (AF-02/AF-04):} notification suppression and adaptive volume attenuation are already implemented but disabled by default. Future work should evaluate whether enabling them improves perceived flow and whether the screen-edge status box is a sufficiently non-intrusive cue during actual ranked play. Peripheral light cues remain a future option once the live signal is validated.
-    \item \textbf{Team and coach views (AF-10):} extend the single-player dashboard to a team-mode view that aggregates flow/tilt signals from multiple players, each wearing their own H10. The app architecture already stores per-session data locally; a coach dashboard could synchronize these sessions over a local network and visualize team-wide flow alignment, which would be valuable for scrims and team training without exposing individual data externally.
+    \item \textbf{Pre-game readiness widget:} add a short pre-match screen that records a resting baseline, asks the player to self-report energy/focus/frustration, and outputs a warm-up or queueing recommendation. The existing baseline-correction infrastructure can be reused, and the qualitative interviews already show that players value warm-up routines before ranked sessions.
+    \item \textbf{Live validation and personalization:} collect primary LoL data with continuous or post-match flow labels, and learn player- and role-specific thresholds rather than relying on cross-subject baselines. Longitudinal recordings per player would enable personalized baselines and improve the accuracy of both reflection outputs and real-time interventions.
+    \item \textbf{Real-time intervention escalation:} notification suppression and adaptive volume attenuation are already implemented but disabled by default. Future work should evaluate whether enabling them improves perceived flow and whether the screen-edge status box is a sufficiently non-intrusive cue during actual ranked play. Peripheral light cues remain a future option once the live signal is validated.
+    \item \textbf{Team and coach views:} extend the single-player dashboard to a team-mode view that aggregates flow/tilt signals from multiple players, each wearing their own H10. The app architecture already stores per-session data locally; a coach dashboard could synchronize these sessions over a local network and visualize team-wide flow alignment, which would be valuable for scrims and team training without exposing individual data externally.
     \item \textbf{Multimodal online fusion:} reintroduce webcam affect or additional physiological signals only when robust, low-latency online extraction is available and the added modality demonstrably improves live accuracy.
 \end{enumerate}
 

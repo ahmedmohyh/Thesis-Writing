@@ -1,16 +1,16 @@
 \subsection{From Qualitative Requirements to Design Principles}
 
-The grounded-theory analysis of the player and expert interviews produced ten adaptive-system requirements (AF-01 to AF-10). They can be grouped into four design concerns that shape the prototype:
+The grounded-theory analysis of the player and expert interviews produced ten adaptive-system requirements for physio-adaptive flow support (summarised in Chapter~\ref{chap:method}, Section~\ref{subsec:requirements}). They can be grouped into four design concerns that shape the prototype:
 
 \begin{itemize}
-    \item \textbf{Sensing and multimodality (AF-03):} The system should combine non-intrusive physiological sensing with behavioral cues, but without disturbing competitive play.
-    \item \textbf{Preparation and personalization (AF-01, AF-07, AF-10):} Players want readiness feedback before a match and personal or team-aware thresholds, yet these require longitudinal data that are not available at first deployment.
-    \item \textbf{In-game protection (AF-02, AF-04):} Disturbance reduction and communication-safe interventions are highly desired, but they are also the most sensitive because any wrong autonomous action can hurt performance.
-    \item \textbf{Post-game reflection (AF-05, AF-06, AF-09):} Players and experts strongly value looking back at a match, linking flow episodes to in-game events, and receiving actionable recovery advice.
-    \item \textbf{Privacy and transparency (AF-08):} All processing should remain local, and the player must retain full control over data and deletion.
+    \item \textbf{Sensing and multimodality:} The system should combine non-intrusive physiological sensing with behavioral cues, but without disturbing competitive play.
+    \item \textbf{Preparation and personalization:} Players want readiness feedback before a match and personal or team-aware thresholds, yet these require longitudinal data that are not available at first deployment.
+    \item \textbf{In-game protection:} Disturbance reduction and communication-safe interventions are highly desired, but they are also the most sensitive because any wrong autonomous action can hurt performance.
+    \item \textbf{Post-game reflection:} Players and experts strongly value looking back at a match, linking flow episodes to in-game events, and receiving actionable recovery advice.
+    \item \textbf{Privacy and transparency:} All processing should remain local, and the player must retain full control over data and deletion.
 \end{itemize}
 
-These requirements conflict in one important way: the most desired real-time protections (AF-02, AF-04) are also the riskiest to deploy when classification performance is still modest. The design therefore follows a \textbf{reflection-first strategy}: the first deployable artifact is a post-game companion that still generates the flow state signal needed for future real-time interventions, but uses that signal first in a safe, inspectable, and overrideable form. This decision is consistent with the measurement-paradox argument in flow research \autocite{9296229}: any interruption during play risks breaking the very state the system is meant to protect. Post-game feedback avoids that paradox while still creating value for training and self-regulation.
+These requirements conflict in one important way: the most desired real-time protections (disturbance reduction and communication-safe intervention) are also the riskiest to deploy when classification performance is still modest. The design therefore follows a \textbf{reflection-first strategy}: the first deployable artifact is a post-game companion that still generates the flow state signal needed for future real-time interventions, but uses that signal first in a safe, inspectable, and overrideable form. This decision is consistent with the measurement-paradox argument in flow research \autocite{9296229}: any interruption during play risks breaking the very state the system is meant to protect. Post-game feedback avoids that paradox while still creating value for training and self-regulation.
 
 \subsection{Design Principles}
 
@@ -38,37 +38,37 @@ This architecture is intentionally narrow in its live sensing path but broad in 
 
 \subsection{Mapping Requirements to Implemented Features}
 
-Table~\ref{tab:req_mapping} maps each AF requirement to the concrete feature or future hook in the prototype.
+Table~\ref{tab:req_mapping} maps each requirement from Chapter~\ref{chap:method}, Section~\ref{subsec:requirements} to the concrete feature or future hook in the prototype.
 
 \begin{table}[htbp]
     \centering
     \scriptsize
-    \caption{Mapping of AF requirements to implemented prototype features.}
+    \caption{Mapping of qualitative requirements to implemented prototype features.}
     \renewcommand{\arraystretch}{1.3}
     \begin{tabularx}{\linewidth}{|l|L|L|}
         \hline
         \rowcolor{black}
         \textbf{\color{white} Requirement} & \textbf{\color{white} Concern} & \textbf{\color{white} Prototype realization} \\
         \hline
-        AF-01 Pre-game readiness & Preparation & Not implemented; could be realized through a short baseline/warm-up widget before the first match \\
+        Pre-game readiness & Preparation & Not implemented; could be realized through a short baseline/warm-up widget before the first match \\
         \hline
-        AF-02 Disturbance reduction & In-game protection & Implemented but disabled by default: notification muting via registry toggle \\
+        Disturbance reduction & In-game protection & Implemented but disabled by default: notification muting via registry toggle \\
         \hline
-        AF-03 Multimodal sensing & Sensing & ECG for live inference; webcam recorded for post-hoc reflection; EDA only in offline benchmark \\
+        Multimodal sensing & Sensing & ECG for live inference; webcam recorded for post-hoc reflection; EDA only in offline benchmark \\
         \hline
-        AF-04 Communication-safe intervention & In-game protection & Implemented but disabled by default: adaptive volume + screen-edge status box \\
+        Communication-safe intervention & In-game protection & Implemented but disabled by default: adaptive volume + screen-edge status box \\
         \hline
-        AF-05 Post-game timeline & Reflection & Implemented: flow trajectory + kill/death/objective markers \\
+        Post-game timeline & Reflection & Implemented: flow trajectory + kill/death/objective markers \\
         \hline
-        AF-06 Replay integration & Reflection & Implemented: \texttt{.rofl} scanning, linking, and reflection prompts \\
+        Replay integration & Reflection & Implemented: \texttt{.rofl} scanning, linking, and reflection prompts \\
         \hline
-        AF-07 Personal thresholds & Personalization & Not implemented; longitudinal recordings would be needed to learn player-specific baselines \\
+        Personal thresholds & Personalization & Not implemented; longitudinal recordings would be needed to learn player-specific baselines \\
         \hline
-        AF-08 Privacy and transparency & Privacy & Implemented: local paths, configurable storage, per-session and delete-all controls \\
+        Privacy and transparency & Privacy & Implemented: local paths, configurable storage, per-session and delete-all controls \\
         \hline
-        AF-09 Tilt/break recommendation & Reflection & Implemented: rule-based post-match advice \\
+        Tilt/break recommendation & Reflection & Implemented: rule-based post-match advice \\
         \hline
-        AF-10 Team-mode detection & Personalization & Partially implemented: queue type (Solo/Duo/Flex/etc.) via LCU API; multi-user team dashboard is future work \\
+        Team-mode detection & Personalization & Partially implemented: queue type (Solo/Duo/Flex/etc.) via LCU API; multi-user team dashboard is future work \\
         \hline
     \end{tabularx}
     \label{tab:req_mapping}

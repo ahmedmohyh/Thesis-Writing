@@ -87,25 +87,31 @@ In addition to the dashboard co-design interviews, one exploratory live session 
 
 \subsubsection{Participant}
 
-[PLACEHOLDER: demographic information about the participant, e.g., age, gender, rank, competitive experience.]
+The participant was a 22-year-old male Diamond-tier mid-lane player with six years of ranked experience. He was recruited through a personal contact (the researcher's brother) and had no prior exposure to the Flow-LoL prototype.
 
 \subsubsection{Procedure}
 
-\begin{enumerate}
-    \item \textbf{Pre-session briefing:} informed consent (participant information, image/audio consent, and data-protection declaration), explanation of the lab-PC data handling, and H10 fitting.
-    \item \textbf{Gameplay phase:} the participant played ranked or custom LoL matches while the app recorded ECG and in-game events on the lab PC.
-    \item \textbf{Post-game review:} the participant inspected the dashboard (flow timeline, event markers, break recommendation, replay links).
-    \item \textbf{Semi-structured debrief:} feedback on perceived accuracy, usefulness, trust, and suggestions.
-    \item \textbf{Debriefing:} the participant received a written debriefing summarising the purpose of the study and their rights regarding data deletion.
-\end{enumerate}
+The session was conducted on 22 November 2026 in the lab of the Chair of Information Systems and Artificial Intelligence in Marketing at the University of Duisburg-Essen. The researcher ran the Flow-LoL app on a university lab PC while the participant wore the Polar H10 chest belt and played a single ranked \textit{League of Legends} match. The webcam recorded the session in the background for later qualitative review; it was not used for real-time inference. Only the ECG-derived HRV signal was processed in real time to infer the flow state. The researcher observed the session without intervening during gameplay. After the match, the participant inspected the dashboard and the screen-edge status box, followed by a short semi-structured debrief. At the end of the session, the participant received a written debriefing summarising the purpose of the study and his rights regarding data deletion.
+
+The total session duration was approximately 40--50 minutes. The break-recommendation feature and replay-linking feature were not active in the build used during this session.
 
 \subsubsection{Observations}
 
-[PLACEHOLDER: technical observations from the session, e.g., sensor connection quality, number of matches, average session duration, predicted flow versus non-flow distribution, replay-linking success, any dropouts or artifacts.]
+Technically, the session ran smoothly. The Polar H10 connected reliably via Bluetooth, and no sensor dropouts or artifacts were observed. The app recorded ECG and in-game events in the background while the participant played one ranked match. Replay linking was disabled in this build, so no replay files were linked automatically. The webcam recorded continuously for later review.
+
+Of the recorded match duration, approximately 20\% of the 60-second windows were classified as flow, corresponding to roughly 12 minutes of the total session. The remaining windows were classified as non-flow. Kills, deaths, and objectives were clearly marked on the post-game timeline.
 
 \subsubsection{Participant Feedback}
 
-[PLACEHOLDER: summary of the debrief themes and representative quotes. Topics: perceived accuracy of the flow timeline, usefulness of the break recommendation, trust in the local processing, clarity of the dashboard, and any suggestions for real-time interventions.]
+During the debrief, the participant reported that the flow/no-flow timeline aligned well with his own recollection of the match. He specifically noted that kills and deaths coincided with the predicted states in a plausible way and found the link between physiological signal and game events interesting.
+
+The most useful element for him was the small screen-edge status box displayed on a secondary monitor. It turned green when the ensemble predicted a flow state, and the participant reported that this helped him stay concentrated and gave him immediate feedback without interrupting the game.
+
+The post-game dashboard, however, was not self-explanatory on first view. The participant needed an explanation from the researcher to understand what the timeline and markers meant. Once explained, he understood the concept, but this indicates that the dashboard needs clearer labels, a legend, and onboarding for first-time users.
+
+Regarding real-time interventions, the participant said he would be willing to enable notification muting or adaptive volume attenuation. He noted that the lab PC already had notifications disabled, so he could not test the practical effect during this session.
+
+In summary, the exploratory session confirmed that the technical pipeline works reliably in a lab setting and that real-time feedback can be perceived as helpful, while the post-game dashboard requires redesign to be understandable without researcher guidance.
 
 \subsection{Optional Follow-Up Digital Interviews}
 
@@ -113,10 +119,10 @@ If time permits after the co-design interviews, one or two short digital intervi
 
 \subsection{Qualitative Evaluation Framework}
 
-The qualitative evaluation is structured around the requirements (AF-01 to AF-10) and assesses:
+The qualitative evaluation is structured around the ten requirements derived in Chapter~\ref{chap:method}, Section~\ref{subsec:requirements} and assesses:
 
 \begin{enumerate}
-    \item \textbf{Dashboard alignment:} Do the features prioritised by players match the reflection-oriented requirements (AF-05, AF-06, AF-09) derived in Phase 1?
+    \item \textbf{Dashboard alignment:} Do the features prioritised by players match the reflection-oriented requirements (post-game timeline, replay integration, and tilt/break recommendation) derived in Phase 1?
     \item \textbf{Perceived flow-detection accuracy:} Does the timeline match the player's own flow/tilt perception?
     \item \textbf{Utility of post-game outputs:} Are the break recommendation, event markers, and replay links helpful?
     \item \textbf{Trust and transparency:} Is the local-on-PC processing acceptable? Is the feedback understandable?
@@ -139,7 +145,7 @@ The qualitative evaluation is structured around the requirements (AF-01 to AF-10
 \begin{itemize}
     \item Summary of interview themes from the co-design sessions and the exploratory live session.
     \item Representative quotes per evaluation dimension.
-    \item Degree of requirement fulfillment (AF-01 to AF-10).
+    \item Degree of requirement fulfillment (Chapter~\ref{chap:method}, Section~\ref{subsec:requirements}).
 \end{itemize}
 
 \subsubsection{Triangulation}

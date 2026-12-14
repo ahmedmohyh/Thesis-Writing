@@ -117,85 +117,85 @@ The software facilitates the iterative transition between data collection and an
     \item \textbf{Selective Coding:} A central core category, such as \enquote{User-Centric Requirements for Physio-Adaptive Flow Support,} is identified. This category integrates the previously identified inhibitors and facilitators to explain the overarching conditions under which an e-sports athlete accepts or rejects autonomous system interventions. By centering the analysis on these requirements, the qualitative strand provides a direct blueprint for the technical implementation in the subsequent phase.
 \end{itemize}
 
-\subsection{Derived Requirements AF-01 to AF-10}
+\subsection{Derived Requirements}\label{subsec:requirements}
 
-The selective coding produced ten adaptive-system requirements (AF-01 to AF-10), summarized in Table~\ref{tab:af_requirements}. The table shows each requirement's type, target perspective, a short formulation, and its relative priority in the interview material.
+The selective coding produced ten adaptive-system requirements, summarized in Table~\ref{tab:requirements}. The table shows each requirement's type, target perspective, a short formulation, and its relative priority in the interview material.
 
 \begin{table}[htbp]
     \centering
     \scriptsize
-    \caption{Requirements AF-01 to AF-10 derived from the interviews.}
+    \caption{Requirements derived from the interviews.}
     \renewcommand{\arraystretch}{1.4}
-    \begin{tabularx}{\linewidth}{|l|l|X|l|}
+    \begin{tabularx}{\linewidth}{|l|X|l|}
         \hline
         \rowcolor{black}
-        \textbf{\color{white} ID} & \textbf{\color{white} Type} & \textbf{\color{white} Requirement} & \textbf{\color{white} Priority} \\
+        \textbf{\color{white} Type} & \textbf{\color{white} Requirement} & \textbf{\color{white} Priority} \\
         \hline
-        AF-01 & Functional & Pre-game flow readiness: measure or let the player enter energy, focus, and residual frustration before the first match and output an adapted warm-up recommendation. & Medium \\
+        Functional & Pre-game flow readiness: measure or let the player enter energy, focus, and residual frustration before the first match and output an adapted warm-up recommendation. & Medium \\
         \hline
-        AF-02 & Functional & Context-based disturbance reduction: automatically filter or mute phone notifications, Discord alerts, and second-monitor notifications during high concentration. & Medium \\
+        Functional & Context-based disturbance reduction: automatically filter or mute phone notifications, Discord alerts, and second-monitor notifications during high concentration. & Medium \\
         \hline
-        AF-03 & Functional & Multimodal state sensing: fuse webcam-based facial cues with ECG/HRV; chest belt as optional reference. & High \\
+        Functional & Multimodal state sensing: fuse webcam-based facial cues with ECG/HRV; chest belt as optional reference. & High \\
         \hline
-        AF-04 & Functional & Communication-safe real-time intervention: deliver interventions only at non-critical moments or at the screen edge. & Medium \\
+        Functional & Communication-safe real-time intervention: deliver interventions only at non-critical moments or at the screen edge. & Medium \\
         \hline
-        AF-05 & Functional & Post-game flow timeline: generate a match timeline marking flow, frustration, and neutral phases linked to kills, deaths, objectives, and teamfights. & High \\
+        Functional & Post-game flow timeline: generate a match timeline marking flow, frustration, and neutral phases linked to kills, deaths, objectives, and teamfights. & High \\
         \hline
-        AF-06 & Functional & Replay integration and reflection prompts: jump from timeline markers to replay positions and provide reflection prompts. & Medium \\
+        Functional & Replay integration and reflection prompts: jump from timeline markers to replay positions and provide reflection prompts. & Medium \\
         \hline
-        AF-07 & Functional & Personalization and learning: learn player- and role-specific thresholds for flow and frustration. & Low \\
+        Functional & Personalization and learning: learn player- and role-specific thresholds for flow and frustration. & Low \\
         \hline
-        AF-08 & Non-functional & Privacy and transparency: process data locally or transparently, show what is stored, and allow deletion. & High \\
+        Non-functional & Privacy and transparency: process data locally or transparently, show what is stored, and allow deletion. & High \\
         \hline
-        AF-09 & Functional & Tilt detection and break recommendation: recognize tilt indicators and recommend a break after a match. & Medium \\
+        Functional & Tilt detection and break recommendation: recognize tilt indicators and recommend a break after a match. & Medium \\
         \hline
-        AF-10 & Functional & Team-mode detection: distinguish SoloQ from team/Flex play to shape interventions and post-game analysis. & Low \\
+        Functional & Team-mode detection: distinguish SoloQ from team/Flex play to shape interventions and post-game analysis. & Low \\
         \hline
     \end{tabularx}
-    \label{tab:af_requirements}
+    \label{tab:requirements}
 \end{table}
 
 \subsubsection{How the requirements were selected}
 
-Each requirement in Table~\ref{tab:af_requirements} was selected because it is supported by multiple player codes \emph{and} by at least one aligned expert requirement (EF-01 to EF-10). High-priority requirements are those that emerged repeatedly across player interviews and were strongly endorsed by experts as technically or ethically feasible. Medium- and low-priority requirements are still included because they represent distinct design concerns (preparation, real-time protection, personalization, team play) that shape the overall architecture, even if they are not fully implemented in the first prototype.
+Each requirement in Table~\ref{tab:requirements} was selected because it is supported by multiple player codes \emph{and} by at least one aligned expert requirement (EF-01 to EF-10). High-priority requirements are those that emerged repeatedly across player interviews and were strongly endorsed by experts as technically or ethically feasible. Medium- and low-priority requirements are still included because they represent distinct design concerns (preparation, real-time protection, personalization, team play) that shape the overall architecture, even if they are not fully implemented in the first prototype.
 
 \subsubsection{Representative evidence from the interviews}
 
 The following power quotes illustrate how the requirements are grounded in the interview material. They are not exhaustive but capture the most direct statements linking a participant need to a system requirement. Player quotes are reproduced in the original German to preserve nuance; expert quotes are reproduced in the language of the respective interview.
 
-\paragraph{AF-01 Pre-game readiness.}
+\paragraph{Pre-game readiness.}
 A high-ELO player described his team's warm-up routine: \begin{quote}Wir versuchen meistens ne Stunde vor dem Match zusammenzukommen und ein paar Spiele zusammen zu spielen, ob das jetzt geranked ist oder andere Spielmodi, Hauptsache ein bisschen die H\"ande sozusagen warm machen.\end{quote} Another player linked self-imposed session limits to climbing: \begin{quote}Ich habe, als ich von 300 LP auf die 700 hochgegangen bin \dots{} das war \"uber Wochen, wo ich konstant mir eine selbstauferlegte Regel gemacht habe, n\"amlich spiele ich maximal 3 Runden am Tag \dots{} sobald ich verliere, mache ich mindestens 3 Stunden Pause.\end{quote}
 
-\paragraph{AF-02 Disturbance reduction.}
+\paragraph{Disturbance reduction.}
 One player explicitly wished for automatic notification muting: \begin{quote}wenn das System dann automatisch, wenn ich im Flowzustand bin, sozusagen alle Benachrichtigungen stumm schaltet, vielleicht die Beleuchtung in meinem Zimmer anpasst, dass die halt auf die Augen angepasst ist, dann w\"ar das \dots{} gut.\end{quote} Another player named digital distractions as a frequent flow breaker: \begin{quote}Das ist also h\"aufig irgendwelche Nachrichten, ob es jetzt am Handy ist oder per Discord, wenn irgendwas reintrudelt. Das zieht einen nat\"urlich raus.\end{quote}
 
-\paragraph{AF-03 Multimodal sensing.}
+\paragraph{Multimodal sensing.}
 Players preferred the webcam as the least invasive sensor: \begin{quote}Von den Dingen wahrscheinlich die Kamera einfach nur, weil die am allerwenigsten invasiv ist.\end{quote} Another explained why wearables can feel intrusive during play: \begin{quote}Tats\"achlich eher die Webcam, weil ich trag zwar Uhren, aber beim Zocken geht das f\"ur mich gar nicht. \dots{} das ist immer ein st\"orender Faktor.\end{quote}
 
-\paragraph{AF-04 Communication-safe intervention.}
+\paragraph{Communication-safe intervention.}
 One player was skeptical about real-time overlays: \begin{quote}Ich glaube, das k\"onnte mich ablenken, wenn ich diese Information \dots{} w\"ahrend des Spielens bekommen w\"urde, ich glaub das w\"urde mich ein bisschen ablenken.\end{quote} Another argued for recording and reflection instead: \begin{quote}Wenn ich in den Flow-Zustand reinkomme, dann komme ich ja direkt wieder raus, je nachdem, wie die gemacht wird. Und deshalb glaube ich, es w\"are smarter, das so zu machen, dass es aufzeichnet, was passiert ist \dots{} Und dann kann man sich das r\"uckbilden.\end{quote}
 
-\paragraph{AF-05 Post-game timeline.}
+\paragraph{Post-game timeline.}
 A player valued being able to map flow phases to game events: \begin{quote}Spielanalysen, dass ich dann quasi zeitm\"a\ss{}ig gucken k\"onnte: Hey, wann in dem Spiel hat das bei mir eingesetzt? Wann hat das aufgeh\"ort? Welche Faktoren im Spiel oder au\ss{}erhalb k\"onnten vielleicht dazu gef\"uhrt haben, dass ich dann f\"ur mich selber einfach eine bessere Umgebung schaffen kann?\end{quote}
 
-\paragraph{AF-06 Replay integration.}
+\paragraph{Replay integration.}
 A player compared the idea to existing replay-analysis tools: \begin{quote}Das finde ich deutlich besser. Also, wir haben ja bereits einzelne Programme, die dein Spiel aufnehmen und versuchen dann zu erkennen: Ja, hier hast du Fehler gemacht, hier ist es gut gemacht. \dots{} Hinter also kommt vom Gedanken her sehr, sehr gut und sehr, sehr hilfreich.\end{quote}
 
-\paragraph{AF-07 Personalization.}
+\paragraph{Personalization.}
 A player emphasized role-specific routines: \begin{quote}Ich habe das Gef\"uhl, ich brauche die Routine auf der Rolle, damit ich dann auch dort reinkommen kann.\end{quote} He also noted that unfamiliar champions break flow: \begin{quote}Wenn ich irgendwas blind neu spiele, komme ich auch nicht sofort in den Flow-Zustand rein.\end{quote}
 
-\paragraph{AF-08 Privacy and transparency.}
+\paragraph{Privacy and transparency.}
 One player expressed discomfort with camera access: \begin{quote}Und es ist ein Programm, das dich aufnimmt, das Zugriff auf deine Kamera hat. Das ist nat\"urlich dann auch ein bisschen ungewohnt und auch finde ich kein gutes Gef\"uhl zu wissen, dass da permanent Aufnahmen von dir gemacht werden.\end{quote} Another asked directly about data handling: \begin{quote}Ich denke, das kommt sehr darauf an, wie die Datenverarbeitung und Weitergabe halt ist \dots{}\end{quote} (the interviewer confirmed local storage).
 
-\paragraph{AF-09 Tilt detection and break recommendation.}
+\paragraph{Tilt detection and break recommendation.}
 A player described his self-imposed break rule: \begin{quote}Ich habe, als ich von 300 LP auf die 700 hochgegangen bin \dots{} sobald ich verliere, mache ich mindestens 3 Stunden Pause.\end{quote} Another described using short physical breaks as mental resets: \begin{quote}wenn ich zum Beispiel gerade gestorben bin im Spiel und merke, dass ich unkonzentriert bin, dann steh ich einfach auch manchmal kurz auf \dots{} Das hilft mir dann ein bisschen, so ein Mental Reset zu machen.\end{quote}
 
-\paragraph{AF-10 Team-mode detection.}
+\paragraph{Team-mode detection.}
 One player found team play easier to enter flow in: \begin{quote}am einfachsten komm ich, wenn ich zum Beispiel mit meinem Team einfach so spiele. Also einfach aus Spa\ss{}, so diese 5 Leute, einfach Flex, fertig ist.\end{quote} Another noted that team-wide notifications could be disruptive: \begin{quote}Ich glaube, f\"ur wenn Teammitglieder 'ne Nachricht bekommen, dann k\"onnte es potenziell einfach auch st\"orend sein. Ich denke, man merkt das sehr viel, auch wenn 'n Mitstreiter gerade in so einem Zustand ist, dass er da komplett drinne ist.\end{quote}
 
 \subsection{Dashboard Design: Co-Design Interviews}\label{subsec:dashboard_coding}
 
-The qualitative requirements AF-01 to AF-10 answer \emph{what} the system should do. A separate co-design step is needed to answer \emph{how the post-game dashboard should look and feel}. This subsection is a placeholder for that step; it will be populated after the co-design interviews with competitive \textit{League of Legends} players are completed.
+The ten qualitative requirements answer \emph{what} the system should do. A separate co-design step is needed to answer \emph{how the post-game dashboard should look and feel}. This subsection is a placeholder for that step; it will be populated after the co-design interviews with competitive \textit{League of Legends} players are completed.
 
 \subsubsection{Goal of the Co-Design Interviews}
 \begin{itemize}
@@ -440,14 +440,14 @@ Key data points utilized from the local endpoint (\texttt{https://127.0.0.1:2999
 \end{itemize}
 
 \subsubsection{Adaptive Measures: Post-Game Reflection and Future-Proof Intervention Layer}
-Because the League of Legends game client is a closed system and real-time flow classification from single-trial ECG remains imperfect, the current prototype reframes the \enquote{problem solution} (Phase 2) as a post-game reflection companion rather than an autonomous in-game shielding system. The implemented adaptive measures are grounded in the qualitative requirements (AF-01 to AF-10) and in affective-gaming design principles \autocite{ubt_eref88160,9296229,irshad2023wearable}. The following measures are realized in the prototype:
+Because the League of Legends game client is a closed system and real-time flow classification from single-trial ECG remains imperfect, the current prototype reframes the \enquote{problem solution} (Phase 2) as a post-game reflection companion rather than an autonomous in-game shielding system. The implemented adaptive measures are grounded in the qualitative requirements and in affective-gaming design principles \autocite{ubt_eref88160,9296229,irshad2023wearable}. The following measures are realized in the prototype:
 
 \begin{enumerate}
-    \item \textbf{Post-Game Flow Timeline (AF-05):} After a match, the system displays the predicted flow/non-flow trajectory alongside in-game events (kills, deaths, objectives) captured from the local Live Client Data API. This allows the player to reflect on which match phases coincided with high or low flow, turning raw predictions into actionable self-awareness rather than real-time disruption.
+    \item \textbf{Post-Game Flow Timeline:} After a match, the system displays the predicted flow/non-flow trajectory alongside in-game events (kills, deaths, objectives) captured from the local Live Client Data API. This allows the player to reflect on which match phases coincided with high or low flow, turning raw predictions into actionable self-awareness rather than real-time disruption.
 
-    \item \textbf{Tilt and Break Recommendation (AF-09):} A rule-based analyzer inspects the post-match flow trend, the proportion of no-flow windows, and deaths that occurred near no-flow windows. Based on these proxies, it suggests whether the player should continue, take a short break, take a longer break, or warm up before the next match.
+    \item \textbf{Tilt and Break Recommendation:} A rule-based analyzer inspects the post-match flow trend, the proportion of no-flow windows, and deaths that occurred near no-flow windows. Based on these proxies, it suggests whether the player should continue, take a short break, take a longer break, or warm up before the next match.
 
-    \item \textbf{Replay Integration and Reflection Prompts (AF-06):} The app scans the League of Legends replay folder (\texttt{.rofl} files), links replays to recorded sessions by timestamp, and offers reflection prompts such as jumping to the replay segment where flow dropped after a death or objective loss.
+    \item \textbf{Replay Integration and Reflection Prompts:} The app scans the League of Legends replay folder (\texttt{.rofl} files), links replays to recorded sessions by timestamp, and offers reflection prompts such as jumping to the replay segment where flow dropped after a death or objective loss.
 
     \item \textbf{Context-Aware Intervention Layer:} Notification suppression and adaptive volume attenuation are already implemented in the app but disabled by default. The architecture applies them only when the user explicitly enables them and the flow label is \textit{flow}, preserving player agency through manual override and configurable thresholds. Peripheral light cues are not implemented and remain a future option.
 \end{enumerate}
@@ -460,7 +460,7 @@ Following the model-development phase, the implementation of the physio-adaptive
 \begin{itemize}
     \item \textbf{Input Layer:} A single real-time data stream—\textbf{ECG-derived HRV metrics} from the Polar H10 chest belt—is continuously acquired and segmented into 60-second sliding windows with a 30-second step size. Webcam video is recorded in the background for post-hoc review, but it is \textit{not} fed into the online classifier. This restriction keeps the runtime feature space identical to the best-performing offline ECG-only configurations and avoids introducing webcam-related latency or privacy exposure during live play.
     \item \textbf{Inference Layer:} An ensemble of up to eleven pre-trained ECG-only classifiers predicts flow versus non-flow states for each window. A hard majority vote across the enabled models produces the final label, with probability-based tie-breaking if needed. Each model can be toggled in the settings, but an odd number must remain enabled to guarantee a majority.
-    \item \textbf{Adaptation Layer:} This layer translates the inferred state into post-game reflection outputs rather than autonomous in-game adaptations. It generates the flow timeline, tilt/break recommendation, and replay-linked reflection prompts. The rules are derived from the qualitative requirements (AF-05, AF-06, AF-09), ensuring that the feedback is contextually meaningful for e-sports athletes.
+    \item \textbf{Adaptation Layer:} This layer translates the inferred state into post-game reflection outputs rather than autonomous in-game adaptations. It generates the flow timeline, tilt/break recommendation, and replay-linked reflection prompts. The rules are derived from the qualitative requirements, ensuring that the feedback is contextually meaningful for e-sports athletes.
     \item \textbf{Safety and Override Mechanism:} To preserve user agency, the system includes manual session and match controls, configurable classifier toggles, storage-path overrides, and per-session data deletion.
 \end{itemize}
 
@@ -518,7 +518,7 @@ The validity of the research is established through a triangulation strategy tha
 
     \item \textbf{Qualitative Requirement Fulfillment:} The primary evaluation of the adaptive system is the \textbf{degree of requirement fulfillment} as determined through the co-design interviews and the exploratory live session. The evaluation focuses on:
     \begin{itemize}
-        \item \textbf{Dashboard alignment:} Do the features prioritised by players match the reflection-oriented requirements (AF-05, AF-06, AF-09) derived in Phase 1?
+        \item \textbf{Dashboard alignment:} Do the features prioritised by players match the reflection-oriented requirements derived in Phase 1?
         \item \textbf{Perceived trust and transparency:} Do participants find the dashboard and the flow signal trustworthy, and is the system's behaviour clear enough to avoid causing "automation surprise"?
         \item \textbf{Contextual practical suitability:} Is the proposed reflection companion perceived as useful for structured training, ranked play, or post-match review?
     \end{itemize}
