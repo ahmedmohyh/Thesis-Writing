@@ -1,6 +1,9 @@
 
+
 \noindent
-This chapter details the methodological framework employed to investigate physio-adaptive flow detection. Following a \textbf{mixed-method design} \autocite{creswell2017research}, it integrates qualitative insights from semi-structured interviews with athletes and industry experts with the technical implementation of a computational model. In a sequential triangulation design, the methods are not conducted in isolation; rather, the output of the qualitative strand (Phase 1) serves as the foundational input for the development of the technical solution (Phase 2), which is then validated through user-centric testing (Phase 3). This approach ensures that the resulting machine learning (ML) models are not only technically accurate but are built upon the \enquote{ground truth} of the lived experiences of e-sports practitioners. The study follows a three-phase progression, moving from theoretical discovery to practical application and final assessment. As illustrated in Figure~\ref{fig:sequentialTriangulation}, the findings from the initial requirement definition inform the implementation of the problem solution, which is subsequently integrated during the final evaluation.
+Chapter~\ref{chap:foundations} introduced the concepts of flow, physiological sensing, and physio-adaptive systems. This chapter explains the \emph{qualitative method} used to elicit the design requirements for the Flow-LoL prototype: how the ten requirements were discovered from interviews, and how the post-game dashboard will be co-designed with players. The method is placed before the literature review in Chapter~\ref{chap:problem} because the interviews are the primary empirical basis of the thesis; Chapter~\ref{chap:problem} then maps those requirements onto the existing state of the art and pinpoints the research gap they address. The technical details of the machine-learning pipeline are described in Chapter~\ref{chap:implementation}, and the evaluation plan is described in Chapter~\ref{chap:evaluation}.
+
+Following a \textbf{mixed-method design} \autocite{creswell2017research}, the thesis integrates qualitative insights from semi-structured interviews with athletes and industry experts with the technical implementation of a computational model. In a sequential triangulation design, the methods are not conducted in isolation; rather, the output of the qualitative strand (Phase 1) serves as the foundational input for the development of the technical solution (Phase 2), which is then validated through user-centric testing (Phase 3). This approach ensures that the resulting machine learning (ML) models are not only technically accurate but are grounded in the lived experiences of e-sports practitioners. The study follows a three-phase progression, moving from theoretical discovery to practical application and final assessment. As illustrated in Figure~\ref{fig:sequentialTriangulation}, the findings from the initial requirement definition inform the implementation of the problem solution, which is subsequently integrated during the final evaluation.
 
 The live-pilot part of this study was reviewed and approved by the Ethics Committee of the Faculty of Informatics at the University of Duisburg-Essen. Before each pilot session, participants signed the participant information and informed-consent form, the separate image/audio consent form, and the data-protection declaration; after the session they received a written debriefing. All documents are retained with the study records.
 
@@ -22,11 +25,12 @@ The live-pilot part of this study was reviewed and approved by the Ethics Commit
 The phases are defined as follows:
 
 \begin{enumerate}
-    \item \textbf{Phase 1: Requirement Definition (Qualitative Discovery):} Through semi-structured interviews and a review of the literature, the specific triggers and inhibitors of flow in e-sports are identified. This phase uses Grounded Theory Methodology (GTM) to analyze the data, providing the specific functional requirements for a Physio-Adaptive system \autocite{recker2021researchmethods}.
-    
-    \item \textbf{Phase 2: Implementation (Problem Solution):} In this phase, the physio-adaptive prototype is developed to address the requirements identified in Phase 1. This involves building the machine learning pipeline (using secondary datasets) and the adaptation layer. The focus here is on the technical creation of a solution that can maintain the flow of the athletes.
-    
-    \item \textbf{Phase 3: Evaluation (Qualitative Validation):} The completed system is assessed via user testing and a second round of interviews. This final step compares the system's objective classification performance against the user's subjective experience. The goal is to determine if the implemented solution actually meets the requirements defined in the initial qualitative phase.
+    \item \textbf{Phase 1: Requirement Definition (Qualitative Discovery):}\newline
+    Through semi-structured interviews and a literature review, the specific flow triggers and inhibitors in e-sports are identified. This phase uses Grounded Theory Methodology (GTM), an approach in which concepts and requirements are derived directly from the interview material rather than imposed from a pre-existing theory, providing the specific functional requirements for the physio-adaptive system \autocite{recker2021researchmethods}.
+
+    \item \textbf{Phase 2: Implementation (Problem Solution):} The prototype is developed to address the requirements identified in Phase 1. The technical pipeline---datasets, models, and live app---is detailed in Chapter~\ref{chap:implementation}.
+
+    \item \textbf{Phase 3: Evaluation (Qualitative Validation):} The prototype is assessed via offline benchmarking, dashboard co-design interviews, and an exploratory live session. This step is detailed in Chapter~\ref{chap:evaluation}.
 \end{enumerate}
 
 \subsection{Requirement definition: Semi-Structured Interviews}
@@ -43,7 +47,7 @@ To establish a triangulated requirements baseline, the qualitative sample consis
     \item \textbf{Physiological computing experts ($n = 3$):} Experts assess the technical and methodological plausibility of sensor fusion, real-time data processing, and biocybernetic feedback loops.
 \end{enumerate}
 
-The primary player target group is defined as \textbf{Tier 2: high-ELO and semi-professional players}. This group is selected because it combines high competitive pressure and advanced game knowledge with more realistic accessibility for interviews and prototype testing than fully professional Tier 1 players. 
+The primary player target group is defined as \textbf{Tier 2: high-ELO and semi-professional players}. This group is selected because it combines high competitive pressure and advanced game knowledge with more realistic accessibility for interviews and prototype testing than fully professional Tier 1 players.
 
 \begin{itemize}
     \item \textbf{Target Player Groups and Stratification:} Participants are categorized into three distinct tiers based on their standing within the official LoL competitive ladder, which comprises the ranks of \textit{Iron, Bronze, Silver, Gold, Platinum, Emerald, Diamond, Master, Grandmaster,} and \textit{Challenger} \autocite{riotgames_lol}. The stratification is not intended to give all tiers equal authority over the final requirements. Instead, requirements are weighted according to their relevance for the Tier 2 target context:
@@ -72,11 +76,11 @@ The primary player target group is defined as \textbf{Tier 2: high-ELO and semi-
 
 
 \subsubsection{Data Collection and Tooling}
-Interviews are conducted as semi-structured sessions to allow for emergent themes while ensuring core research questions are addressed. 
+Interviews are conducted as semi-structured sessions to allow for emergent themes while ensuring core research questions are addressed.
 
 \begin{itemize}
     \item \textbf{Interview Platform:} Remote interviews are conducted via \textit{Microsoft Teams} or \textit{Zoom}, utilizing their built-in high-fidelity audio recording features.
-    \item \textbf{Transcription:} Initial transcription is performed using \textit{f4transcript}. This software is utilized because it ensures that all data processing and storage occur exclusively on servers located in Germany, adhering to the highest standards of the Federal Data Protection Act (BDSG) and GDPR.
+    \item \textbf{Transcription:} Transcripts are produced from the audio recordings using \textit{f4transcript}, a tool that keeps data processing and storage on servers located in Germany, thereby adhering to the Federal Data Protection Act (BDSG) and GDPR. If automated transcription support is additionally used, the uploaded data are permanently deleted from the third-party cloud service once the manual verification phase is complete.
 \end{itemize}
 
 \subsubsection{Data Privacy and Ethical Considerations}
@@ -85,16 +89,17 @@ In accordance with the General Data Protection Regulation (GDPR), strict privacy
 \begin{itemize}
     \item \textbf{Informed Consent:} Before the interview, all participants must sign a digital consent form detailing the study's purpose, the nature of data collection, and their right to withdraw at any time without penalty.
     \item \textbf{Data Storage and Security:} All raw audio recordings and transcripts are stored on encrypted, password-protected servers provided by the university. Access is strictly limited to the primary researcher.
-    \item \textbf{Anonymization:} Data is pseudonymized immediately following the transcription phase. Real names and identifying details are replaced with alphanumeric codes (e.g., P1-Elite, P2-Casual) to ensure participant privacy during the Grounded Theory analysis.
-    \item \textbf{Third-Party Processing:} For automated transcription (Otter.ai), data is uploaded to secure, SOC 2 Type II compliant servers and is permanently deleted from the cloud service once the manual verification phase is complete.
+    \item \textbf{Anonymization:}\newline
+    Data are pseudonymized immediately after transcription. Real names and identifying details are replaced with alphanumeric codes (e.g., P1-Elite, P2-Casual) to ensure participant privacy during the Grounded Theory analysis.
+    \item \textbf{Third-Party Processing:} Any automated transcription support is used only for creating draft transcripts; the final verified transcripts are stored on the university's encrypted servers. Uploaded audio or draft text are permanently deleted from the third-party cloud service once verification is complete.
 \end{itemize}
 
 \subsubsection{Qualitative Analysis: GTM Coding Workflow}
-Following the methodology described by \textcite{recker2021researchmethods}, the analysis utilizes a systematic coding workflow. This process is managed using \textit{MAXQDA} \autocite{MAXQDA2022}, a professional Computer-Assisted Qualitative Data Analysis Software (CAQDAS). 
+Following the methodology described by \textcite{recker2021researchmethods}, the analysis utilizes a systematic coding workflow. This process is managed using \textit{MAXQDA} \autocite{MAXQDA2022}, a software package for computer-assisted qualitative data analysis.
 
 As a focused application of Grounded Theory Methodology (GTM), this thesis emphasizes coding-based analysis rather than full theory generation. Interview data are iteratively processed through open, axial, and selective coding to derive practically relevant categories for physio-adaptive system design \autocite{recker2021researchmethods,delveholempaecher2024openaxialselective}. In this workflow, open codes are first grouped into higher-order relationships during axial coding (Figure~\ref{fig:axial_coding}), and these relationships are then consolidated into a central explanatory category during selective coding (Figure~\ref{fig:selective_coding}).
 
-The software facilitates the iterative transition between data collection and analysis, allowing for the organized management of \textit{Open}, \textit{Axial}, and \textit{Selective} codes. By utilizing MAXQDA's creative coding and visual mapping tools, the researcher can more effectively identify the "Core Category" that defines the e-sports flow experience, ensuring a rigorous application of the GTM procedures as outlined by \textcite{recker2021researchmethods}.
+The software facilitates the iterative transition between data collection and analysis, allowing for the organized management of \textit{Open}, \textit{Axial}, and \textit{Selective} codes. By utilizing MAXQDA's visual coding tools, the researcher can organize codes into a "Core Category" that captures the central theme of the e-sports flow experience, ensuring a rigorous application of the GTM procedures as outlined by \textcite{recker2021researchmethods}.
 
 \begin{figure}[H]
     \centering
@@ -119,37 +124,37 @@ The software facilitates the iterative transition between data collection and an
 
 \subsection{Derived Requirements}\label{subsec:requirements}
 
-The selective coding produced ten adaptive-system requirements, summarized in Table~\ref{tab:requirements}. The table shows each requirement's type, target perspective, a short formulation, and its relative priority in the interview material.
+The selective coding produced ten adaptive-system requirements, summarized in Table~\ref{tab:requirements}. The table shows each requirement's short name, type, formulation, and relative priority in the interview material. The short names are used in Chapter~\ref{chap:design} to map each requirement to the corresponding prototype feature.
 
 \begin{table}[htbp]
     \centering
     \scriptsize
     \caption{Requirements derived from the interviews.}
-    \renewcommand{\arraystretch}{1.4}
-    \begin{tabularx}{\linewidth}{|l|X|l|}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabularx}{\linewidth}{|l|l|X|l|}
         \hline
         \rowcolor{black}
-        \textbf{\color{white} Type} & \textbf{\color{white} Requirement} & \textbf{\color{white} Priority} \\
+        \textbf{\color{white} Requirement} & \textbf{\color{white} Type} & \textbf{\color{white} Formulation} & \textbf{\color{white} Priority} \\
         \hline
-        Functional & Pre-game flow readiness: measure or let the player enter energy, focus, and residual frustration before the first match and output an adapted warm-up recommendation. & Medium \\
+        Pre-game readiness & Functional & Measure or let the player enter energy, focus, and residual frustration before the first match and output an adapted warm-up recommendation. & Medium \\
         \hline
-        Functional & Context-based disturbance reduction: automatically filter or mute phone notifications, Discord alerts, and second-monitor notifications during high concentration. & Medium \\
+        Disturbance reduction & Functional & Automatically filter or mute phone notifications, Discord alerts, and second-monitor notifications during high concentration. & Medium \\
         \hline
-        Functional & Multimodal state sensing: fuse webcam-based facial cues with ECG/HRV; chest belt as optional reference. & High \\
+        Multimodal sensing & Functional & Fuse webcam-based facial cues with ECG/HRV; chest belt as optional reference. & High \\
         \hline
-        Functional & Communication-safe real-time intervention: deliver interventions only at non-critical moments or at the screen edge. & Medium \\
+        Communication-safe intervention & Functional & Deliver interventions only at non-critical moments or at the screen edge. & Medium \\
         \hline
-        Functional & Post-game flow timeline: generate a match timeline marking flow, frustration, and neutral phases linked to kills, deaths, objectives, and teamfights. & High \\
+        Post-game timeline & Functional & Generate a match timeline marking flow, frustration, and neutral phases linked to kills, deaths, objectives, and teamfights. & High \\
         \hline
-        Functional & Replay integration and reflection prompts: jump from timeline markers to replay positions and provide reflection prompts. & Medium \\
+        Replay integration & Functional & Jump from timeline markers to replay positions and provide reflection prompts. & Medium \\
         \hline
-        Functional & Personalization and learning: learn player- and role-specific thresholds for flow and frustration. & Low \\
+        Personal thresholds & Functional & Learn player- and role-specific thresholds for flow and frustration. & Low \\
         \hline
-        Non-functional & Privacy and transparency: process data locally or transparently, show what is stored, and allow deletion. & High \\
+        Privacy and transparency & Non-functional & Process data locally or transparently, show what is stored, and allow deletion. & High \\
         \hline
-        Functional & Tilt detection and break recommendation: recognize tilt indicators and recommend a break after a match. & Medium \\
+        Tilt/break recommendation & Functional & Recognize tilt indicators and recommend a break after a match. & Medium \\
         \hline
-        Functional & Team-mode detection: distinguish SoloQ from team/Flex play to shape interventions and post-game analysis. & Low \\
+        Team-mode detection & Functional & Distinguish SoloQ from team/Flex play to shape interventions and post-game analysis. & Low \\
         \hline
     \end{tabularx}
     \label{tab:requirements}
@@ -157,11 +162,11 @@ The selective coding produced ten adaptive-system requirements, summarized in Ta
 
 \subsubsection{How the requirements were selected}
 
-Each requirement in Table~\ref{tab:requirements} was selected because it is supported by multiple player codes \emph{and} by at least one aligned expert requirement (EF-01 to EF-10). High-priority requirements are those that emerged repeatedly across player interviews and were strongly endorsed by experts as technically or ethically feasible. Medium- and low-priority requirements are still included because they represent distinct design concerns (preparation, real-time protection, personalization, team play) that shape the overall architecture, even if they are not fully implemented in the first prototype.
+Each requirement in Table~\ref{tab:requirements} was selected because it is supported by multiple player codes \emph{and} by at least one aligned requirement from the expert interviews. High-priority requirements are those that emerged repeatedly across player interviews and were strongly endorsed by experts as technically or ethically feasible. Medium- and low-priority requirements are still included because they represent distinct design concerns (preparation, real-time protection, personalization, team play) that shape the overall architecture, even if they are not fully implemented in the first prototype.
 
 \subsubsection{Representative evidence from the interviews}
 
-The following power quotes illustrate how the requirements are grounded in the interview material. They are not exhaustive but capture the most direct statements linking a participant need to a system requirement. Player quotes are reproduced in the original German to preserve nuance; expert quotes are reproduced in the language of the respective interview.
+The following representative quotes illustrate how the requirements are grounded in the interview material. They are not exhaustive but capture the most direct statements linking a participant need to a system requirement. Player quotes are reproduced in the original German to preserve nuance; expert quotes are reproduced in the language of the respective interview.
 
 \paragraph{Pre-game readiness.}
 A high-ELO player described his team's warm-up routine: \begin{quote}Wir versuchen meistens ne Stunde vor dem Match zusammenzukommen und ein paar Spiele zusammen zu spielen, ob das jetzt geranked ist oder andere Spielmodi, Hauptsache ein bisschen die H\"ande sozusagen warm machen.\end{quote} Another player linked self-imposed session limits to climbing: \begin{quote}Ich habe, als ich von 300 LP auf die 700 hochgegangen bin \dots{} das war \"uber Wochen, wo ich konstant mir eine selbstauferlegte Regel gemacht habe, n\"amlich spiele ich maximal 3 Runden am Tag \dots{} sobald ich verliere, mache ich mindestens 3 Stunden Pause.\end{quote}
@@ -195,335 +200,4 @@ One player found team play easier to enter flow in: \begin{quote}am einfachsten 
 
 \subsection{Dashboard Design: Co-Design Interviews}\label{subsec:dashboard_coding}
 
-The ten qualitative requirements answer \emph{what} the system should do. A separate co-design step is needed to answer \emph{how the post-game dashboard should look and feel}. This subsection is a placeholder for that step; it will be populated after the co-design interviews with competitive \textit{League of Legends} players are completed.
-
-\subsubsection{Goal of the Co-Design Interviews}
-\begin{itemize}
-    \item \textbf{[PLACEHOLDER]} Which information do players want to see after a match?
-    \item \textbf{[PLACEHOLDER]} How should flow, tilt, kills, deaths, and objectives be visualised?
-    \item \textbf{[PLACEHOLDER]} What makes a reflection dashboard useful rather than overwhelming?
-    \item \textbf{[PLACEHOLDER]} Which features should be prioritised for the next prototype iteration?
-\end{itemize}
-
-\subsubsection{Tool and Setting}
-\begin{itemize}
-    \item \textbf{Tool:} Microsoft Whiteboard (collaborative online whiteboard).
-    \item \textbf{Setting:} Online interviews via Microsoft Teams.
-    \item \textbf{[PLACEHOLDER]} Final sample size and participant demographics will be added after recruitment.
-\end{itemize}
-
-\subsubsection{Iterative Interview Procedure}
-\begin{enumerate}
-    \item \textbf{Interview 1 --- blank-page brainstorming:} \textbf{[PLACEHOLDER]} Free sketching of a post-game dashboard from scratch; outcomes saved as the starting point for Interview 2.
-    \item \textbf{Interviews 2 and 3 --- iterative refinement:} \textbf{[PLACEHOLDER]} Refinement, challenge, and prioritisation of the previous whiteboard; final whiteboard exported for analysis.
-\end{enumerate}
-
-\subsubsection{Creative Brainstorming Methods}
-The following methods will be used directly on the Microsoft Whiteboard. Concrete results for each method will be inserted after the interviews:
-\begin{itemize}
-    \item \textbf{Priority card sorting:} \textbf{[PLACEHOLDER]}
-    \item \textbf{Love / Break / Improve:} \textbf{[PLACEHOLDER]}
-    \item \textbf{Persona comparison (competitive vs. casual ranked player):} \textbf{[PLACEHOLDER]}
-    \item \textbf{Timeline storytelling:} \textbf{[PLACEHOLDER]}
-    \item \textbf{Magic wand question:} \textbf{[PLACEHOLDER]}
-    \item \textbf{Dot voting:} \textbf{[PLACEHOLDER]}
-\end{itemize}
-
-\subsubsection{Analysis Approach}
-\begin{itemize}
-    \item \textbf{[PLACEHOLDER]} Thematic analysis of transcripts and whiteboard content.
-    \item \textbf{[PLACEHOLDER]} Visual analysis of the final whiteboard (elements added, removed, moved, prioritised).
-    \item \textbf{[PLACEHOLDER]} Translation of findings into concrete dashboard mock-ups and implementation decisions.
-\end{itemize}
-
-\subsubsection{Results and Design Decisions}
-\begin{itemize}
-    \item \textbf{[PLACEHOLDER]} Summary of design themes emerging from the interviews.
-    \item \textbf{[PLACEHOLDER]} Final dashboard layout and feature priorities.
-    \item \textbf{[PLACEHOLDER]} Design decisions that will be referenced in Chapter~\ref{chap:design}.
-\end{itemize}
-
-\subsection{Implemention: Computational Experimentation}
-
-\subsubsection{Secondary Data Sources}
-Rather than collecting primary physiological data for model training, this thesis conducts a secondary analysis of two labeled physiological datasets. The datasets were selected because they serve complementary roles in the model-development strategy: BIRAFFE2 provides the gaming-oriented basis for multimodal state detection, whereas the Irshad et al. / PhySF dataset offers an additional flow-specific physiological reference dataset. To make the two sources comparable, the shared training space is restricted to the physiological modalities available in both datasets, namely \textbf{EEG, ECG, and EDA}. Webcam-based facial data is considered only in BIRAFFE2-derived models, because the Irshad et al. dataset does not include webcam images or facial video recordings.
-\begin{enumerate}
-    \item \textbf{BIRAFFE2 Dataset \autocite{kutt2022biraffe2}:}
-    \begin{itemize}
-        \item \textbf{Selection Rationale:} BIRAFFE2 was selected because it captures affective responses in a gaming context and therefore provides high relevance for the gaming-oriented model-development track. Its main advantage is its \textbf{multimodal scope}: physiological signals are synchronized with gamepad telemetry and \textbf{video-based facial expressions}. This makes it possible to examine internal physiological patterns alongside external behavioral and visual indicators of player state.
-
-        \item \textbf{Dataset Context and Available Modalities:} Participants completed several affective mini-games (e.g., \textit{Room of the Ghosts}, \textit{Jump!}, and \textit{Labyrinth}) while multiple synchronized data streams were recorded. The available BIRAFFE2 data includes physiological signals (\textbf{EEG, ECG, and EDA}), visual and behavioral data (\textbf{webcam-based facial recordings/photos} and \textbf{full gameplay screencasts}), and physical interaction metrics (\textbf{gamepad telemetry}).
-
-        In the comparative model-development strategy, BIRAFFE2 is treated as the basic dataset because it contains both the shared physiological modalities and the additional webcam-based facial data. The BIRAFFE2-derived models therefore define the full multimodal benchmark as well as the ECG--webcam deployment-oriented prototype path. For cross-dataset comparison, however, the physiological feature space remains limited to \textbf{EEG, ECG, and EDA}, since these modalities also exist in the Irshad et al. / PhySF dataset.
-
-        \item \textbf{Ground Truth Strategy:} The primary ground truth is derived from the \textbf{GEQ Core Module} \autocite{ijsselsteijn2013game}, a standardized instrument for evaluating game experience across seven components. For flow-state labeling, this thesis uses the \textbf{Flow subscale} from the revised GEQ-R 2018 scoring \autocite{law2018geqr}, which consists of five items:
-        \begin{enumerate}
-            \item Item 5: \enquote{I was fully occupied with the game.}
-            \item Item 13: \enquote{I forgot everything around me.}
-            \item Item 25: \enquote{I lost track of time.}
-            \item Item 28: \enquote{I was deeply concentrated in the game.}
-            \item Item 31: \enquote{I lost connection with the outside world.}
-        \end{enumerate}
-        Each item is rated on a 5-point Likert scale (0 = \textit{not at all} to 4 = \textit{extremely}). The flow label is generated by calculating the mean score across these items. High-fidelity flow states are identified when this mean exceeds a defined threshold (e.g., $>3.0$), enabling a direct mapping between physiological patterns and the subjective dimensions of immersion, absorption, and concentration.
-    \end{itemize}
-
-    \item \textbf{Irshad et al. Dataset \autocite{irshad2023wearable}:}
-    \begin{itemize}
-        \item \textbf{Selection Rationale:} The Irshad et al. / PhySF dataset was selected because it was specifically curated for flow recognition with consumer-grade and research-grade wearable sensors. It therefore complements BIRAFFE2 by providing a flow-focused physiological benchmark and by reflecting the type of non-invasive sensing that is relevant for home, training, or facility-based e-sports settings.
-
-        \item \textbf{Dataset Context and Available Modalities:} The PhySF dataset used by Irshad et al. was collected during work-related tasks and is used for binary flow recognition rather than for modeling boredom, flow, and stress as three separate target states. Participants first completed a baseline recording and then performed mathematical and reading tasks while multimodal physiological signals were recorded. The dataset combines three hardware devices: an \textbf{Emotiv Epoc X} headset for EEG, an \textbf{Empatica} wristband for PPG, infrared thermopile skin temperature, and EDA, and a \textbf{Biosignalsplux RespiBAN} chest wearable for respiration, EOG, ECG, and EMG \autocite{irshad2023wearable}. Importantly, this dataset does \textbf{not} contain webcam images or facial video data; it contributes strictly wearable physiological signals to this thesis \autocite{irshad2023wearable}.
-        
-        \item \textbf{Ground Truth Strategy:} The ground truth in the Irshad et al. dataset is not based on the \textit{Flow Short Scale (FSS)} and is not collected through continuous in-task self-reporting, because such interruptions would disturb the target state. Instead, task recordings are retrospectively segmented using participants' post-task self-reports. After each task, participants indicated whether they had experienced flow and, if so, in which third of the task the flow episode occurred \autocite{irshad2023wearable}. Physiological windows from the reported flow interval are labeled as \textit{flow}, whereas the remaining task windows and recordings without reported flow are labeled as \textit{non-flow}. This produces temporally localized binary labels for flow/no-flow classification rather than continuous questionnaire scores \autocite{irshad2023wearable}.
-    \end{itemize}
-\end{enumerate}
-
-
-\noindent
-Based on this modality overlap, four model combinations are trained and compared:
-\begin{enumerate}
-    \item \textbf{BIRAFFE2 full multimodal model:} EEG, ECG, EDA, and webcam-based facial data.
-    \item \textbf{Irshad/PhySF full physiological model:} EEG, ECG, and EDA without webcam data, because the dataset contains no webcam images.
-    \item \textbf{BIRAFFE2 deployment-oriented model:} ECG and webcam-based facial data, matching the planned live prototype hardware.
-    \item \textbf{Irshad/PhySF deployment-oriented baseline:} ECG-only physiological features, because the dataset has ECG but no webcam data.
-\end{enumerate}
-This structure preserves the available modality descriptions of each dataset while making clear which features are actually used for model training and which model paths are dataset-specific.
-
-\subsubsection{The Machine Learning Pipeline}
-The development and optimization of the supervised learning pipeline are implemented in \textit{Python} with version 3.11 for the live Windows app and a compatible research environment for the secondary-data experiments. Python 3.11 was selected as the deployment target because it provides a stable base for PyInstaller packaging and modern asynchronous processing, while the research pipeline remains compatible with the physiological libraries required for offline model development.
-
-The model-development process explicitly distinguishes between dataset-specific full and deployment-oriented configurations to separate offline benchmarking from practical runtime capabilities. The full benchmark tracks use the overlapping physiological modalities \textbf{EEG, ECG, and EDA} in both datasets; webcam-based affect features are added only for BIRAFFE2. The deployment-oriented tracks use the signals that can inform the planned prototype path: \textbf{ECG only} for both BIRAFFE2 and Irshad/PhySF, because the live app performs real-time inference exclusively from ECG-derived HRV features. Webcam recordings are retained in the app for post-hoc reflection but are not used as online classification input. Additional modalities available in the source datasets (e.g., gamepad telemetry in BIRAFFE2; Respiration, EOG, and EMG in the Irshad dataset) are excluded because they are either structurally incompatible with LoL's mouse-and-keyboard setting or highly susceptible to movement and voice-chat artifacts in e-sports.
-
-Figure~\ref{fig:classification_pipeline} summarizes the complete classification workflow from the two secondary datasets to real-time flow/non-flow prediction. It makes the dataset-specific deployment paths explicit: BIRAFFE2 supports both full-multimodal benchmarking and the ECG-only deployment path, whereas the Irshad et al. / PhySF dataset can only feed an ECG-only deployment baseline because it contains no webcam recordings. In the final live app, webcam video is recorded for post-hoc reflection but is not used for online classification.
-
-\begin{figure}[htbp]
-    \centering
-    \resizebox{0.96\linewidth}{0.68\textheight}{%
-    \begin{tikzpicture}[
-        >=stealth,
-        % Global node distances (vertical and horizontal)
-        node distance=1.25cm and 1.55cm, 
-        every node/.style={font=\scriptsize},
-        process/.style={draw, rounded corners, align=center, text width=3.15cm, minimum height=1.15cm, inner sep=5pt},
-        decision/.style={draw, rounded corners, align=center, text width=3.35cm, minimum height=1.15cm, inner sep=5pt, fill=gray!10},
-        dataset/.style={draw, rounded corners, align=center, text width=3.35cm, minimum height=1.15cm, inner sep=5pt, fill=gray!5},
-        model/.style={draw, rounded corners, align=center, text width=3.65cm, minimum height=1.3cm, inner sep=5pt, fill=gray!5}
-    ]
-        % --- ROW 1 (Forward Path) ---
-        \node[process] (raw) {Raw Dataset\\Signals};
-        \node[dataset, right=of raw] (biraffe) {BIRAFFE2\\ECG, EEG, EDA, Webcam};
-        \node[process, right=of biraffe] (prep) {Preprocessing\\Artifact Removal};
-        \node[process, right=of prep] (window) {Windowing\\60 s Window / 30 s Step};
-
-        % --- ROW 2 ---
-        % Placed directly below BIRAFFE2
-        \node[dataset, below=of biraffe] (irshad) {Irshad/PhySF\\Wearables, No Webcam};
-
-        % --- ROW 3 (Return Path) ---
-        % Dropped 2.5cm below Windowing to ensure it clears the Irshad node
-        \node[process, below=2.5cm of window] (features) {Feature Extraction\\Dataset-Specific Modalities};
-        \node[decision, left=of features] (tracks) {Two Feature Tracks\\Full vs. Deployment-Aligned};
-        \node[process, left=of tracks] (training) {Model Training\\and Validation};
-
-        % --- ROW 4 (Deployment Path) ---
-        % Selection drops below Training, continuing the flow
-        \node[process, below=of training] (selection) {Model Selection\\Accuracy, F1, Latency};
-        \node[model, right=of selection] (deploy_b) {BIRAFFE2 Prototype Model\\ECG Only (Webcam Recorded)};
-        \node[process, right=of deploy_b] (prediction) {Real-Time Prediction\\Flow / Non-Flow};
-
-        % --- ROW 5 ---
-        \node[model, below=of deploy_b] (deploy_i) {Irshad Deployment Baseline\\ECG Only};
-
-        % --- EDGES ---
-        % Forward flow
-        \draw[->, thick] (raw) -- (biraffe);
-        \draw[->, thick] (raw) |- (irshad);
-        \draw[->, thick] (biraffe) -- (prep);
-        \draw[->, thick] (irshad) -| (prep);
-        \draw[->, thick] (prep) -- (window);
-        
-        % Return flow (Snake)
-        \draw[->, thick] (window) -- (features);
-        \draw[->, thick] (features) -- (tracks);
-        \draw[->, thick] (tracks) -- (training);
-        \draw[->, thick] (training) -- (selection);
-        
-        % Deployment flow
-        \draw[->, thick] (selection.east) -- node[above, font=\tiny, midway] {B2} (deploy_b.west);
-        \draw[->, thick] (selection.south) |- node[pos=0.25, right, font=\tiny] {PhySF} (deploy_i.west);
-        
-        % Prediction flow
-        \draw[->, thick] (deploy_b.east) -- (prediction.west);
-        % The -| notation draws horizontally then vertically into the bottom of prediction
-        \draw[->, thick, dashed] (deploy_i.east) -| (prediction.south);
-        
-    \end{tikzpicture}
-    }
-    \caption{Dataset-specific model paths for real-time flow prediction.}
-    \label{fig:classification_pipeline}
-\end{figure}
-
-\begin{itemize}
-\item \textbf{Preprocessing:} Signal cleaning and artifact removal are performed using specialized toolkits to ensure high signal-to-noise ratios. \textit{NeuroKit2} is utilized for ECG and EDA data processing due to its comprehensive suite of built-in filters and peak-detection algorithms designed specifically for bio-signal analysis \autocite{makowski2021neurokit2}. For the EEG data, the \textit{MNE-Python} library is employed; it is a widely used open-source package for M/EEG processing, offering robust methods for Independent Component Analysis (ICA) and automated artifact rejection \autocite{gramfort2013mne}. These tools are essential for removing ocular and muscular artifacts which are particularly prevalent in the high-intensity, active environments characteristic of e-sports.
-
-\pagebreak[3]
-\item \textbf{Feature Engineering:} Features are extracted using a fixed \textbf{60-second sliding window} with a \textbf{30-second step size}, resulting in 50\% overlap between consecutive windows. The 60-second window is selected as the primary analysis window because HRV frequency-domain features require a sufficiently long segment to produce stable estimates of LF and HF power, whereas substantially shorter windows would make these measures less reliable. The 30-second step size preserves temporal responsiveness by updating the feature representation twice per minute without discarding the physiological stability gained from the longer window. To avoid data leakage, overlapping windows derived from the same participant recording are never split across training and test sets. Instead, splitting is performed at the participant level during cross-validation, so that all windows from a held-out participant remain exclusively in the test fold. This ensures that the model is evaluated on unseen participants rather than on temporally adjacent windows from the same recording. Table~\ref{tab:feature_mapping} provides a specific overview of the feature sets extracted, explicitly differentiated by their target configuration track.
-
-\begin{table}[!tbp]
-    \centering
-    \scriptsize
-    \caption{Overview of Feature Extraction differentiated by Pipeline Configuration.}
-    \renewcommand{\arraystretch}{1.3}
-    \begin{tabularx}{\linewidth}{|l|L|L|L|}
-        \hline
-        \rowcolor{black}
-        \textbf{\color{white} Signal Modality} & \textbf{\color{white} Statistical Features} & \textbf{\color{white} Frequency-Domain / Temporal} & \textbf{\color{white} Non-linear Features} \\
-        \hline
-        \multicolumn{4}{|c|}{\cellcolor{gray!20}\textbf{Deployment-Aligned Configuration (Live Prototype \& Full Multimodal)}} \\
-        \hline
-        \textbf{ECG (HRV)} & Mean HR, SDNN, RMSSD, pNN50 & LF Power, HF Power, LF/HF Ratio & Sample Entropy (SampEn), Detrended Fluctuation Analysis (DFA) \\
-        \hline
-        \textbf{Webcam} & Mean and Variance of Emotion Probabilities (Neutral, Happy, Angry); Z-axis Rotation & Eye Fixation Duration Percentage; Micro-Expression Peak Frequencies & Gaze Path Length Complexity; Head Orientation Movement Entropy \\
-        \hline
-        \multicolumn{4}{|c|}{\cellcolor{gray!20}\textbf{Full Multimodal Configuration Only (Offline Benchmarking)}} \\
-        \hline
-        \textbf{EEG} & Mean PSD per channel, Band Variance & Theta, Alpha, and Beta Power; Alpha/Theta Ratio & Spectral Entropy, Hurst Exponent \\
-        \hline
-        \textbf{EDA} & Mean SCL, Max SCR Amplitude, SCR frequency & Power Spectral Density (PSD) of phasic component & Lyapunov Exponent, Signal Complexity \\
-        \hline
-    \end{tabularx}
-    \label{tab:feature_mapping}
-\end{table}
-
-The extracted features are categorized into three domains:
-
-\begin{itemize}
-    \item \textbf{Statistical Features (Arousal Baseline):} These provide a baseline measure of physiological arousal and capture sudden shifts in engagement. For example, sudden shifts in Mean Heart Rate (ECG) represent acute stress responses to in-game events, while stable Neutral affect probabilities (Webcam) establish an immersion baseline.
-    
-    \item \textbf{Frequency-Domain / Temporal Features (Balance and Immersion):} For HRV, this includes Low Frequency (LF) power, High Frequency (HF) power, and the LF/HF ratio to capture the autonomic dual-branch co-activation patterns that characterize physiological flexibility during flow \autocite{ude-wiwi-17880}. For the full multimodal benchmark, EEG band-power features (theta, alpha, beta) and their ratios are included as correlates of cognitive immersion, informed by findings that experimentally evoked flow is associated with increased frontal theta alongside moderate frontocentral alpha activity \autocite{katahira2018eeg}. EDA contributes frequency-domain descriptors of arousal dynamics. In the final live evaluation, this is restricted to the ECG and Webcam temporal features (e.g., fixation durations).
-    
-    \item \textbf{Non-linear Features (Signal Complexity):} Measures such as Sample Entropy quantify the complexity and regularity of the signals. In flow states, physiological signals often exhibit more \enquote{efficient} regularity, whereas the chaotic patterns seen in states of high anxiety or \enquote{tilt} result in higher entropy values.
-\end{itemize}
-
-   \item \textbf{Classification Models:} The selection of machine learning classifiers is informed by the dual requirements of high accuracy and computational efficiency for real-time applications. Following the technical precedent of \textcite{9296229}, this study adopts a multi-model benchmarking approach. 
-
-Initially, a suite of traditional supervised learning algorithms is employed to establish a performance baseline:
-\begin{itemize}
-    \item \textbf{Support Vector Machines (SVM):} Utilized for their ability to identify optimal hyperplanes in high-dimensional multimodal spaces. SVMs are particularly effective at handling the margin-based separation between "flow" and "non-flow" when the feature space is extensive.
-    \item \textbf{Random Forest (RF) and Gradient Boosting (XGBoost):} These ensemble methods are included as they are robust against outliers and can model non-linear relationships without intensive hyperparameter tuning. Crucially, Random Forest provides \textit{feature importance} rankings, which allow for the interpretability of which specific markers (e.g., HRV time-domain metrics vs. Webcam affect probabilities) are most indicative of flow \autocite{9296229}.
-    \item \textbf{k-Nearest Neighbors (k-NN):} A non-parametric baseline used to assess the local cluster density of physiological states in the feature space.
-\end{itemize}
-
-To map the complex dynamics of the "Flow Channel," this research additionally evaluates three specific Deep Learning (DL) architectures:
-
-\begin{itemize}
-    \item \textbf{Long Short-Term Memory (LSTM):} Selected specifically to address the \textbf{temporal dependency} of flow. Unlike traditional models that treat data windows as independent points, LSTMs utilize a gated memory mechanism to "remember" previous physiological states. An LSTM can detect the \textit{transition} into flow by analyzing the sequence of changes in heart rate variability and emotion probabilities over time.
-    
-    \item \textbf{Convolutional Neural Networks (CNN):} Chosen for their \textbf{automated feature extraction} capabilities. 1D-CNNs are highly effective at identifying local patterns (morphologies) in raw waveforms. In this thesis, 1D-CNNs are used to detect specific patterns directly in the raw ECG signal from the chest belt without requiring manual derivation of every HRV band.
-    
-    \item \textbf{Multi-Layer Perceptron (MLP):} Included to model \textbf{non-linear sensor fusion}. The MLP maps the interactions between disparate data sources—for example, evaluating if a specific decrease in heart rate variability interacting with a simultaneous increase in "Neutral" facial affect probabilities outperforms linear baseline models.
-\end{itemize}
-
-The final model selection is determined by an empirical comparison of accuracy, F1-score, precision, recall, and \textit{inference latency} across both the full multimodal and deployment-aligned configurations. The full multimodal models provide a comparative benchmark, while the models selected for the live prototype must remain compatible with the ECG-only deployment feature space and real-time latency constraints.
-\end{itemize}
-
-\subsection{Research Environment: LoL}
-To ensure the feasibility of identifying and implementing specific adaptive measures, this study focuses exclusively on the Multiplayer Online Battle Arena (MOBA) title LoL. LoL provides a highly structured competitive environment with distinct gameplay phases that naturally map to the Flow Channel model: the repetitive, skill-dominant \enquote{laning phase} (risk of boredom) and the high-intensity, cognitively demanding \enquote{teamfight} phase (risk of anxiety).
-
-\subsubsection{Data Acquisition: The Riot Games Live Client API}
-The primary technical interface for game-state awareness is the \textbf{Riot Games Live Client Data API}. Unlike standard web-based APIs, this interface runs locally on the user's machine, providing real-time JSON-formatted data regarding the active match. This allows the physio-adaptive system to synchronize physiological signals with objective in-game events without violating anti-cheat protocols.
-
-Key data points utilized from the local endpoint (\texttt{https://127.0.0.1:2999/liveclientdata/allgamedata}) include:
-\begin{itemize}
-    \item \textbf{Player Vitality and Stats:} Real-time monitoring of Health, Mana, and Level to assess current combat pressure.
-    \item \textbf{Event Triggers:} Immediate notification of Kills, Deaths, and Objective captures (e.g., Baron or Dragon), which serve as temporal markers for physiological spikes.
-    \item \textbf{Game Timing:} Synchronization of the match clock with the sensor timestamps to correlate fixed 60-second feature windows, updated at 30-second intervals, with specific game phases.
-\end{itemize}
-
-\subsubsection{Adaptive Measures: Post-Game Reflection and Future-Proof Intervention Layer}
-Because the League of Legends game client is a closed system and real-time flow classification from single-trial ECG remains imperfect, the current prototype reframes the \enquote{problem solution} (Phase 2) as a post-game reflection companion rather than an autonomous in-game shielding system. The implemented adaptive measures are grounded in the qualitative requirements and in affective-gaming design principles \autocite{ubt_eref88160,9296229,irshad2023wearable}. The following measures are realized in the prototype:
-
-\begin{enumerate}
-    \item \textbf{Post-Game Flow Timeline:} After a match, the system displays the predicted flow/non-flow trajectory alongside in-game events (kills, deaths, objectives) captured from the local Live Client Data API. This allows the player to reflect on which match phases coincided with high or low flow, turning raw predictions into actionable self-awareness rather than real-time disruption.
-
-    \item \textbf{Tilt and Break Recommendation:} A rule-based analyzer inspects the post-match flow trend, the proportion of no-flow windows, and deaths that occurred near no-flow windows. Based on these proxies, it suggests whether the player should continue, take a short break, take a longer break, or warm up before the next match.
-
-    \item \textbf{Replay Integration and Reflection Prompts:} The app scans the League of Legends replay folder (\texttt{.rofl} files), links replays to recorded sessions by timestamp, and offers reflection prompts such as jumping to the replay segment where flow dropped after a death or objective loss.
-
-    \item \textbf{Context-Aware Intervention Layer:} Notification suppression and adaptive volume attenuation are already implemented in the app but disabled by default. The architecture applies them only when the user explicitly enables them and the flow label is \textit{flow}, preserving player agency through manual override and configurable thresholds. Peripheral light cues are not implemented and remain a future option.
-\end{enumerate}
-
-
-
-\subsection{Implementation of the Physio-Adaptive System for E-Sports}
-Following the model-development phase, the implementation of the physio-adaptive system is conceptualized as a real-time pipeline that links physiological sensing, state inference, and intervention logic. The implementation targets competitive e-sports scenarios in which rapid context changes and high cognitive load require low-latency adaptation.
-
-\begin{itemize}
-    \item \textbf{Input Layer:} A single real-time data stream—\textbf{ECG-derived HRV metrics} from the Polar H10 chest belt—is continuously acquired and segmented into 60-second sliding windows with a 30-second step size. Webcam video is recorded in the background for post-hoc review, but it is \textit{not} fed into the online classifier. This restriction keeps the runtime feature space identical to the best-performing offline ECG-only configurations and avoids introducing webcam-related latency or privacy exposure during live play.
-    \item \textbf{Inference Layer:} An ensemble of up to eleven pre-trained ECG-only classifiers predicts flow versus non-flow states for each window. A hard majority vote across the enabled models produces the final label, with probability-based tie-breaking if needed. Each model can be toggled in the settings, but an odd number must remain enabled to guarantee a majority.
-    \item \textbf{Adaptation Layer:} This layer translates the inferred state into post-game reflection outputs rather than autonomous in-game adaptations. It generates the flow timeline, tilt/break recommendation, and replay-linked reflection prompts. The rules are derived from the qualitative requirements, ensuring that the feedback is contextually meaningful for e-sports athletes.
-    \item \textbf{Safety and Override Mechanism:} To preserve user agency, the system includes manual session and match controls, configurable classifier toggles, storage-path overrides, and per-session data deletion.
-\end{itemize}
-
-In practical terms, the implementation is treated as a prototype companion app that supports training and reflection in game-adjacent environments rather than as a full autonomous production system.
-
-\subsection{Formative Situations as an Evaluation Stance}
-
-The evaluation is not framed as a summative test of a finished product. The Flow-LoL prototype and the dashboard co-design sessions are deliberately treated as \textbf{formative situations} in the sense proposed by \textcite{robinson2024notgood}. Robinson et al. argue that Research-through-Design (RtD) artifacts at intermediate stages of development should be examined in situations that match their provisionality, rather than being forced into premature summative evaluation. The purpose of such formative situations is to elicit rich, subjective feedback that informs subsequent design iterations and produces shareable design knowledge.
-
-The five criteria proposed by \textcite{robinson2024notgood} map directly onto the evaluation planned for this thesis (see Table~\ref{tab:formative_situations}).
-
-\begin{table}[htbp]
-    \centering
-    \scriptsize
-    \caption{Mapping the evaluation to the formative-situation criteria of \textcite{robinson2024notgood}.}
-    \renewcommand{\arraystretch}{1.4}
-    \begin{tabularx}{\linewidth}{|l|X|X|}
-        \hline
-        \rowcolor{black}
-        \textbf{\color{white} Criterion} & \textbf{\color{white} Meaning} & \textbf{\color{white} How this thesis satisfies it} \\
-        \hline
-        C1 & Well fitted to the RtD questions & RQ2 concerns design requirements and intervention mechanisms; the co-design interviews ask how the post-game dashboard should look and feel. \\
-        \hline
-        C2 & Draws upon related best practices & The qualitative strand uses semi-structured interviews, GTM coding, and established co-design methods; the quantitative strand uses validated HRV analysis and LOSO cross-validation. \\
-        \hline
-        C3 & Of appropriate weight for the prototype & The dashboard is designed iteratively with players; real-time autonomous interventions remain opt-in, matching the prototype's provisional state. \\
-        \hline
-        C4 & Designer positioned appropriately & The researcher facilitates the co-design sessions and observes; the app keeps the player in control through manual overrides and configurable thresholds. \\
-        \hline
-        C5 & Participants have an active role & Players create dashboard elements, rank features, compare personas, and shape the design through qualitative feedback. \\
-        \hline
-    \end{tabularx}
-    \label{tab:formative_situations}
-\end{table}
-
-By positioning the evaluation as a formative situation, the thesis avoids claiming that the prototype already improves ranked performance or reliably induces flow. Instead, it collects the situated feedback needed to decide which dashboard features and interventions are worth refining in future iterations.
-
-\subsection{Evaluation of the Adaptive System}
-The evaluation of the developed solution follows a mixed-method validation approach designed to assess the practical utility, experiential acceptance, and design appropriateness of the system. The success criteria are \textbf{directly mapped back to the design requirements identified in the first phase}, ensuring that the system's performance is judged against the actual needs of e-sports practitioners.
-
-\subsubsection{Dashboard Co-Design Interviews}
-The primary evaluation activity is a series of online co-design interviews with competitive \textit{League of Legends} players. These interviews do not evaluate the existing Flow-LoL app directly; instead, they co-design the post-game dashboard from scratch. The goal is to understand which information players want to see after a match, how flow, tilt, kills, deaths, and objectives should be visualised, and which features are essential versus optional. The interviews use Microsoft Whiteboard as a collaborative canvas and follow the iterative procedure described in Section~\ref{subsec:dashboard_coding}.
-
-\subsubsection{Exploratory Live Session with the Prototype}
-In addition to the co-design interviews, one exploratory live session with the implemented Flow-LoL prototype was conducted in a supervised lab setting. The participant wore the Polar H10 chest belt while playing one or more ranked or custom \textit{League of Legends} matches. The app recorded ECG and in-game events, generated post-game outputs, and was followed by a short semi-structured debrief. Webcam recording was available for post-hoc review but was not used for real-time inference. This session provides formative feedback on the prototype's technical fit and the perceived usefulness of the reflection outputs; it is not treated as a controlled summative evaluation. [PLACEHOLDER: detailed participant information, session duration, number of matches, technical observations, and participant quotes will be inserted here once the narrative is provided.]
-
-\subsubsection{Optional Follow-Up Digital Interviews}
-If time permits after the co-design interviews, one or two short digital interviews may be conducted to gather additional feedback on the implemented Flow-LoL prototype. These interviews would be conducted remotely via Microsoft Teams and would focus on the dashboard, perceived accuracy, trust, and suggestions for improvement. They are optional and serve as supplementary formative input rather than as a separate evaluation phase.
-
-\subsubsection{Triangulation and Validity Strategy}
-The validity of the research is established through a triangulation strategy that compares the technical outputs of the implementation with the subjective feedback of the players and the design decisions from the co-design sessions:
-
-\begin{enumerate}
-    \item \textbf{Quantitative Baseline Assessment:} The underlying machine learning models, developed using the secondary physiological datasets in the previous phase, are evaluated using \textit{Leave-One-Subject-Out (LOSO)} Cross-Validation. Standard metrics such as Accuracy, F1-score, AUC, and inference latency are used to verify the objective reliability of the state-inference logic before it is subjected to user evaluation. The best BIRAFFE2-derived and Irshad/PhySF-derived ECG-only models are exported and combined into the live ensemble. Offline benchmarking includes the full multimodal space (ECG, EDA, EEG, webcam affect) for interpretability, but only ECG-only models are admitted to the live prototype.
-
-    \item \textbf{Qualitative Requirement Fulfillment:} The primary evaluation of the adaptive system is the \textbf{degree of requirement fulfillment} as determined through the co-design interviews and the exploratory live session. The evaluation focuses on:
-    \begin{itemize}
-        \item \textbf{Dashboard alignment:} Do the features prioritised by players match the reflection-oriented requirements derived in Phase 1?
-        \item \textbf{Perceived trust and transparency:} Do participants find the dashboard and the flow signal trustworthy, and is the system's behaviour clear enough to avoid causing "automation surprise"?
-        \item \textbf{Contextual practical suitability:} Is the proposed reflection companion perceived as useful for structured training, ranked play, or post-match review?
-    \end{itemize}
-
-    \item \textbf{Design-Implementation Convergence:} The final dashboard design from the co-design interviews is compared with the implemented Flow-LoL prototype to identify matches, gaps, and future implementation priorities.
-\end{enumerate}
-
-By comparing the technical performance metrics of the models with the qualitative feedback from the co-design sessions and the exploratory live session, the study identifies points of convergence or divergence. This ensures that the final evaluation determines whether the system provides a contextually appropriate solution that effectively supports the player's state.
+The ten qualitative requirements answer \emph{what} the system should do. A separate co-design step is needed to answer \emph{how the post-game dashboard should look and feel}. Because the dashboard design is part of the evaluation procedure, its goals, tools, iterative procedure, creative methods, and analysis approach are described in Chapter~\ref{chap:evaluation}, Section~\ref{subsec:dashboard_eval}; the resulting layout and design decisions will then be reported in Chapter~\ref{chap:design}. In short, the requirements discovered in this chapter become design principles in Chapter~\ref{chap:design}, implementation constraints in Chapter~\ref{chap:implementation}, and evaluation criteria in Chapter~\ref{chap:evaluation}.

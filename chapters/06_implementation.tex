@@ -1,6 +1,9 @@
+\noindent
+This chapter explains what was actually built. It connects the offline machine-learning experiments with the live Windows application. First, it describes how the research pipeline was trained and validated on secondary datasets. Second, it explains how the live app streams ECG from a chest belt, classifies flow in real time, integrates with the game client, and presents post-game feedback. Readers who want only the high-level design argument can focus on the opening and closing sections; the middle sections provide the technical details needed to reproduce the work.
+
 \subsection{Overview}
 
-The implementation is divided into two connected artifacts: a \textbf{research pipeline} that trains and validates flow classifiers on secondary datasets, and a \textbf{Windows desktop app} that deploys the best ECG-only models for live League of Legends sessions. The research pipeline is implemented in Python under \texttt{C:/Users/user/Downloads/Masterthesis/Code}; the app is implemented under \texttt{.../Code/app}. This chapter describes both artifacts, with emphasis on the design decisions that bridge offline benchmarking and live deployment.
+The implementation is divided into two connected artifacts: a \textbf{research pipeline} that trains and validates flow classifiers on secondary datasets, and a \textbf{Windows desktop app} that deploys the best ECG-only models for live League of Legends sessions. This chapter describes both artifacts, with emphasis on the design decisions that bridge offline benchmarking and live deployment.
 
 \subsection{Research Pipeline: Datasets and Labeling}
 
@@ -9,37 +12,136 @@ The implementation is divided into two connected artifacts: a \textbf{research p
 Two secondary datasets are used for model development:
 
 \begin{itemize}
-    \item \textbf{BIRAFFE2} \autocite{kutt2022biraffe2}: 102 subjects playing three affective mini-games (\textit{Room of the Ghosts}, \textit{Jump!}, \textit{Labyrinth}) while ECG, EDA, EEG, and webcam footage are recorded. The flow label is derived from the Game Experience Questionnaire (GEQ) Core Module, specifically the five-item GEQ-R 2018 Flow subscale \autocite{law2018geqr}. The 2018 revised scoring is preferred over the 2013 version because it removes cross-loading items and is the current best practice \autocite{law2018geqr}.
+    \item \textbf{BIRAFFE2} \autocite{kutt2022biraffe2}: 102 subjects playing three emotion-eliciting mini-games (\textit{Room of the Ghosts}, \textit{Jump!}, \textit{Labyrinth}) while ECG, EDA, EEG, and webcam footage are recorded. The flow label is derived from the Game Experience Questionnaire (GEQ) Core Module, specifically the five-item GEQ-R 2018 Flow subscale \autocite{law2018geqr}. The 2018 revised scoring is preferred because it keeps only the items that cleanly measure flow, rather than items that also load on other experience dimensions.
     \item \textbf{Irshad/PhySF} \autocite{irshad2023wearable}: 25 subjects performing work-like tasks while ECG, EDA, and EEG are recorded. Flow labels are binary and come from retrospective self-reports about in which third of the task flow occurred.
 \end{itemize}
 
 \subsubsection{Labeling Strategies}
 
-Several labeling strategies are compared to understand how much the apparent predictability of flow depends on label construction:
+BIRAFFE2 participants play three short emotion-eliciting mini-games (\textit{Room of the Ghosts}, \textit{Jump!}, \textit{Labyrinth}) and complete a Game Experience Questionnaire (GEQ) after each level. The GEQ Core Module's five-item Flow subscale therefore produces three level-specific Flow scores per participant, including one item that measures Time Distortion (item 25). Because these three scores are collected after each level rather than continuously, several labeling strategies are compared to see how much the apparent predictability of flow depends on how the labels are constructed:
 
 \begin{itemize}
-    \item \textbf{Single-level median split:} use only the level-1 GEQ Flow score; classify windows as high or low flow relative to the median.
+    \item \textbf{Single-level median split:} use only the first level's GEQ Flow score; classify all windows as high or low flow relative to the median.
     \item \textbf{Averaged levels:} average the three GEQ Flow scores across levels and split at the median.
-    \item \textbf{Levels as pseudo-subjects:} split the continuous GAME-phase recording into three equal segments, assign each segment its corresponding level score, and treat each segment as a separate pseudo-subject in leave-one-subject-out (LOSO) cross-validation. This design approximates time-varying labels without continuous self-report interruptions.
-    \item \textbf{Raw-item recomputation:} recompute the Flow score from the raw GEQ item responses, optionally dropping the Time Distortion item (item 25) to test whether retrospective time perception adds signal.
+    \item \textbf{Levels as pseudo-subjects:} split the continuous recording into three equal segments, assign each segment its corresponding level score, and treat each segment as a separate pseudo-subject in leave-one-subject-out (LOSO) cross-validation. This design approximates time-varying labels without interrupting play with continuous self-reports.
+    \item \textbf{Raw-item recomputation:} recompute the Flow score from the raw GEQ item responses, optionally dropping the Time Distortion item to test whether retrospective time perception adds signal.
     \item \textbf{Extreme percentile:} label only the bottom and top 20\% of scores as low/high flow, removing ambiguous near-median subjects.
 \end{itemize}
 
 \subsubsection{Preprocessing and Windowing}
 
-ECG is cleaned with NeuroKit2 \autocite{makowski2021neurokit2} and converted to R-R intervals. From these intervals, HRV features are computed in 60-second sliding windows with a 30-second step (50\% overlap). This 60-second window size is chosen as a deployment-oriented compromise between the longer epochs used in prior lab studies such as \textcite{9296229} and the real-time latency required during competitive play; the same windowing is reproduced in the live app. EDA and EEG features are extracted for offline multimodal benchmarks but are not deployed live. Z-standardisation is applied per cross-validation fold, and an optional IQR outlier handler is evaluated.
+ECG is cleaned with NeuroKit2 \autocite{makowski2021neurokit2} and converted to R-R intervals, i.e., the time gaps between successive heartbeats. From these intervals, HRV features are computed in 60-second sliding windows with a 30-second step (50\% overlap). This 60-second window size is chosen as a deployment-oriented compromise between the longer epochs used in prior lab studies such as \textcite{9296229} and the real-time latency required during competitive play; the same windowing is reproduced in the live app. Additional physiological signals are used only for offline multimodal benchmarks and are not deployed live. Features are standardised within each cross-validation fold, and an optional outlier handler based on the interquartile range is evaluated.
+
+Figure~\ref{fig:classification_pipeline} summarises the complete workflow from the two secondary datasets to the real-time prediction. It makes the dataset-specific paths explicit: BIRAFFE2 supports both full-multimodal benchmarking and the ECG-only deployment path, whereas Irshad/PhySF can only feed an ECG-only deployment baseline because it contains no webcam recordings.
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.96\linewidth}{0.68\textheight}{%
+    \begin{tikzpicture}[
+        >=stealth,
+        % Global node distances (vertical and horizontal)
+        node distance=1.25cm and 1.55cm,
+        every node/.style={font=\scriptsize},
+        process/.style={draw, rounded corners, align=center, text width=3.15cm, minimum height=1.15cm, inner sep=5pt},
+        decision/.style={draw, rounded corners, align=center, text width=3.35cm, minimum height=1.15cm, inner sep=5pt, fill=gray!10},
+        dataset/.style={draw, rounded corners, align=center, text width=3.35cm, minimum height=1.15cm, inner sep=5pt, fill=gray!5},
+        model/.style={draw, rounded corners, align=center, text width=3.65cm, minimum height=1.3cm, inner sep=5pt, fill=gray!5}
+    ]
+        % --- ROW 1 (Forward Path) ---
+        \node[process] (raw) {Raw Dataset\\Signals};
+        \node[dataset, right=of raw] (biraffe) {BIRAFFE2\\ECG, EEG, EDA, Webcam};
+        \node[process, right=of biraffe] (prep) {Preprocessing\\Artifact Removal};
+        \node[process, right=of prep] (window) {Windowing\\60 s Window / 30 s Step};
+
+        % --- ROW 2 ---
+        % Placed directly below BIRAFFE2
+        \node[dataset, below=of biraffe] (irshad) {Irshad/PhySF\\Wearables, No Webcam};
+
+        % --- ROW 3 (Return Path) ---
+        % Dropped 2.5cm below Windowing to ensure it clears the Irshad node
+        \node[process, below=2.5cm of window] (features) {Feature Extraction\\Dataset-Specific Modalities};
+        \node[decision, left=of features] (tracks) {Two Feature Tracks\\Full vs. Deployment-Aligned};
+        \node[process, left=of tracks] (training) {Model Training\\and Validation};
+
+        % --- ROW 4 (Deployment Path) ---
+        % Selection drops below Training, continuing the flow
+        \node[process, below=of training] (selection) {Model Selection\\Accuracy, F1, Latency};
+        \node[model, right=of selection] (deploy_b) {BIRAFFE2 Prototype Model\\ECG Only (Webcam Recorded)};
+        \node[process, right=of deploy_b] (prediction) {Real-Time Prediction\\Flow / Non-Flow};
+
+        % --- ROW 5 ---
+        \node[model, below=of deploy_b] (deploy_i) {Irshad Deployment Baseline\\ECG Only};
+
+        % --- EDGES ---
+        % Forward flow
+        \draw[->, thick] (raw) -- (biraffe);
+        \draw[->, thick] (raw) |- (irshad);
+        \draw[->, thick] (biraffe) -- (prep);
+        \draw[->, thick] (irshad) -| (prep);
+        \draw[->, thick] (prep) -- (window);
+
+        % Return flow (Snake)
+        \draw[->, thick] (window) -- (features);
+        \draw[->, thick] (features) -- (tracks);
+        \draw[->, thick] (tracks) -- (training);
+        \draw[->, thick] (training) -- (selection);
+
+        % Deployment flow
+        \draw[->, thick] (selection.east) -- node[above, font=\tiny, midway] {B2} (deploy_b.west);
+        \draw[->, thick] (selection.south) |- node[pos=0.25, right, font=\tiny] {PhySF} (deploy_i.west);
+
+        % Prediction flow
+        \draw[->, thick] (deploy_b.east) -- (prediction.west);
+        % The -| notation draws horizontally then vertically into the bottom of prediction
+        \draw[->, thick, dashed] (deploy_i.east) -| (prediction.south);
+
+    \end{tikzpicture}
+    }
+    \caption{Dataset-specific model paths for real-time flow prediction.}
+    \label{fig:classification_pipeline}
+\end{figure}
 
 \subsection{Research Pipeline: Feature Extraction}
 
-For each 60-second ECG window the following features are extracted:
+For each 60-second ECG window the following standard HRV features are extracted. They are reported using the abbreviations common in heart-rate-variability research; each abbreviation is expanded here so non-specialist readers can follow the later results:
 
 \begin{itemize}
-    \item \textbf{Time domain:} mean heart rate (\texttt{hr\_mean}), SDNN, RMSSD, pNN50.
-    \item \textbf{Frequency domain:} VLF, LF, HF, total power (TP), and LF/HF ratio.
-    \item \textbf{Non-linear:} sample entropy, DFA $\alpha_1$, DFA $\alpha_2$.
+    \item \textbf{Time domain:} mean heart rate (\texttt{hr\_mean}), SDNN (standard deviation of normal heartbeat intervals), RMSSD (root mean square of successive differences between intervals), and pNN50 (percentage of consecutive intervals that differ by more than 50 milliseconds).
+    \item \textbf{Frequency domain:} VLF (very-low-frequency power), LF (low-frequency power), HF (high-frequency power), total power (TP), and the LF/HF ratio.
+    \item \textbf{Non-linear:} sample entropy, DFA $\alpha_1$ and DFA $\alpha_2$ (detrended fluctuation-analysis scaling exponents).
 \end{itemize}
 
-Because VLF and DFA $\alpha_2$ require several minutes of data, they are often NaN for 60-second windows. A diagnostic setup (01d) drops these unreliable features to test whether the shorter-window feature set is cleaner; it is not. The final app feature extractor computes the same 12-feature vector and fills any remaining all-NaN columns with zeros.
+Because VLF and DFA $\alpha_2$ require several minutes of data, they are often missing (technically recorded as NaN, “not a number”) for 60-second windows. A diagnostic setup (01d) drops these unreliable features to test whether the shorter-window feature set is cleaner; it is not. The final app feature extractor computes the same 12-feature vector and fills any remaining all-missing columns with zeros.
+
+Table~\ref{tab:feature_mapping} lists the full feature inventory from the offline benchmark. The inventory is split into the deployment-aligned configuration (ECG and webcam) and the full multimodal configuration (ECG, EEG, EDA, and webcam). In the live app only the ECG-derived HRV features are used for real-time inference; the webcam is recorded for post-hoc reflection, and EEG/EDA are offline-only.
+
+\begin{table}[!tbp]
+    \centering
+    \scriptsize
+    \caption{Overview of feature extraction differentiated by pipeline configuration.}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\linewidth}{|l|L|L|L|}
+        \hline
+        \rowcolor{black}
+        \textbf{\color{white} Signal Modality} & \textbf{\color{white} Statistical Features} & \textbf{\color{white} Frequency-Domain / Temporal} & \textbf{\color{white} Non-linear Features} \\
+        \hline
+        \multicolumn{4}{|c|}{\cellcolor{gray!20}\textbf{Deployment-Aligned Configuration (Live Prototype and Full Multimodal)}} \\
+        \hline
+        \textbf{ECG (HRV)} & Mean HR, SDNN, RMSSD, pNN50 & LF Power, HF Power, LF/HF Ratio & Sample Entropy (SampEn), Detrended Fluctuation Analysis (DFA) \\
+        \hline
+        \textbf{Webcam} & Mean and variance of emotion probabilities (Neutral, Happy, Angry); z-axis rotation & Eye-fixation duration percentage; micro-expression peak frequencies & Gaze path-length complexity; head-orientation movement entropy \\
+        \hline
+        \multicolumn{4}{|c|}{\cellcolor{gray!20}\textbf{Full Multimodal Configuration Only (Offline Benchmarking)}} \\
+        \hline
+        \textbf{EEG} & Mean PSD per channel, band variance & Theta, alpha, and beta power; alpha/theta ratio & Spectral entropy, Hurst exponent \\
+        \hline
+        \textbf{EDA} & Mean SCL, max SCR amplitude, SCR frequency & Power spectral density of phasic component & Lyapunov exponent, signal complexity \\
+        \hline
+    \end{tabularx}
+    \label{tab:feature_mapping}
+\end{table}
+
+The features in Table~\ref{tab:feature_mapping} are grouped into three interpretable families. \textbf{Statistical features} capture baseline arousal and sudden shifts in engagement; \textbf{frequency-domain features} capture the balance between sympathetic and parasympathetic activity that characterises physiological flexibility during flow; and \textbf{non-linear features} quantify signal complexity and regularity, which tend to differ between calm focus and chaotic tilt-like states.
 
 \subsection{Research Pipeline: Models and Validation}
 
@@ -51,6 +153,10 @@ A multi-model benchmark compares classical and deep-learning classifiers:
     \item \textbf{Classical:} Random Forest, SVM (RBF), k-Nearest Neighbors, Logistic Regression, XGBoost.
     \item \textbf{Deep learning:} MLP, LSTM, 1D-CNN (all implemented in PyTorch and consuming the same flat per-window feature matrix).
 \end{itemize}
+
+The rationale for each family of classifiers is as follows. \textbf{Support Vector Machines} are included because they find margin-based separating hyperplanes in high-dimensional multimodal feature spaces. \textbf{Random Forest} and \textbf{XGBoost} are robust to outliers and provide feature-importance rankings, which help interpret which markers most strongly distinguish flow from non-flow. \textbf{k-Nearest Neighbors} serves as a non-parametric baseline that reveals how locally clustered the physiological states are. \textbf{Logistic Regression} provides a simple, interpretable linear perspective.
+
+Among the deep-learning models, \textbf{LSTM} is chosen because flow has temporal structure: the sequence of physiological states leading into a flow episode carries information that a window-independent classifier would miss. \textbf{1D-CNN} is included for its ability to learn local morphological patterns directly from raw waveform segments; in this thesis it is applied to the ECG-derived feature vector rather than to raw samples. \textbf{MLP} is used to model non-linear interactions between heterogeneous sensors, for example between HRV decreases and simultaneous changes in facial-emotion probabilities produced by the webcam emotion estimator.
 
 Classical hyperparameters are documented in \texttt{results/hyperparameters.md}: Random Forest uses 200 estimators with balanced class weights; SVM uses an RBF kernel with probability estimates; kNN uses $k=5$; XGBoost uses 200 estimators, max depth 4, and learning rate 0.05.
 
@@ -86,17 +192,18 @@ Table~\ref{tab:main_results} summarizes the most important offline results. All 
     \label{tab:main_results}
 \end{table}
 
-The main findings are:
+The setup labels in Table~\ref{tab:main_results} are experiment identifiers from the offline benchmark; the most important setups are explained below.
 
 \begin{itemize}
-    \item \textbf{Pure ECG performs poorly with naive labels.} Setup 01 (single-level median split) reaches only AUC = 0.290, indicating that subject-specific baseline physiology dominates between-subject HRV differences.
-    \item \textbf{Levels-as-subjects improves signal.} Treating each game level as a pseudo-subject raises AUC to 0.556, because within-subject variation is more informative than between-subject averages.
-    \item \textbf{Baseline correction is the strongest single improvement.} Setup 12 subtracts a resting baseline from each feature and reaches AUC = 0.677, suggesting that removing subject-specific resting physiology unmasks a within-session flow signal.
-    \item \textbf{Multimodality helps only marginally.} Adding EDA and webcam affect (Setup 06) reaches AUC = 0.561 without grid search and 0.623 with grid search, but the improvement is smaller than the baseline-correction effect and the setup is more complex to deploy.
-    \item \textbf{Irshad/PhySF ECG-only is competitive.} The Irshad RandomForest ECG-only model reaches AUC = 0.712 on 25 subjects, providing a cross-dataset validation of the ECG-only approach.
+    \item \textbf{Pure ECG performs poorly with naive labels.}\newline
+    The single-level median split (Setup~01) reaches only AUC = 0.290. This indicates that subject-specific baseline physiology dominates between-subject HRV differences.
+    \item \textbf{Levels-as-subjects improves signal.} Treating each game level as a pseudo-subject (Setup~01c) raises AUC to 0.556, because within-subject variation is more informative than between-subject averages.
+    \item \textbf{Baseline correction is the strongest single improvement.} The baseline-corrected BIRAFFE2 setup (Setup~12) subtracts a resting baseline from each feature and reaches AUC = 0.677, suggesting that removing subject-specific resting physiology unmasks a within-session flow signal.
+    \item \textbf{Multimodality helps only marginally.} Adding EDA and webcam emotion-related features (Setup~06) reaches AUC = 0.561 with default hyperparameters and 0.623 after an exhaustive automated search over model settings (\textit{grid search}), but the improvement is smaller than the baseline-correction effect and the setup is more complex to deploy.
+    \item \textbf{Irshad/PhySF ECG-only is competitive.} The Irshad RandomForest ECG-only model (Setup~08b) reaches AUC = 0.712 on 25 subjects, providing a cross-dataset validation of the ECG-only approach.
 \end{itemize}
 
-Permutation importance analysis confirms that the most informative ECG features are RMSSD, SDNN, LF, and pNN50, with no single feature dominating. Feature-group permutation shows that ECG contributes more than EDA or webcam affect in the multimodal setup. The original exposé plan envisaged a live prototype that fused ECG with webcam-based affect features for real-time inference; however, offline experiments showed that the webcam component added complexity and privacy exposure without reliably improving the ECG-only signal. Consequently, the deployed app performs real-time inference exclusively from ECG-derived HRV features, while the webcam is recorded only for post-hoc reflection and qualitative validation.
+A permutation-importance test---which measures how much shuffling each feature's values hurts classification performance---confirms that the most informative ECG features are RMSSD, SDNN, LF, and pNN50, with no single feature dominating. A grouped version of the same test shows that ECG contributes more than EDA or webcam emotion-related features in the multimodal setup. The original thesis proposal envisaged a live prototype that fused ECG with webcam-based emotion-related features for real-time inference; however, offline experiments showed that the webcam component added complexity and privacy exposure without reliably improving the ECG-only signal. Consequently, the deployed app performs real-time inference exclusively from ECG-derived HRV features, while the webcam is recorded only for post-hoc reflection and qualitative validation.
 
 \subsection{Live App: Architecture}
 
@@ -133,39 +240,41 @@ The webcam records an MP4 file per session using OpenCV with an \texttt{avc1} co
 
 \subsubsection{Exported Model Ensemble}
 
-The app loads eleven ECG-only model bundles exported from the research pipeline, listed in Table~\ref{tab:app_models}. Users may toggle individual models in the settings dialog; the dialog enforces an odd number of enabled models so the hard-majority vote always yields a decision. By default all eleven bundles are active. This user-configurable ensemble is an instance of interactive model selection: the player decides which models participate in the live vote, balancing system autonomy with user control \autocite{ude-wiwi-17260}. The original plan in the exposé considered a between-subject model allocation in the live pilot (half of the participants using a BIRAFFE2-derived model, half using an Irshad-derived model). Because no single dataset-specific model was sufficiently robust, the final design merges both sources into one ensemble that votes jointly for every participant.
+The app loads eleven ECG-only model bundles exported from the research pipeline, listed in Table~\ref{tab:app_models}. Users may toggle individual models in the settings dialog; the dialog enforces an odd number of enabled models so the hard-majority vote always yields a decision. By default all eleven bundles are active. This user-configurable ensemble is an instance of interactive model selection: the player decides which models participate in the live vote, balancing system autonomy with user control \autocite{ude-wiwi-17260}. The original thesis proposal considered a between-subject model allocation in the live pilot (half of the participants using a BIRAFFE2-derived model, half using an Irshad-derived model). Because no single dataset-specific model was sufficiently robust, the final design merges both sources into one ensemble that votes jointly for every participant.
 
 \begin{table}[htbp]
     \centering
     \scriptsize
     \caption{Models exported to the live app ensemble.}
     \renewcommand{\arraystretch}{1.3}
-    \begin{tabularx}{\linewidth}{|l|l|l|l|l|}
+    \begin{tabularx}{\linewidth}{|p{2.4cm}|>{\raggedright\arraybackslash}p{2.8cm}|c|p{1.2cm}|X|}
         \hline
         \rowcolor{black}
         \textbf{\color{white} Model File} & \textbf{\color{white} Dataset} & \textbf{\color{white} Type} & \textbf{\color{white} AUC} & \textbf{\color{white} Notes} \\
         \hline
-        \texttt{biraffe2\_svm.joblib} & BIRAFFE2 baseline-corrected & classical & 0.790 & Best extreme-percentile model \\
-        \texttt{biraffe2\_knn.joblib} & BIRAFFE2 baseline-corrected & classical & 0.761 & Strong non-linear baseline \\
-        \texttt{biraffe2\_rf.joblib} & BIRAFFE2 baseline-corrected & classical & 0.725 & Robust ensemble member \\
-        \texttt{irshad\_rf.joblib} & Irshad/PhySF ECG-only & classical & 0.692 & Cross-dataset validation \\
-        \texttt{biraffe2\_mlp.joblib} & BIRAFFE2 baseline-corrected & deep & 0.730 & Exported as weight/scaler dict \\
-        \texttt{biraffe2\_lr.joblib} & BIRAFFE2 baseline-corrected & classical & -- & Linear baseline \\
-        \texttt{biraffe2\_xgb.joblib} & BIRAFFE2 baseline-corrected & classical & -- & Gradient boosting; disabled in deployed build if native DLL missing \\
-        \texttt{biraffe2\_lstm.joblib} & BIRAFFE2 baseline-corrected & deep & -- & Sequential model \\
-        \texttt{biraffe2\_cnn.joblib} & BIRAFFE2 baseline-corrected & deep & -- & 1-D CNN on feature vector \\
-        \texttt{irshad\_lr.joblib} & Irshad/PhySF ECG-only & classical & -- & Cross-dataset linear perspective \\
-        \texttt{irshad\_mlp.joblib} & Irshad/PhySF ECG-only & deep & -- & Cross-dataset neural network \\
+        \path{biraffe2\_svm.joblib} & BIRAFFE2 baseline-corrected & classical & 0.790 & Best extreme-percentile model \\
+        \path{biraffe2\_knn.joblib} & BIRAFFE2 baseline-corrected & classical & 0.761 & Strong non-linear baseline \\
+        \path{biraffe2\_rf.joblib} & BIRAFFE2 baseline-corrected & classical & 0.725 & Robust ensemble member \\
+        \path{irshad\_rf.joblib} & Irshad/PhySF ECG-only & classical & 0.692 & Cross-dataset validation \\
+        \path{biraffe2\_mlp.joblib} & BIRAFFE2 baseline-corrected & deep & 0.730 & Exported as weight/scaler dict \\
+        \path{biraffe2\_lr.joblib} & BIRAFFE2 baseline-corrected & classical & -- & Linear baseline \\
+        \path{biraffe2\_xgb.joblib} & BIRAFFE2 baseline-corrected & classical & -- & Gradient boosting; disabled in deployed build if native DLL missing \\
+        \path{biraffe2\_lstm.joblib} & BIRAFFE2 baseline-corrected & deep & -- & Sequential model \\
+        \path{biraffe2\_cnn.joblib} & BIRAFFE2 baseline-corrected & deep & -- & 1-D CNN on feature vector \\
+        \path{irshad\_lr.joblib} & Irshad/PhySF ECG-only & classical & -- & Cross-dataset linear perspective \\
+        \path{irshad\_mlp.joblib} & Irshad/PhySF ECG-only & deep & -- & Cross-dataset neural network \\
         \hline
     \end{tabularx}
     \label{tab:app_models}
 \end{table}
 
-The AUC values in Table~\ref{tab:app_models} come from the best offline configurations used for export and represent the intended ensemble composition. During live use, each model classifies the current 60-second window, and the ensemble label is the hard majority vote. If the vote is tied, the ensemble breaks the tie using the mean predicted probability of flow among the models that voted for each label. The settings dialog rejects an even number of enabled models because a tie would then be possible.
+The AUC values in Table~\ref{tab:app_models} come from the best offline configurations used for export and represent the intended ensemble composition. Entries marked ``--'' were exported to increase ensemble diversity even though their standalone AUC was not among the top scores; they still contribute votes and help reveal cases where the top models disagree. During live use, each model classifies the current 60-second window, and the ensemble label is the hard majority vote. If the vote is tied, the ensemble breaks the tie using the mean predicted probability of flow among the models that voted for each label. The settings dialog rejects an even number of enabled models because a tie would then be possible.
+
+At runtime, no new resting baseline is collected from the player. The exported BIRAFFE2 bundles apply the subject-level baseline statistics stored during training, whereas the Irshad bundles operate on raw features because they were trained without baseline correction. The user is therefore classified against population- or dataset-level baselines rather than against their own resting recording captured at the start of a session.
 
 \subsubsection{Feature Extraction at Runtime}
 
-The runtime feature extractor reimplements the offline HRV extraction path using the same NeuroKit2 functions. For each completed 60-second window it computes the 12 ECG features, imputes all-NaN columns with zero, applies the scaler saved during model export, and passes the vector to each classifier.
+The runtime feature extractor reimplements the offline HRV extraction path using the same NeuroKit2 functions. For each completed 60-second window it computes the 12 ECG features, fills any all-missing columns with zero, applies the same scaling transformation that was fitted during model training, and passes the vector to each classifier.
 
 \subsection{Live App: Game Integration}
 
@@ -173,7 +282,7 @@ Match detection follows a fallback chain:
 
 \begin{enumerate}
     \item \textbf{LCU API first:} read the local League Client lockfile, authenticate to the local LCU API, and poll gameflow state to detect match start/end and queue type (Solo/Duo, Flex, ARAM, etc.).
-    \item \textbf{Process detection:} if the LCU API is unavailable, detect the running \texttt{League of Legends.exe} process.
+    \item \textbf{Process detection:} if the LCU API is unavailable, detect the running \path{League of Legends.exe} process.
     \item \textbf{Manual control:} the user can start or stop a match manually at any time.
 \end{enumerate}
 
@@ -187,7 +296,7 @@ The adaptation layer ships two groups of measures. Reflection features are enabl
 \begin{itemize}
     \item \textbf{Flow timeline:} a per-window flow/non-flow trajectory is drawn together with event markers (green for self kills, red for self deaths, blue for objectives).
     \item \textbf{Match summary:} a rule-based analyzer computes the percentage of flow windows, the early-game versus late-game trend, and the correlation between deaths and no-flow windows. It outputs one of four recommendations: Continue, ShortBreak, LongBreak, or WarmUp.
-    \item \textbf{Replay linking:} the app scans \texttt{\%USERPROFILE\%/Documents/League of Legends/Replays}, reads the \texttt{.rofl} metadata header, and links replays to recorded sessions by timestamp. A reflection prompt can direct the player to the replay segment around a detected no-flow/death event.
+    \item \textbf{Replay linking:} by default the app scans the standard LoL replay folder under Documents; the path is configurable in Settings, and a delayed rescan is performed because replay files are sometimes written a few seconds after the match ends. The app reads the \texttt{.rofl} metadata header and links replays to recorded sessions by timestamp. A reflection prompt can direct the player to the replay segment around a detected no-flow/death event.
 \end{itemize}
 
 \textbf{Real-time interventions (disabled by default):}
@@ -197,7 +306,7 @@ The adaptation layer ships two groups of measures. Reflection features are enabl
     \item \textbf{Screen-edge status box:} a small always-on-top window shows the latest flow prediction and sensor/game status. It is a normal window, so it cannot overlay exclusive-fullscreen games unless LoL runs in borderless or windowed mode or the box is placed on a secondary monitor.
 \end{itemize}
 
-The exposé originally discussed additional ambient interventions such as peripheral light cues. These were not implemented because they require dedicated hardware that was outside the scope of this thesis, and because the qualitative interviews indicated that the most valued first step was post-game reflection rather than autonomous in-game modulation.
+The original thesis proposal discussed additional ambient interventions such as peripheral light cues. These were not implemented because they require dedicated hardware that was outside the scope of this thesis, and because the qualitative interviews indicated that the most valued first step was post-game reflection rather than autonomous in-game modulation.
 
 Listing~\ref{lst:intervention_manager} shows the core logic that enters and leaves the flow state and applies or restores the two interventions.
 
@@ -233,7 +342,7 @@ def _exit_flow(self) -> None:
 
 The app stores all data on the PC that runs it; no cloud service or external upload is used. The SQLite database stores sessions, matches, predictions, game events, and sensor events. ECG is written as gzipped CSV, the webcam as MP4, and logs as text files. The user can choose storage paths in the Settings dialog and delete individual sessions from the dashboard; a \textit{Delete all local data} button removes ECG, webcam, log, and database files after confirmation.
 
-For the supervised lab pilot described in Chapter~\ref{chap:evaluation}, the same local-first app is run on a university lab PC, and the resulting pseudonymised ECG and webcam recordings are retained on that lab PC for research validation. This is a deliberate deviation from the final-product vision (where data stay on the player's own machine) and is documented in the approved ethics application and in the participant information sheet (\texttt{Probandeninformation\_und\_Einwilligung\_REVISED}), the separate image/audio consent (\texttt{Einwilligung\_Bild\_Tonaufnahmen}), and the data-protection declaration (\texttt{Datenschutzerklaerung}). End-user deployments outside the study always keep all data on the player's PC.
+For the supervised lab pilot described in Chapter~\ref{chap:evaluation}, the same local-first app is run on a university lab PC, and the resulting pseudonymised ECG and webcam recordings are retained on that lab PC for research validation. This is a deliberate deviation from the final-product vision (where data stay on the player's own machine) and is documented in the approved ethics application and in the participant information sheet (\path{Probandeninformation\_und\_Einwilligung\_REVISED}), the separate image/audio consent (\path{Einwilligung\_Bild\_Tonaufnahmen}), and the data-protection declaration (\path{Datenschutzerklaerung}). End-user deployments outside the study always keep all data on the player's PC.
 
 \subsection{Deployment}
 
@@ -250,3 +359,5 @@ The installed app stores user data under \texttt{\%LOCALAPPDATA\%/FlowLoL/Data} 
 \subsection{Summary}
 
 The implementation connects an offline research pipeline with a live Windows companion app. The pipeline establishes that ECG-only models with baseline correction provide the best deployment-ready signal, while the app turns that signal into a privacy-preserving, post-game reflection tool. Reflection features are enabled by default. Notification suppression, adaptive volume attenuation, and the screen-edge status box are implemented but disabled by default, allowing players to opt in once the live classification signal has been validated.
+
+The next chapter reports how the prototype and dashboard are evaluated through offline benchmarking, dashboard co-design interviews, and an exploratory live session.

@@ -1,6 +1,9 @@
+\noindent
+Chapter~\ref{chap:method} derived ten design requirements from interviews, and Chapter~\ref{chap:problem} showed that no existing system combines them into a privacy-preserving, reflection-first companion for competitive \textit{League of Legends}. This chapter turns those requirements into concrete design decisions for the Flow-LoL prototype. It argues that the safest and most useful first step is not an autonomous in-game assistant, but a post-game reflection companion---a \textit{reflection-first} design. In other words, the system first shows players what happened after a match (flow, tilt, key events, break advice) and only later, once the signal has been validated, offers optional real-time interventions. The chapter then derives five design principles, maps each requirement to an implemented feature or future hook, and leaves the visual dashboard layout as a placeholder to be filled after the co-design interviews.
+
 \subsection{From Qualitative Requirements to Design Principles}
 
-The grounded-theory analysis of the player and expert interviews produced ten adaptive-system requirements for physio-adaptive flow support (summarised in Chapter~\ref{chap:method}, Section~\ref{subsec:requirements}). They can be grouped into four design concerns that shape the prototype:
+The qualitative analysis of the player and expert interviews produced ten adaptive-system requirements for flow support (summarised in Chapter~\ref{chap:method}, Section~\ref{subsec:requirements}). They can be grouped into five design concerns that shape the prototype:
 
 \begin{itemize}
     \item \textbf{Sensing and multimodality:} The system should combine non-intrusive physiological sensing with behavioral cues, but without disturbing competitive play.
@@ -21,7 +24,8 @@ From the requirements, five design principles are derived:
     \item \textbf{Ensemble rather than single model.} No single model dominates across validation folds. A hard majority vote across up to eleven ECG-only models increases robustness and makes failure modes more visible. Users can toggle individual models, but the settings dialog enforces an odd number so the majority vote always yields a decision.
     \item \textbf{Post-game first, real-time interventions opt-in.} Timeline, break recommendation, and replay integration are implemented first. Notification suppression and adaptive volume attenuation are already implemented but disabled by default, preserving player agency until the live signal is validated.
     \item \textbf{Local-first and privacy-preserving.} BLE ECG streaming, SQLite persistence, MP4 webcam recording, and the League Client API run entirely on the PC that runs the app. No external API key or cloud service is required. For the supervised lab pilot, pseudonymised ECG and webcam recordings are additionally stored on a university lab PC so the research team can validate system performance; end-user deployments keep all data on the player's own machine.
-    \item \textbf{Player agency by default.} Every automated action (match detection, webcam recording, model inference) can be started, stopped, or overridden manually in the GUI.
+    \item \textbf{Player agency by default.}\newline
+    Every automated action (match detection, webcam recording, model inference) can be started, stopped, or overridden manually in the GUI.
 \end{enumerate}
 
 \subsection{Targeted System Architecture}
@@ -35,6 +39,26 @@ The resulting system is a Windows desktop companion application built with PyQt6
 \end{itemize}
 
 This architecture is intentionally narrow in its live sensing path but broad in its reflection outputs. It satisfies the requirement to deliver a working, testable artifact in the lab study. Real-time interventions are already implemented but disabled by default; they can be enabled once the signal quality is validated with live players.
+
+\subsection{Adaptive Measures}
+
+The concrete adaptive measures realised in the prototype are grounded in the qualitative requirements and in design principles for emotion-aware games \autocite{ubt_eref88160,9296229,irshad2023wearable}. They are divided into two groups: reflection features, which are enabled by default because they are safe and inspectable, and real-time interventions, which are implemented but disabled by default because they touch the player's competitive environment.
+
+\textbf{Post-game reflection (enabled by default):}
+\begin{enumerate}
+    \item \textbf{Post-Game Flow Timeline:} After a match, the dashboard displays the predicted flow/non-flow trajectory together with in-game events (kills, deaths, objectives) captured from the local Live Client Data API. This lets the player see which match phases coincided with high or low flow.
+    \item \textbf{Tilt and Break Recommendation:} A rule-based analyser inspects the post-match flow trend, the proportion of no-flow windows, and deaths that occurred near no-flow windows. It suggests whether the player should continue, take a short break, take a longer break, or warm up before the next match.
+    \item \textbf{Replay Integration and Reflection Prompts:} The app scans the League of Legends replay folder for \texttt{.rofl} files, links replays to recorded sessions by timestamp, and offers reflection prompts that jump to replay segments around no-flow or death events.
+\end{enumerate}
+
+\textbf{Real-time interventions (disabled by default):}
+\begin{enumerate}
+    \item \textbf{Notification suppression:} When the flow label is \textit{flow} and the feature is enabled, the app disables Windows toast notifications; the original setting is restored when flow ends or the session stops.
+    \item \textbf{Adaptive volume attenuation:} When the flow label is \textit{flow} and the feature is enabled, the app lowers the Windows master volume to a configurable level and restores it afterwards.
+    \item \textbf{Screen-edge status box:} A small always-on-top window shows the latest flow prediction and sensor/game status. It is a normal window, so it cannot overlay exclusive-fullscreen games unless LoL runs in borderless or windowed mode or the box is placed on a secondary monitor.
+\end{enumerate}
+
+Peripheral light cues and other ambient interventions discussed in the original thesis proposal were not implemented because they require dedicated hardware outside the scope of this thesis, and because the interviews indicated that post-game reflection was the most valued first step.
 
 \subsection{Mapping Requirements to Implemented Features}
 
@@ -79,7 +103,7 @@ Table~\ref{tab:req_mapping} maps each requirement from Chapter~\ref{chap:method}
 Four arguments justify the decision to ship reflection features before autonomous in-game interventions:
 
 \begin{enumerate}
-    \item \textbf{Signal quality.} The best offline AUC on the BIRAFFE2 deployment-relevant path is 0.677 (Setup 12, MLP, normal median split) and 0.790 in the extreme-percentile setting, but these numbers come from a pseudo-subject design that is closer to leave-one-level-out than to true cross-person generalization. Real-time, person-independent flow detection from a single ECG stream is therefore not yet reliable enough to autonomously alter the player's competitive environment.
+    \item \textbf{Signal quality.} The best offline AUC on the BIRAFFE2 deployment-relevant path is 0.677 under normal median-split labeling and 0.790 under an extreme-percentile label (see Table~\ref{tab:main_results} in Chapter~\ref{chap:implementation}). These numbers come from a pseudo-subject design that is closer to leave-one-level-out than to true cross-person generalization. Real-time, person-independent flow detection from a single ECG stream is therefore not yet reliable enough to autonomously alter the player's competitive environment.
     \item \textbf{Competitive integrity.} Interviews with game-design experts emphasized that any automated change to audio, visual, or communication channels during ranked play could be perceived as unfair or distracting. Reflection features do not touch the game client and therefore avoid competitive-integrity concerns.
     \item \textbf{Grounded-theory alignment.} Several player interviews described the value of \enquote{looking back} at a match to understand tilt and flow. Post-game feedback therefore addresses a genuine user need identified in Phase 1, rather than being a technical compromise.
     \item \textbf{Formative-evaluation fit.} The prototype is a mid-fidelity artifact. \textcite{robinson2024notgood} argue that such artifacts should be examined in \textit{formative situations} rather than prematurely subjected to summative evaluation. Reflection-oriented outputs let participants experience and react to the system in a situation whose weight matches the prototype's provisionality, while keeping risky autonomous interventions disabled by default.
@@ -87,7 +111,7 @@ Four arguments justify the decision to ship reflection features before autonomou
 
 \subsection{Post-Game Dashboard Design}
 
-The concrete layout and visual design of the post-game dashboard are not defined solely by the researcher; they will be co-designed with competitive LoL players in the interviews described in Chapter~\ref{chap:method}, Section~\ref{subsec:dashboard_coding}. Until those results are available, this subsection remains a placeholder that points forward to the empirically grounded design decisions.
+The concrete layout and visual design of the post-game dashboard are not defined solely by the researcher; they will be co-designed with competitive LoL players in the interviews described in Chapter~\ref{chap:evaluation}, Section~\ref{subsec:dashboard_eval}. The actual procedure for these interviews---goals, tools, iterative steps, creative methods, and analysis---is detailed there. Until the results are available, this subsection remains a placeholder that points forward to the empirically grounded design decisions that will be inserted after the co-design sessions.
 
 \begin{itemize}
     \item \textbf{[PLACEHOLDER]} Final dashboard layout derived from the co-design whiteboards.
@@ -102,4 +126,6 @@ The final dashboard design will be integrated here once the co-design interviews
 
 \subsection{Summary}
 
-The design suggestion translates the ten qualitative requirements into a concrete, deployable prototype. The core decision is a \textbf{reflection-first, ECG-only companion app} that uses an ensemble of up to eleven ECG-only classifiers for live inference and exposes the results through a post-game dashboard. The detailed dashboard layout will be informed by the co-design interviews described in Chapter~\ref{chap:method}, Section~\ref{subsec:dashboard_coding}. Reflection features are enabled by default; notification suppression and adaptive volume attenuation are implemented but disabled by default so players can opt in once the live signal is validated.
+The design suggestion translates the ten qualitative requirements into a concrete, deployable prototype. The core decision is a \textbf{reflection-first, ECG-only companion app} that uses an ensemble of up to eleven ECG-only classifiers for live inference and exposes the results through a post-game dashboard. The detailed dashboard layout will be informed by the co-design interviews described in Chapter~\ref{chap:evaluation}, Section~\ref{subsec:dashboard_eval}. Reflection features are enabled by default; notification suppression and adaptive volume attenuation are implemented but disabled by default so players can opt in once the live signal is validated.
+
+The next chapter describes the offline machine-learning pipeline and the live Windows app that implements this design.

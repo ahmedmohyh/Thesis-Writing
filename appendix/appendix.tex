@@ -1,9 +1,254 @@
-An appendix is necessary if materials that relate to the thesis as a whole or to larger parts of it are difficult to include in the main body of the thesis. This is particularly the case if they would disrupt the overall coherence of the thesis due to their size. The content of the appendix must not contain anything that is necessary for understanding the text. It should not be used to expand the thesis and make it appear “thicker”.
+\appendix
 
-The appendix is suitable for supplementary documents and materials, especially if these are difficult or impossible for the reader to access, e.g., unpublished company documents.
+\section*{Appendix}
+\addcontentsline{toc}{section}{Appendix}
 
-Particularly in the case of empirical work, the appendix can be used to identify the data sets, mathematical-statistical methods or programs used in more detail. 
+\subsection*{A. Documentation of Permitted AI Tools}
 
-If the appendix consists of several elements, the individual elements must be separated from each other by numbering.
+In accordance with the list of permitted aids dated 16.01.2026, 08:15 Uhr, the following AI-supported tools were used during the preparation of this thesis. The table below documents the tool, the purpose of use, and the prompts or outputs that were generated. Only the tools explicitly named in the permitted-aids list are recorded here.
 
-If the appendix remains empty, this page can be deleted.
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{4.5cm}|>{\raggedright\arraybackslash}p{6.5cm}|}
+\hline
+\rowcolor{black}
+\textbf{\color{white} Tool} & \textbf{\color{white} Purpose of use} & \textbf{\color{white} Prompts / outputs} \\
+\hline
+ChatAI University Duisburg-Essen & Structuring and wording support for thesis sections & [To be inserted: representative prompts and generated answers] \\
+\hline
+DeepL Write and Translate & Grammar and style checking of English text passages & [To be inserted: representative text passages reviewed and accepted suggestions] \\
+\hline
+GitHub Copilot & Code completion and refactoring assistance in Visual Studio Code & [To be inserted: representative code suggestions and how they were reviewed] \\
+\hline
+\end{tabularx}
+
+\vspace{0.5cm}
+\noindent
+\textit{Note:} The complete chat histories and outputs for each tool must be submitted separately as required by the examination regulations.
+
+\subsection*{B. Ethics Documents}
+
+The live-pilot part of this study was reviewed and approved by the Ethics Committee of the Faculty of Informatics at the University of Duisburg-Essen. The following summaries describe the ethics documents that participants received and signed before and after the session. The original signed forms are retained with the study records.
+
+\subsubsection*{B.1 Participant Information and Informed Consent}
+
+Participants received written information about the study ``Flow-Adaptive System in League of Legends'' before giving informed consent. The key points were:
+
+\begin{itemize}
+    \item \textbf{Purpose:} To investigate how flow states during \textit{League of Legends} can be detected from ECG and webcam data, and how a flow-adaptive system can support players.
+    \item \textbf{Procedure:} One laboratory session lasting approximately 45--60 minutes, in which the participant played \textit{League of Legends} while the prototype recorded ECG and optional webcam data on a university lab PC.
+    \item \textbf{Collected data:} ECG/HRV signal, short webcam recordings of the face, optional audio recordings, questionnaire responses, and optional demographic and game-metric data.
+    \item \textbf{Voluntary participation:} Participation was voluntary; participants could withdraw at any time without disadvantages.
+    \item \textbf{Compensation:} Participants received an expense allowance based on the current minimum wage, paid as a gift card.
+    \item \textbf{Anonymity:} All data were pseudonymised. A separate coding list linked the participant's name to a study code and was accessible only to the researcher and supervisor. The list will be destroyed once all associated raw data are deleted.
+    \item \textbf{Storage:} Pseudonymised data will be stored for up to 10 years or until publication, whichever comes first. Anonymised data and transcripts may be retained for up to 10 years for reasons of good scientific practice.
+    \item \textbf{Deviation from final product:} In the final product, all ECG and webcam data would remain on the player's own machine. For this evaluation, pseudonymised data were stored on the lab PC so the system performance could be validated.
+\end{itemize}
+
+The consent form covered consent to participation, data processing, storage, and video/audio recording, with separate tick-box options for each item.
+
+\subsubsection*{B.2 Separate Image and Audio Consent}
+
+Because the session recorded video of the participant's face and optionally audio, a separate consent form was used. Participants were informed that:
+
+\begin{itemize}
+    \item Recordings served only automated facial-expression and optional voice-feature analysis for flow detection.
+    \item Recordings were pseudonymised, access-restricted, and stored only on the lab PC.
+    \item Consent was voluntary and could be withdrawn at any time without disadvantages. Withdrawn recordings would be deleted immediately.
+    \item Recordings would be stored for up to 10 years or until publication, whichever came first.
+\end{itemize}
+
+\subsubsection*{B.3 Debriefing}
+
+After the session, participants received a written debriefing that explained:
+
+\begin{itemize}
+    \item The scientific goal was to evaluate whether the prototype could detect flow states and support players during real \textit{League of Legends} gameplay.
+    \item All participants followed the same procedure; there was no deception and no random group assignment.
+    \item Webcam recordings were used only for automated facial-expression analysis and were pseudonymised.
+    \item Data would be stored pseudonymised for up to 10 years and published only in anonymised form.
+    \item Contact details for the researcher, supervisor, and university data-protection officer were provided for follow-up questions or data-rights requests.
+\end{itemize}
+
+\subsubsection*{B.4 Data-Protection Declaration}
+
+The data-protection declaration described how personal data were handled. Key points:
+
+\begin{itemize}
+    \item \textbf{Responsible parties:} Ahmed Mousa (student researcher), supervised by Cosima von Uechtritz, at the Chair of Information Systems and Artificial Intelligence in Marketing, University of Duisburg-Essen.
+    \item \textbf{Local processing:} The prototype ran locally on the participant's computer. Raw ECG and webcam data remained on the lab PC and were not transmitted to the researcher.
+    \item \textbf{Data received by the researcher:} Only voluntarily submitted questionnaire responses, optional demographic data, and optional anonymised game metrics.
+    \item \textbf{Legal basis:} Voluntary consent under Art.~6(1)(a) GDPR. Because no health data were transmitted to the researcher, Art.~9 GDPR did not apply to the data received.
+    \item \textbf{Participant rights:} Right to access, rectification, erasure, restriction of processing, objection, data portability, and withdrawal of consent.
+    \item \textbf{Contact for data protection:} The university data-protection officer at \texttt{dsb@uni-due.de}.
+\end{itemize}
+
+\subsection*{C. Interview Guidelines}
+
+\subsubsection*{C.1 Phase 1 --- Requirements Interviews}
+
+The following semi-structured interview guide was used during the Phase~1 requirements interviews with competitive \textit{League of Legends} players. The interviews lasted approximately 45--60 minutes and were conducted in English; original administrative notes have been translated from German for clarity.
+
+\paragraph{Introduction \& Consent (before recording)}
+\begin{itemize}
+    \item Have you had the opportunity to review and sign the informed consent form sent to you?
+    \item Do you consent to the audio recording of this session? All data will be pseudonymized.
+\end{itemize}
+
+\paragraph{Phase 1: Icebreaker \& Competitive Context}
+\textit{Note: Before the interview, ask for the player name or a profile screenshot.}
+\begin{itemize}
+    \item How old are you?
+    \item How long have you been playing League of Legends?
+    \item Any longer breaks? If yes, what were the reasons for these breaks?
+    \item Since when have you been playing at a competitive or semi-professional level?
+    \item Can you make a living from LoL? What percentage of your living expenses does it cover?
+    \item What is your current rank and primary role?
+    \item Which club or team do you play for, and which league?
+    \item How long have you been with this team?
+    \item Could you describe what a typical training week looks like?
+    \item Which activities do you usually do individually, and which together with your team?
+    \item Probe: Please explain the dis-/advantages of these different training sessions.
+    \item Approximately how many hours per week do you play? How is that split between scrims, official matches, solo queue, reviewing games, or other activities?
+    \item Would you be willing to share your player name or a profile screenshot at the end of the session so we can note your stats?
+\end{itemize}
+
+\paragraph{Phase 2: Experience of Flow in LoL}
+\begin{itemize}
+    \item I would now like you to think about one specific recent match in which you felt you played exceptionally well and were completely immersed in the game (also described as a flow experience). Please walk me through this match from start to finish.
+    \item What type of game was this? Solo queue, team scrim, or official match?
+    \item What did that experience feel like?
+    \item How and when did you notice that you had entered this experience?
+    \item What happened immediately before entering that experience?
+    \item What was different compared to a match where you did not feel this experience?
+    \item What were you trying to achieve during that phase of the game? Is there a game phase where you are more prone to enter this experience?
+    \item Does the difficulty of the match or the strength of opponents influence this experience? If so, please explain.
+    \item If applicable: Did your communication with your teammates or the coach change during this experience?
+    \item How did this experience eventually end during that match?
+    \item Did you immediately notice that you had left this experience, or did you only realize it later?
+    \item Probe, if needed: concentration, time perception, decision-making, mechanical execution, awareness of surroundings.
+    \item How did that flow experience affect your overall well-being after the match?
+    \item How does playing LoL generally affect your well-being?
+    \item Do you feel pressure to keep your current ranking? If so, how does it affect you and your playing?
+\end{itemize}
+
+\paragraph{Phase 3: Comparing Different Game Types}
+\textit{Solo queue}
+\begin{itemize}
+    \item How often do you experience a flow experience during solo queue?
+    \item What usually helps you reach this experience in solo queue?
+    \item What usually prevents you from reaching it in solo queue?
+\end{itemize}
+
+\textit{Team scrims}
+\begin{itemize}
+    \item How is the flow experience different during team scrims?
+    \item How does team communication influence your flow experience?
+    \item What kinds of communication are helpful? In which situations?
+    \item What kinds are distracting? In which situations?
+    \item When does your team communicate too much?
+    \item When too little?
+    \item How does playing with unfamiliar teammates influence your flow experience?
+    \item How does coaching during practice affect your flow experience?
+    \item Which kinds of coaching are helpful? In which situations?
+    \item Which are distracting? In which situations?
+\end{itemize}
+
+\textit{Official matches}
+\begin{itemize}
+    \item How is the flow experience different during official matches?
+    \item Probe, if needed: How do spectators, tournament settings, additional pressure, or the importance of the match affect you?
+\end{itemize}
+
+\textit{Comparison}
+\begin{itemize}
+    \item Are some game types more prone to elicit this experience?
+    \item Probe: Which of these game types---official matches, team scrims, solo training---are most relevant when we discuss flow and focus today?
+\end{itemize}
+
+\paragraph{Phase 4: Further Possible Distractors / Interruptions}
+\begin{itemize}
+    \item Are there further distractors/interruptions that bring you out of a flow experience? If so, under which conditions does it happen most often?
+    \item Probe: Are there things inside the game that disrupt you that you did not mention so far? Or things outside the game (environment, hardware, notifications)?
+    \item Does match difficulty influence this?
+    \item Does your role in the game influence this?
+    \item Does your emotional state (e.g., frustration, tilt) influence this?
+    \item How much does your setup affect your performance?
+    \item Do you configure any focus or notification settings before a match?
+    \item Do you change anything before important matches?
+\end{itemize}
+
+\paragraph{Phase 5: Further Possible Triggers to Enter the Flow State}
+\begin{itemize}
+    \item Are there further possible triggers that help you enter a flow experience? If so, under which conditions does it happen most often?
+    \item Probe, if not mentioned: challenge-skill balance, clear goal setting (in particular in a training context), familiar champions, team communication, warm-up routines.
+    \item Does match difficulty influence this?
+    \item Does your role in the game influence this?
+    \item Do you have any routines before matches that help you focus? Do these routines differ between solo queue, scrims, and official matches?
+\end{itemize}
+
+\paragraph{Phase 6: Personal Adaptation Strategies}
+\begin{itemize}
+    \item What do you do when you notice you are getting out of the flow experience during a match?
+    \item How do you regain focus after a mistake or an interruption?
+    \item Which of these strategies work best for you? Why?
+    \item Which strategies rarely work or do not work at all? Why?
+    \item How do you manage the communication channel with your teammates or the coach when trying to refocus?
+    \item Which game metrics do you pay attention to when trying to refocus? Do they differ across the phases of the game?
+    \item How long does it usually take you to regain your focus after a disruption? Does this differ between solo queue, scrims, and official matches?
+\end{itemize}
+
+\paragraph{Phase 7: Needs \& Desired Support}
+\begin{itemize}
+    \item Thinking about your current gaming experience: What currently costs you the most focus during matches or training sessions?
+    \item Which problems occur repeatedly?
+    \item Which situations feel mentally demanding?
+    \item Is there information that is currently available but difficult to notice at the right moment?
+    \item Is there information that you already have but would prefer to receive in a different way?
+    \item What information do you wish you had during a match or training session but currently do not?
+    \item Would you be interested in self-referenced improvement metrics (e.g., adapted for specific training scenarios)?
+    \item Examples: During early game: total gold earned, number of minions killed, and movement speed. Mid-game: current champion health and experience points. Late game: champion ability power, current champion health (Fazilat et al., 2025).
+    \item If you could change or add anything to help you maintain focus during a match, what would it be?
+    \item Would your answers differ between solo queue, scrims, and official matches?
+    \item Probe, only with specific examples if the participant has no ideas of their own: e.g., audio adjustments, visual cues, notification blocking, ambient lighting, taking breaks based on your current emotional state, and related efficiency of the training.
+\end{itemize}
+
+\paragraph{Phase 8: Thoughts About a Flow-Adaptive System}
+\begin{itemize}
+    \item Imagine a system that automatically detects when you are experiencing flow during gameplay. How would you feel about using such a system?
+    \item Do you have the feeling that such a system could improve your performance and well-being? What does it need to fulfill in order to do so?
+    \item In which context (e.g., tournaments, league matches, solo queue, scrims) would you use such a system?
+    \item What do you think such a system should do automatically?
+    \item What would make you stop using such a system?
+    \item Should your coach be able to interact with such a system? If yes, in which situations?
+    \item Should your coach receive recommendations generated by the system?
+    \item Should your teammates receive any information from such a system? If yes, what information should they receive?
+    \item Who should be allowed to access your data or stats?
+    \item Would your coach or teammates be allowed to receive at least certain access? If so, for what purpose, which type of data, and at what granularity?
+    \item Would your opinion differ between training sessions and official competitions?
+    \item Who should definitely not have access?
+    \item How would you feel about the system using a camera to detect your state?
+    \item How would you feel about using a physiological sensor (e.g., ECG chest-belt sensor, smartwatch)?
+\end{itemize}
+
+\paragraph{Phase 9: Debrief \& Session Wrap-up}
+\begin{itemize}
+    \item Is there anything about focus, flow, or adaptive gaming systems that we haven't covered that you'd like to add?
+    \item Thank the participant for their time and insights.
+\end{itemize}
+
+\paragraph{Post-Interview Setup}
+\textit{Note: After the interview, collect a setup list.}
+\begin{itemize}
+    \item Could you briefly describe your gaming setup? (monitor, peripherals, communication tools such as Discord, other software)
+    \item Do you have a team standard for equipment?
+    \item Who provides it?
+\end{itemize}
+
+\subsubsection*{C.2 Phase 3 --- Dashboard Co-Design Interviews}
+[To be inserted: whiteboard script and creative-method guide used during the Microsoft Whiteboard co-design sessions.]
+
+\subsection*{D. Exported Model List and Hyperparameters}
+
+The eleven model bundles exported to the live app are listed in Chapter~\ref{chap:implementation}, Table~\ref{tab:app_models}. The detailed hyperparameters used during training are documented below.
+
+[To be inserted: hyperparameter table for Random Forest, SVM, kNN, XGBoost, MLP, LSTM, and CNN models.]

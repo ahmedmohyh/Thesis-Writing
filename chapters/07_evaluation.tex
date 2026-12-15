@@ -1,3 +1,38 @@
+\noindent
+This chapter reports how the quality of the thesis work is assessed. It has three parts. First, it summarises the offline classification benchmark that justifies deploying the ECG-only ensemble. Second, it describes the planned co-design interviews for the post-game dashboard and the methods that will be used on Microsoft Whiteboard. Third, it reports the one exploratory live session that has already been conducted with the Flow-LoL prototype, including participant feedback and technical observations. Because the prototype is still at an early stage, the qualitative parts are treated as \textit{formative situations}---lightweight design-feedback sessions rather than final proof-of-effectiveness tests.
+
+\subsection{Formative Situations as an Evaluation Stance}
+
+The evaluation is not framed as a summative test of a finished product. The Flow-LoL prototype and the dashboard co-design sessions are deliberately treated as \textbf{formative situations} in the sense proposed by \textcite{robinson2024notgood}. \textcite{robinson2024notgood} argue that Research-through-Design artifacts at intermediate stages of development should be examined in situations that match their provisionality, rather than being forced into premature summative evaluation. The purpose of such formative situations is to elicit rich, subjective feedback that informs subsequent design iterations and produces shareable design knowledge.
+
+The five criteria proposed by \textcite{robinson2024notgood} map directly onto the evaluation planned for this thesis (see Table~\ref{tab:formative_situations}).
+
+\begin{table}[htbp]
+    \centering
+    \scriptsize
+    \caption{Mapping the evaluation to the formative-situation criteria of \textcite{robinson2024notgood}.}
+    \renewcommand{\arraystretch}{1.4}
+    \begin{tabularx}{\linewidth}{|l|X|X|}
+        \hline
+        \rowcolor{black}
+        \textbf{\color{white} Criterion} & \textbf{\color{white} Meaning} & \textbf{\color{white} How this thesis satisfies it} \\
+        \hline
+        C1 & Well fitted to the RtD questions & RQ2 concerns design requirements and intervention mechanisms; the co-design interviews ask how the post-game dashboard should look and feel. \\
+        \hline
+        C2 & Draws upon related best practices & The qualitative strand uses semi-structured interviews, GTM coding, and established co-design methods; the quantitative strand uses validated HRV analysis and LOSO cross-validation. \\
+        \hline
+        C3 & Of appropriate weight for the prototype & The dashboard is designed iteratively with players; real-time autonomous interventions remain opt-in, matching the prototype's provisional state. \\
+        \hline
+        C4 & Designer positioned appropriately & The researcher facilitates the co-design sessions and observes; the app keeps the player in control through manual overrides and configurable thresholds. \\
+        \hline
+        C5 & Participants have an active role & Players create dashboard elements, rank features, compare personas, and shape the design through qualitative feedback. \\
+        \hline
+    \end{tabularx}
+    \label{tab:formative_situations}
+\end{table}
+
+By positioning the evaluation as a formative situation, the thesis avoids claiming that the prototype already improves ranked performance or reliably induces flow. Instead, it collects the situated feedback needed to decide which dashboard features and interventions are worth refining in future iterations.
+
 \subsection{Evaluation Objectives}
 
 The evaluation pursues three objectives:
@@ -20,22 +55,16 @@ Models are evaluated with leave-one-subject-out (LOSO) cross-validation on the s
     \item \textbf{Accuracy:} proportion of correctly classified subject-level windows.
     \item \textbf{F1-score:} harmonic mean of precision and recall, suitable for imbalanced classes.
     \item \textbf{AUC:} area under the ROC curve at the subject-aggregate level, reflecting discriminative ability independent of threshold.
-    \item \textbf{Inference latency:} time to classify one 60-second window, relevant for real-time deployment.
+    \item \textbf{Inference latency:} time to classify one 60-second window; low latency is important because the live app must produce a new prediction every 30 seconds during a match.
 \end{itemize}
 
 \subsubsection{Offline Results}
 
-The key offline results are summarized in Table~\ref{tab:main_results}. Based on these results, the following additional analyses should be added once the final model-export run is complete:
+The key offline results are summarized in Table~\ref{tab:main_results}. The exported model ensemble used in the live app is listed in Table~\ref{tab:app_models} of Chapter~\ref{chap:implementation}; it combines BIRAFFE2 baseline-corrected models with Irshad/PhySF ECG-only models and enforces an odd number of active models so the hard-majority vote always yields a decision.
 
-\begin{itemize}
-    \item \textbf{Confusion-matrix analysis:} per-class precision/recall for the exported models.
-    \item \textbf{Feature-importance summary:} which HRV features drive predictions.
-    \item \textbf{Model-selection justification:} why the eleven-model ensemble was chosen for deployment and how the odd-number constraint guarantees a majority vote.
-\end{itemize}
+\subsection{Dashboard Co-Design Interviews}\label{subsec:dashboard_eval}
 
-\subsection{Dashboard Co-Design Interviews}
-
-The primary qualitative evaluation activity is a series of online co-design interviews with competitive \textit{League of Legends} players. The purpose is not to evaluate the existing Flow-LoL app but to co-design the post-game dashboard from scratch. The procedure is described in Chapter~\ref{chap:method}, Section~\ref{subsec:dashboard_coding}.
+The primary qualitative evaluation activity is a series of online co-design interviews with competitive \textit{League of Legends} players. The purpose is not to evaluate the existing Flow-LoL app but to co-design the post-game dashboard from scratch. The need for this co-design step was introduced in Chapter~\ref{chap:method}, Section~\ref{subsec:dashboard_coding}; the detailed goals, tools, iterative procedure, creative methods, and analysis approach are described in the following subsections. The resulting design decisions will be reported in Chapter~\ref{chap:design}.
 
 \subsubsection{Participants}
 
@@ -83,7 +112,7 @@ The co-design data are analysed through:
 
 \subsection{Exploratory Live Session with the Flow-LoL Prototype}
 
-In addition to the dashboard co-design interviews, one exploratory live session with the implemented Flow-LoL prototype was conducted in a supervised lab setting. The participant wore the Polar H10 chest belt and played one or more \textit{League of Legends} matches while the app ran on a university lab PC in the background. The webcam was recorded only for later qualitative review; no automated facial-affect analysis was performed, and the webcam stream was \textit{not} used for real-time flow inference. Only the ECG-derived HRV signal was processed in real time to infer the flow state.
+In addition to the dashboard co-design interviews, one exploratory live session with the implemented Flow-LoL prototype was conducted in a supervised lab setting. The participant wore the Polar H10 chest belt and played one or more \textit{League of Legends} matches while the app ran on a university lab PC in the background. The webcam was recorded only for later qualitative review; no automated facial-emotion analysis was performed, and the webcam stream was \textit{not} used for real-time flow inference. Only the ECG-derived HRV signal was processed in real time to infer the flow state.
 
 \subsubsection{Participant}
 
@@ -129,7 +158,23 @@ The qualitative evaluation is structured around the ten requirements derived in 
     \item \textbf{Readiness for real-time interventions:} Notification suppression and adaptive volume attenuation are already implemented but disabled by default. Under what conditions would the player enable them, and what safeguards would be required?
 \end{enumerate}
 
-\subsection{Results Sections to Fill After the Co-Design Interviews}
+\subsection{Limitations of the Evaluation}
+
+\begin{itemize}
+    \item Offline models are trained on secondary datasets with retrospective labels; generalization to live LoL is not guaranteed.
+    \item The co-design sample is small and design-oriented, not representative of all LoL players.
+    \item The exploratory live session includes only one participant and therefore provides formative impressions rather than generalisable findings.
+    \item Self-reported flow/tilt remains subjective and may be influenced by match outcome.
+    \item The evaluation is positioned as a \textit{formative situation} \autocite{robinson2024notgood}: its purpose is to elicit rich design feedback, not to deliver a summative proof of system efficacy.
+\end{itemize}
+
+\subsection{Summary}
+
+The quantitative baseline supports the design decision to deploy an ECG-only ensemble of up to eleven models. The dashboard co-design interviews provide the empirically grounded design decisions for the post-game dashboard. The exploratory live session and any optional follow-up digital interviews offer formative feedback on the Flow-LoL prototype. Together, these activities position the evaluation as a formative situation \autocite{robinson2024notgood} whose primary contribution is situated design knowledge about dashboard priorities, player acceptance, and prototype utility.
+
+\subsection{Results Still to Add After the Co-Design Interviews}
+
+The following subsections are placeholders. They will be populated once the dashboard co-design interviews have been conducted and analysed. They are collected here so readers can see what is still pending without interrupting the main narrative.
 
 \subsubsection{Dashboard Design Results}
 
@@ -155,17 +200,3 @@ The qualitative evaluation is structured around the ten requirements derived in 
     \item Convergences and divergences between physiological signal and player experience.
     \item Match between co-design dashboard priorities and implemented Flow-LoL features.
 \end{itemize}
-
-\subsection{Limitations of the Evaluation}
-
-\begin{itemize}
-    \item Offline models are trained on secondary datasets with retrospective labels; generalization to live LoL is not guaranteed.
-    \item The co-design sample is small and design-oriented, not representative of all LoL players.
-    \item The exploratory live session includes only one participant and therefore provides formative impressions rather than generalisable findings.
-    \item Self-reported flow/tilt remains subjective and may be influenced by match outcome.
-    \item The evaluation is positioned as a \textit{formative situation} \autocite{robinson2024notgood}: its purpose is to elicit rich design feedback, not to deliver a summative proof of system efficacy.
-\end{itemize}
-
-\subsection{Summary}
-
-The quantitative baseline supports the design decision to deploy an ECG-only ensemble of up to eleven models. The dashboard co-design interviews provide the empirically grounded design decisions for the post-game dashboard. The exploratory live session and any optional follow-up digital interviews offer formative feedback on the Flow-LoL prototype. Together, these activities position the evaluation as a formative situation \autocite{robinson2024notgood} whose primary contribution is situated design knowledge about dashboard priorities, player acceptance, and prototype utility.

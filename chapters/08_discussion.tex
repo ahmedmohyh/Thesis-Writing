@@ -18,7 +18,7 @@ For practitioners, the app offers a low-friction training companion. Players can
 
 \subsubsection{Dataset and Labeling Limitations}
 
-The offline models are trained on secondary datasets. BIRAFFE2 uses a Space Invaders-style game, not LoL, and the flow labels are retrospective GEQ scores rather than continuous in-task reports. The levels-as-subjects design is an approximation because exact level boundaries are not always known; real game-log timestamps improve boundary accuracy but reduce class balance. Irshad/PhySF is small ($n=25$) and collected during work tasks, so cross-dataset generalization to LoL remains uncertain.
+The offline models are trained on secondary datasets. BIRAFFE2 uses short emotion-eliciting mini-games rather than a MOBA like LoL, and the flow labels are retrospective GEQ scores rather than continuous in-task reports. The levels-as-subjects design is an approximation because exact level boundaries are not always known; real game-log timestamps improve boundary accuracy but reduce class balance. Irshad/PhySF is small ($n=25$) and collected during work tasks, so cross-dataset generalization to LoL remains uncertain.
 
 \subsubsection{Signal-Quality Limitations}
 
@@ -30,18 +30,18 @@ Notification suppression, audio attenuation, and the screen-edge status box are 
 
 \subsubsection{Evaluation Limitations}
 
-The live-pilot evaluation has not yet been conducted. Claims about user acceptance, perceived accuracy, and practical fit are therefore design-grounded and require empirical validation in the next project phase. Once the pilot is completed, it will be reported as a \textit{formative situation} \autocite{robinson2024notgood}: an examination of a mid-fidelity prototype designed to produce shareable design knowledge and guide further iteration, not a summative test of a finished system.
+The qualitative evaluation is still at an early stage. The co-design interviews for the dashboard have not yet been conducted, and the exploratory live session reported in Chapter~\ref{chap:evaluation} involved only one participant. Claims about broad user acceptance, perceived accuracy across players, and practical fit are therefore design-grounded and require further empirical validation. The completed sessions will be reported as \textit{formative situations} \autocite{robinson2024notgood}: examinations of a mid-fidelity prototype designed to produce shareable design knowledge and guide further iteration, not summative tests of a finished system.
 
 \subsection{Future Research}
 
-Four directions follow naturally from this work:
+Five directions follow naturally from this work:
 
 \begin{enumerate}
     \item \textbf{Pre-game readiness widget:} add a short pre-match screen that records a resting baseline, asks the player to self-report energy/focus/frustration, and outputs a warm-up or queueing recommendation. The existing baseline-correction infrastructure can be reused, and the qualitative interviews already show that players value warm-up routines before ranked sessions.
     \item \textbf{Live validation and personalization:} collect primary LoL data with continuous or post-match flow labels, and learn player- and role-specific thresholds rather than relying on cross-subject baselines. Longitudinal recordings per player would enable personalized baselines and improve the accuracy of both reflection outputs and real-time interventions.
     \item \textbf{Real-time intervention escalation:} notification suppression and adaptive volume attenuation are already implemented but disabled by default. Future work should evaluate whether enabling them improves perceived flow and whether the screen-edge status box is a sufficiently non-intrusive cue during actual ranked play. Peripheral light cues remain a future option once the live signal is validated.
     \item \textbf{Team and coach views:} extend the single-player dashboard to a team-mode view that aggregates flow/tilt signals from multiple players, each wearing their own H10. The app architecture already stores per-session data locally; a coach dashboard could synchronize these sessions over a local network and visualize team-wide flow alignment, which would be valuable for scrims and team training without exposing individual data externally.
-    \item \textbf{Multimodal online fusion:} reintroduce webcam affect or additional physiological signals only when robust, low-latency online extraction is available and the added modality demonstrably improves live accuracy.
+    \item \textbf{Multimodal online fusion:} reintroduce webcam emotion-related features or additional physiological signals only when robust, low-latency online extraction is available and the added modality demonstrably improves live accuracy.
 \end{enumerate}
 
 \subsection{Summary}
