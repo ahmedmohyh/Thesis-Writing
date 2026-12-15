@@ -12,7 +12,7 @@ The implementation is divided into two connected artifacts: a \textbf{research p
 Two secondary datasets are used for model development:
 
 \begin{itemize}
-    \item \textbf{BIRAFFE2} \autocite{kutt2022biraffe2}: 102 subjects playing three emotion-eliciting mini-games (\textit{Room of the Ghosts}, \textit{Jump!}, \textit{Labyrinth}) while ECG, EDA, EEG, and webcam footage are recorded. The flow label is derived from the Game Experience Questionnaire (GEQ) Core Module, specifically the five-item GEQ-R 2018 Flow subscale \autocite{law2018geqr}. The 2018 revised scoring is preferred because it keeps only the items that cleanly measure flow, rather than items that also load on other experience dimensions.
+    \item \textbf{BIRAFFE2} \autocite{kutt2022biraffe2}: 102 subjects playing three emotion-eliciting mini-games (\textit{Room of the Ghosts}, \textit{Jump!}, \textit{Labyrinth}) while ECG, EDA, EEG, and webcam footage are recorded. The flow label is derived from the Game Experience Questionnaire (GEQ), specifically the five-item GEQ-R 2018 Flow subscale \autocite{law2018geqr}. The 2018 revised scoring is preferred because it keeps only the items that cleanly measure flow, rather than items that also load on other experience dimensions.
     \item \textbf{Irshad/PhySF} \autocite{irshad2023wearable}: 25 subjects performing work-like tasks while ECG, EDA, and EEG are recorded. Flow labels are binary and come from retrospective self-reports about in which third of the task flow occurred.
 \end{itemize}
 
@@ -270,7 +270,7 @@ The app loads eleven ECG-only model bundles exported from the research pipeline,
 
 The AUC values in Table~\ref{tab:app_models} come from the best offline configurations used for export and represent the intended ensemble composition. Entries marked ``--'' were exported to increase ensemble diversity even though their standalone AUC was not among the top scores; they still contribute votes and help reveal cases where the top models disagree. During live use, each model classifies the current 60-second window, and the ensemble label is the hard majority vote. If the vote is tied, the ensemble breaks the tie using the mean predicted probability of flow among the models that voted for each label. The settings dialog rejects an even number of enabled models because a tie would then be possible.
 
-At runtime, no new resting baseline is collected from the player. The exported BIRAFFE2 bundles apply the subject-level baseline statistics stored during training, whereas the Irshad bundles operate on raw features because they were trained without baseline correction. The user is therefore classified against population- or dataset-level baselines rather than against their own resting recording captured at the start of a session.
+At runtime, no new resting baseline is collected from the player. The exported BIRAFFE2 bundles apply the subject-level baseline statistics stored during training, whereas the Irshad bundles operate on raw features because they were trained without baseline correction. The user is therefore classified against population- or dataset-level baselines rather than against their own resting recording captured at the start of a session. This is a deliberate scoping decision for the first prototype: collecting a reliable personal baseline would require a controlled pre-match rest period and longitudinal validation, both of which are deferred until the dashboard design and live signal quality have been evaluated. Personal baselines are therefore listed as future work in Chapter~\ref{chap:discussion}.
 
 \subsubsection{Feature Extraction at Runtime}
 
@@ -281,7 +281,7 @@ The runtime feature extractor reimplements the offline HRV extraction path using
 Match detection follows a fallback chain:
 
 \begin{enumerate}
-    \item \textbf{LCU API first:} read the local League Client lockfile, authenticate to the local LCU API, and poll gameflow state to detect match start/end and queue type (Solo/Duo, Flex, ARAM, etc.).
+    \item \textbf{LCU API first:} read the local League Client lockfile, authenticate to the local League Client (LCU) API, and poll gameflow state to detect match start/end and queue type (Solo/Duo, Flex, ARAM, etc.).
     \item \textbf{Process detection:} if the LCU API is unavailable, detect the running \path{League of Legends.exe} process.
     \item \textbf{Manual control:} the user can start or stop a match manually at any time.
 \end{enumerate}

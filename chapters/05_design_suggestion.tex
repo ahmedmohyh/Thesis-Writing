@@ -23,7 +23,7 @@ From the requirements, five design principles are derived:
     \item \textbf{ECG-first runtime, multimodal offline.} Real-time inference is restricted to ECG-derived HRV features, because offline experiments show that ECG-only models with baseline correction provide the strongest and most reproducible discriminative signal. Webcam and EDA remain part of the offline benchmark and the recorded session, but not of the live classifier.
     \item \textbf{Ensemble rather than single model.} No single model dominates across validation folds. A hard majority vote across up to eleven ECG-only models increases robustness and makes failure modes more visible. Users can toggle individual models, but the settings dialog enforces an odd number so the majority vote always yields a decision.
     \item \textbf{Post-game first, real-time interventions opt-in.} Timeline, break recommendation, and replay integration are implemented first. Notification suppression and adaptive volume attenuation are already implemented but disabled by default, preserving player agency until the live signal is validated.
-    \item \textbf{Local-first and privacy-preserving.} BLE ECG streaming, SQLite persistence, MP4 webcam recording, and the League Client API run entirely on the PC that runs the app. No external API key or cloud service is required. For the supervised lab pilot, pseudonymised ECG and webcam recordings are additionally stored on a university lab PC so the research team can validate system performance; end-user deployments keep all data on the player's own machine.
+    \item \textbf{Local-first and privacy-preserving.} BLE ECG streaming, SQLite persistence, MP4 webcam recording, and the local League Client (LCU) API run entirely on the PC that runs the app. No external API key or cloud service is required. For the supervised lab pilot, pseudonymised ECG and webcam recordings are additionally stored on a university lab PC so the research team can validate system performance; end-user deployments keep all data on the player's own machine.
     \item \textbf{Player agency by default.}\newline
     Every automated action (match detection, webcam recording, model inference) can be started, stopped, or overridden manually in the GUI.
 \end{enumerate}
@@ -33,7 +33,7 @@ From the requirements, five design principles are derived:
 The resulting system is a Windows desktop companion application built with PyQt6 and packaged via PyInstaller and Inno Setup. It follows a three-layer architecture that mirrors the biocybernetic loop introduced in Chapter~\ref{chap:foundations}:
 
 \begin{itemize}
-    \item \textbf{Sensing layer:} Polar H10 BLE ECG streaming, optional webcam recording, and local League Client API polling.
+    \item \textbf{Sensing layer:} Polar H10 BLE ECG streaming, optional webcam recording, and local League Client (LCU) API polling.
     \item \textbf{Inference layer:} 60-second sliding windows, HRV feature extraction, and an ensemble of up to eleven ECG-only classifiers.
     \item \textbf{Adaptation layer:} Post-game dashboard with flow timeline, event markers, tilt/break recommendation, and replay linking.
 \end{itemize}
@@ -92,7 +92,7 @@ Table~\ref{tab:req_mapping} maps each requirement from Chapter~\ref{chap:method}
         \hline
         Tilt/break recommendation & Reflection & Implemented: rule-based post-match advice \\
         \hline
-        Team-mode detection & Personalization & Partially implemented: queue type (Solo/Duo/Flex/etc.) via LCU API; multi-user team dashboard is future work \\
+        Team-mode detection & Personalization & Partially implemented: queue type (Solo/Duo/Flex/etc.) via the local League Client (LCU) API; multi-user team dashboard is future work \\
         \hline
     \end{tabularx}
     \label{tab:req_mapping}

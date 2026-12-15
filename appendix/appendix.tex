@@ -13,11 +13,11 @@ In accordance with the list of permitted aids dated 16.01.2026, 08:15 Uhr, the f
 \rowcolor{black}
 \textbf{\color{white} Tool} & \textbf{\color{white} Purpose of use} & \textbf{\color{white} Prompts / outputs} \\
 \hline
-ChatAI University Duisburg-Essen & Structuring and wording support for thesis sections & [To be inserted: representative prompts and generated answers] \\
+ChatAI University Duisburg-Essen & Structuring and wording support for thesis sections & {\small Representative prompts and generated answers: \par \vspace{0.2cm} \textbf{1. Feature extraction:} ``how can i extract HRV features from ECG for a binary classification task?'' \newline Answer: recommended the \texttt{heartpy} library; listed time-domain (RMSSD, SDNN, pNN50), frequency-domain (VLF/LF/HF), and non-linear HRV features; advised subject-specific normalization. \par \vspace{0.2cm} \textbf{2. Classifier choice:} ``which classifier is good for biosignal classification?'' \newline Answer: compared Random Forest, SVM, XGBoost, and CNN/LSTM; recommended tree-based models for tabular HRV features with LOSO validation. \par \vspace{0.2cm} \textbf{3. Validation strategy:} ``i have BIRAFFE2 dataset with 102 subject... what is best validation strategy?'' \newline Answer: recommended leave-one-subject-out (LOSO) or grouped 10-fold cross-validation, nested CV for hyperparameter tuning, and reporting pooled AUC plus per-subject AUC distribution.} \\
 \hline
-DeepL Write and Translate & Grammar and style checking of English text passages & [To be inserted: representative text passages reviewed and accepted suggestions] \\
+DeepL Write and Translate & Grammar and style checking of English text passages & No chat history was retained. The tool was used to review English phrasing and accept spelling, grammar, and style suggestions. \\
 \hline
-GitHub Copilot & Code completion and refactoring assistance in Visual Studio Code & [To be inserted: representative code suggestions and how they were reviewed] \\
+GitHub Copilot & Code completion and refactoring assistance in Visual Studio Code & No chat history was retained. The tool was used for routine code completion and small refactoring suggestions in Visual Studio Code, all of which were reviewed before acceptance. \\
 \hline
 \end{tabularx}
 
@@ -245,10 +245,107 @@ The following semi-structured interview guide was used during the Phase~1 requir
 \end{itemize}
 
 \subsubsection*{C.2 Phase 3 --- Dashboard Co-Design Interviews}
-[To be inserted: whiteboard script and creative-method guide used during the Microsoft Whiteboard co-design sessions.]
+
+The post-game dashboard was co-designed with competitive \textit{League of Legends} players through a series of online co-design interviews. This section documents the procedure, the collaborative tool, the creative methods, and the analysis plan.
+
+\paragraph{Tool: Microsoft Whiteboard.}
+The interviews used \textit{Microsoft Whiteboard} as the collaborative canvas. It was chosen because it is free with a Microsoft/university account, supports shareable links (participants can join via a link without creating an account), allows real-time collaboration during the video call, and provides sticky notes, freehand drawing, shapes, and images. Data remain within the university's Microsoft infrastructure, which simplifies data protection. If Microsoft Whiteboard is not technically feasible, the planned alternatives are Miro, FigJam, or Excalidraw.
+
+\paragraph{Participants and procedure.}
+We planned 2--3 co-design interviews with competitive LoL players, ideally Diamond+ or active ranked players. The interviews follow an iterative co-design approach in which each session builds on the outcome of the previous one.
+
+\textit{Interview 1 -- Blank-page brainstorming:}
+\begin{itemize}
+    \item Start with a completely blank whiteboard.
+    \item Brief introduction: the goal is to design a post-game dashboard for LoL players from scratch, focusing on flow, tilt, and match reflection.
+    \item Warm-up: ask how participants currently review their matches and what information they wish they had.
+    \item Brainstorming: use sticky notes, freehand drawings, and shapes to collect ideas for dashboard content, layout, and visualisation.
+    \item Cluster and structure: group ideas into dashboard areas (e.g., flow timeline, match events, break recommendation, replay links, model confidence).
+    \item Converge: together with the participant, sketch a first rough dashboard layout.
+    \item Save the final whiteboard state as the starting point for Interview 2.
+\end{itemize}
+
+\textit{Interviews 2 and 3 -- Iterative refinement:}
+\begin{itemize}
+    \item Start with the whiteboard outcome from the previous interview.
+    \item Brief introduction: present the current design draft and explain that the goal is to refine, challenge, and improve it.
+    \item Feedback round: ask what works, what is missing, what is confusing, and what should be removed.
+    \item Refinement activity: move, delete, add, or redesign elements directly on the whiteboard.
+    \item Prioritisation: rank dashboard elements into Must have / Nice to have / Not needed.
+    \item Save the updated whiteboard state as the starting point for the next interview (if applicable).
+\end{itemize}
+
+After the final interview, the resulting whiteboard represents the empirically grounded dashboard design.
+
+\paragraph{Creative brainstorming methods.}
+The following methods were used directly on the whiteboard to make the sessions productive:
+
+\begin{itemize}
+    \item \textbf{Priority card sorting.} The participant receives digital cards with possible dashboard elements (flow timeline, kills, deaths, replay link, break recommendation, HRV values, match phases). The participant sorts them into three columns: Must have, Nice to have, and Remove.
+    \item \textbf{Love / Break / Improve.} After a rough design exists, three zones are used to evaluate every element: ``Love'' (must stay), ``Break'' (should be removed), and ``Improve'' (needs changes).
+    \item \textbf{Persona comparison.} The participant first designs for the primary target user (competitive high-ELO player). After the core design is established, they adapt it for a casual ranked player, revealing which features are universal and which need to be context-specific.
+    \item \textbf{Timeline storytelling.} The participant walks through a recent LoL match phase by phase (laning, mid game, team fights, end). At each phase the question is asked: ``What would you want to see here?''
+    \item \textbf{Magic wand question.} The participant is asked: ``If the dashboard could show you anything about your match and your body, what would it be?'' Wild ideas are captured first, then discussed in terms of technical realism and usefulness.
+    \item \textbf{Dot voting.} The participant receives a limited number of coloured dot stickers to place on the most important dashboard elements, then explains their top three choices.
+\end{itemize}
+
+\paragraph{Online interview structure (60 minutes).}
+\begin{itemize}
+    \item \textbf{Introduction and consent (5 min):} explain the goal of co-design, not evaluation.
+    \item \textbf{Warm-up (10 min):} recent match story and current review habits.
+    \item \textbf{Digital sketch on whiteboard (15 min):} rough first dashboard from scratch.
+    \item \textbf{Whiteboard refinement (20 min):} priority card sorting, Love/Break/Improve, and persona comparison.
+    \item \textbf{Magic wand / timeline storytelling (15 min):} creative exercises to reveal hidden needs.
+    \item \textbf{Dot voting and debrief (10 min):} final prioritisation and open questions.
+\end{itemize}
+The exact times are flexible: if a participant generates many ideas early, more time can be spent on refinement; if they need more warm-up, the creative exercises can be shortened.
+
+\paragraph{After the interviews.}
+The final whiteboard is exported as PDF/image for the thesis appendix. Audio/video recordings are transcribed, and the transcripts and visual changes are analysed thematically. The whiteboard design is then translated into concrete dashboard mock-ups and implementation decisions, which are reported in Chapter~\ref{chap:design}, Section~\ref{subsec:dashboard_coding} and Chapter~\ref{chap:evaluation}, Section~\ref{subsec:dashboard_eval}.
+
+\paragraph{Placement in the thesis.}
+The co-design interviews complement the Phase 1 requirements interviews. Phase 1 answers the question ``what should the system do?'' and produced requirements AF-01 to AF-10. Phase 3 answers ``how should the post-game dashboard look and which information should be prioritised?'' The dashboard layout reported in Chapter~\ref{chap:design} was therefore developed empirically with the target users rather than imposed by the researcher.
 
 \subsection*{D. Exported Model List and Hyperparameters}
 
-The eleven model bundles exported to the live app are listed in Chapter~\ref{chap:implementation}, Table~\ref{tab:app_models}. The detailed hyperparameters used during training are documented below.
+The eleven model bundles exported to the live app are listed in Chapter~\ref{chap:implementation}, Table~\ref{tab:app_models}. Table~\ref{tab:hyperparameters} documents the hyperparameters and architecture details used during training. All classical models were created with the helper \texttt{flow\_lol.models.classical.build\_classifier}; all deep models were created with \texttt{flow\_lol.models.deep.build\_deep\_classifier} and saved as weight/scaler dictionaries for app-side reconstruction.
 
-[To be inserted: hyperparameter table for Random Forest, SVM, kNN, XGBoost, MLP, LSTM, and CNN models.]
+\begin{table}[htbp]
+    \centering
+    \scriptsize
+    \caption{Hyperparameters and architecture of the exported live-app models.}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\linewidth}{|l|l|L|}
+        \hline
+        \rowcolor{black}
+        \textbf{\color{white} Model file} & \textbf{\color{white} Family} & \textbf{\color{white} Hyperparameters / architecture} \\
+        \hline
+        \path{biraffe2_svm.joblib} & Classical & SVM, RBF kernel, $C=1.0$, \texttt{gamma=scale}, balanced class weights, probability enabled, 12 ECG features. \\
+        \hline
+        \path{biraffe2_knn.joblib} & Classical & $k$-nearest neighbours, $k=5$, Minkowski metric ($p=2$), uniform weights, 12 ECG features. \\
+        \hline
+        \path{biraffe2_rf.joblib} & Classical & Random Forest, $n\_estimators=200$, \texttt{max\_depth=None}, \texttt{max\_features=sqrt}, balanced class weights, 12 ECG features. \\
+        \hline
+        \path{biraffe2_lr.joblib} & Classical & Logistic Regression, $C=1.0$, L-BFGS solver, \texttt{max\_iter=1000}, balanced class weights, 12 ECG features. \\
+        \hline
+        \path{biraffe2_xgb.joblib} & Classical & XGBoost, $n\_estimators=200$, \texttt{max\_depth=4}, \texttt{learning\_rate=0.05}, \texttt{eval\_metric=logloss}, balanced class weights via \texttt{scale\_pos\_weight}, 12 ECG features. \\
+        \hline
+        \path{biraffe2_mlp.joblib} & Deep & Fully connected MLP: input (12) $\rightarrow$ 128 (ReLU + dropout 0.3) $\rightarrow$ 64 (ReLU + dropout 0.3) $\rightarrow$ 2. Trained with Adam, \texttt{lr=1e-3}, \texttt{batch\_size=128}, \texttt{max\_epochs=25}, cross-entropy loss. \\
+        \hline
+        \path{biraffe2_lstm.joblib} & Deep & Single-layer LSTM with hidden size 64, fully connected output. Input reshaped to $(batch, 1, 12)$. Trained with Adam, \texttt{lr=1e-3}, \texttt{batch\_size=128}, \texttt{max\_epochs=25}, cross-entropy loss. \\
+        \hline
+        \path{biraffe2_cnn.joblib} & Deep & 1-D CNN: input reshaped to $(batch, 1, 12)$; conv1d $1 \rightarrow 16$ (kernel 3) + ReLU + max-pool 2; conv1d $16 \rightarrow 32$ (kernel 3) + ReLU + max-pool 2; fully connected to 2 outputs. Requires feature count divisible by 4. Trained with Adam, \texttt{lr=1e-3}, \texttt{batch\_size=128}, \texttt{max\_epochs=25}, cross-entropy loss. \\
+        \hline
+        \path{irshad_rf.joblib} & Classical & Random Forest, $n\_estimators=200$, \texttt{max\_depth=None}, \texttt{max\_features=sqrt}, balanced class weights, 12 ECG features; trained on Irshad/PhySF without baseline correction. \\
+        \hline
+        \path{irshad_lr.joblib} & Classical & Logistic Regression, $C=1.0$, L-BFGS solver, \texttt{max\_iter=1000}, balanced class weights, 12 ECG features; trained on Irshad/PhySF without baseline correction. \\
+        \hline
+        \path{irshad_mlp.joblib} & Deep & Same MLP architecture as \path{biraffe2_mlp.joblib}: input (12) $\rightarrow$ 128 $\rightarrow$ 64 $\rightarrow$ 2; trained on Irshad/PhySF without baseline correction. \\
+        \hline
+    \end{tabularx}
+    \label{tab:hyperparameters}
+\end{table}
+
+\vspace{0.3cm}
+\noindent
+\textbf{Common training settings.} All BIRAFFE2 models were trained on the extreme-percentile, baseline-corrected ECG-only configuration (\path{setup\_12\_biraffe2\_baseline\_correction\_extreme\_percentile\_classical.yaml}), using 60-second windows with a 30-second step, \texttt{change\_score} baseline correction, \texttt{train\_only} outlier handling, and Z-standardisation. All Irshad models were trained on the ECG-only Irshad/PhySF configuration (\path{setup\_08b\_irshad\_physf\_ecg\_only.yaml}) with no baseline correction. Each bundle contains the fitted model or weight dictionary, Z-standardiser parameters, outlier-handler bounds, baseline-corrector statistics (if any), feature names, and metadata describing the source dataset, windowing, and preprocessing.
