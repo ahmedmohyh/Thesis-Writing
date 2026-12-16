@@ -3,7 +3,7 @@
 \noindent
 Chapter~\ref{chap:foundations} introduced the concepts of flow, physiological sensing, and physio-adaptive systems. This chapter explains the \emph{qualitative method} used to elicit the design requirements for the Flow-LoL prototype: how the ten requirements were discovered from interviews, and how the post-game dashboard will be co-designed with players. The method is placed before the literature review in Chapter~\ref{chap:problem} because the interviews are the primary empirical basis of the thesis; Chapter~\ref{chap:problem} then maps those requirements onto the existing state of the art and pinpoints the research gap they address. The technical details of the machine-learning pipeline are described in Chapter~\ref{chap:implementation}, and the evaluation plan is described in Chapter~\ref{chap:evaluation}.
 
-Following a \textbf{mixed-method design} \autocite{creswell2017research}, the thesis integrates qualitative insights from semi-structured interviews with athletes and industry experts with the technical implementation of a computational model. In a sequential triangulation design, the methods are not conducted in isolation; rather, the output of the qualitative strand (Phase 1) serves as the foundational input for the development of the technical solution (Phase 2), which is then validated through user-centric testing (Phase 3). This approach ensures that the resulting machine learning (ML) models are not only technically accurate but are grounded in the lived experiences of e-sports practitioners. The study follows a three-phase progression, moving from theoretical discovery to practical application and final assessment. As illustrated in Figure~\ref{fig:sequentialTriangulation}, the findings from the initial requirement definition inform the implementation of the problem solution, which is subsequently integrated during the final evaluation.
+Following an \textbf{exploratory sequential mixed-methods design} \autocite{creswell2017research}, the thesis integrates qualitative insights from semi-structured interviews with athletes and industry experts with the technical implementation of a computational model. In this design, the methods are not conducted in isolation; rather, the output of the qualitative strand (Phase 1) serves as the foundational input for the development of the technical solution (Phase 2), which is then validated through user-centric testing (Phase 3). This approach ensures that the resulting machine learning (ML) models are not only technically accurate but are grounded in the lived experiences of e-sports practitioners. The study follows a three-phase progression, moving from theoretical discovery to practical application and final assessment. As illustrated in Figure~\ref{fig:sequentialTriangulation}, the findings from the initial requirement definition inform the implementation of the problem solution, which is subsequently integrated during the final evaluation.
 
 The live-pilot part of this study was reviewed and approved by the Ethics Committee of the Faculty of Informatics at the University of Duisburg-Essen. Before each pilot session, participants signed the participant information and informed-consent form, the separate image/audio consent form, and the data-protection declaration; after the session they received a written debriefing. All documents are retained with the study records.
 
@@ -18,7 +18,7 @@ The live-pilot part of this study was reviewed and approved by the Ethics Commit
         \draw[->, thick] (quan) -- node[above] {Artifact} (intg);
         \draw[->, dashed, thick, bend left=18] (qual.north) to node[above] {Requirement Check} (intg.north);
     \end{tikzpicture}
-    \caption{Sequential triangulation design used in this study: requirement definition, implementation/problem solution, and evaluation.}
+    \caption{Exploratory sequential mixed-methods design used in this study: requirement definition, implementation/problem solution, and evaluation.}
     \label{fig:sequentialTriangulation}
 \end{figure}
 
@@ -95,7 +95,7 @@ In accordance with the General Data Protection Regulation (GDPR), strict privacy
 \end{itemize}
 
 \subsubsection{Qualitative Analysis: GTM Coding Workflow}
-Following the methodology described by \textcite{recker2021researchmethods}, the analysis utilizes a systematic coding workflow. This process is managed using \textit{MAXQDA} \autocite{MAXQDA2022}, a software package for computer-assisted qualitative data analysis.
+Following the methodology described by \textcite{recker2021researchmethods} and \textcite{wiesche2017grounded}, the analysis utilizes a systematic coding workflow. This process is managed using \textit{MAXQDA} \autocite{MAXQDA2022}, a software package for computer-assisted qualitative data analysis.
 
 As a focused application of Grounded Theory Methodology (GTM), this thesis emphasizes coding-based analysis rather than full theory generation. Interview data are iteratively processed through open, axial, and selective coding to derive practically relevant categories for physio-adaptive system design \autocite{recker2021researchmethods,delveholempaecher2024openaxialselective}. In this workflow, open codes are first grouped into higher-order relationships during axial coding (Figure~\ref{fig:axial_coding}), and these relationships are then consolidated into a central explanatory category during selective coding (Figure~\ref{fig:selective_coding}).
 
@@ -160,11 +160,10 @@ The selective coding produced ten adaptive-system requirements, summarized in Ta
     \label{tab:requirements}
 \end{table}
 
-\subsubsection{How the requirements were selected}
-
+\paragraph{How the requirements were selected.}
 Each requirement in Table~\ref{tab:requirements} was selected because it is supported by multiple player codes \emph{and} by at least one aligned requirement from the expert interviews. High-priority requirements are those that emerged repeatedly across player interviews and were strongly endorsed by experts as technically or ethically feasible. Medium- and low-priority requirements are still included because they represent distinct design concerns (preparation, real-time protection, personalization, team play) that shape the overall architecture, even if they are not fully implemented in the first prototype.
 
-\subsubsection{Representative evidence from the interviews}
+\paragraph{Representative evidence from the interviews.}
 
 The following representative quotes illustrate how the requirements are grounded in the interview material. They are not exhaustive but capture the most direct statements linking a participant need to a system requirement. Player quotes are reproduced in the original German to preserve nuance; expert quotes are reproduced in the language of the respective interview.
 

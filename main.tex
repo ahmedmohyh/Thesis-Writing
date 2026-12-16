@@ -78,8 +78,11 @@
 \renewcommand{\cfttabaftersnum}{: }
 \settowidth{\cfttabnumwidth}{Table 99: }
 \setlength{\cftsecindent}{0pt}% Remove indent for \section
+\setlength{\cftsecnumwidth}{2.2em}% Widen number box for chapter-level sections
 \setlength{\cftsubsecindent}{0pt}
+\setlength{\cftsubsecnumwidth}{2.8em}% Widen for two-digit section numbers such as 6.10
 \setlength{\cftsubsubsecindent}{14pt}
+\setlength{\cftsubsubsecnumwidth}{3.6em}% Widen for three-digit numbers such as 7.10.3
 \renewcommand{\tocloftpagestyle}{fancy}
 \setlength{\cftfigindent}{0pt}  % remove indentation from figures in lof
 \setlength{\cftafterloftitleskip}{400pt}
@@ -295,8 +298,8 @@
 
     \newpage
     \setstretch{1.5}
-    \section*{Appendix (if applicable)}
-    \addcontentsline{toc}{section}{Appendix (if applicable)}
+    \section*{Appendix}
+    \addcontentsline{toc}{section}{Appendix}
         \input{appendix/appendix.tex}
 
     \newpage

@@ -1,8 +1,3 @@
-\appendix
-
-\section*{Appendix}
-\addcontentsline{toc}{section}{Appendix}
-
 \subsection*{A. Documentation of Permitted AI Tools}
 
 In accordance with the list of permitted aids dated 16.01.2026, 08:15 Uhr, the following AI-supported tools were used during the preparation of this thesis. The table below documents the tool, the purpose of use, and the prompts or outputs that were generated. Only the tools explicitly named in the permitted-aids list are recorded here.
@@ -13,7 +8,7 @@ In accordance with the list of permitted aids dated 16.01.2026, 08:15 Uhr, the f
 \rowcolor{black}
 \textbf{\color{white} Tool} & \textbf{\color{white} Purpose of use} & \textbf{\color{white} Prompts / outputs} \\
 \hline
-ChatAI University Duisburg-Essen & Structuring and wording support for thesis sections & {\small Representative prompts and generated answers: \par \vspace{0.2cm} \textbf{1. Feature extraction:} ``how can i extract HRV features from ECG for a binary classification task?'' \newline Answer: recommended the \texttt{heartpy} library; listed time-domain (RMSSD, SDNN, pNN50), frequency-domain (VLF/LF/HF), and non-linear HRV features; advised subject-specific normalization. \par \vspace{0.2cm} \textbf{2. Classifier choice:} ``which classifier is good for biosignal classification?'' \newline Answer: compared Random Forest, SVM, XGBoost, and CNN/LSTM; recommended tree-based models for tabular HRV features with LOSO validation. \par \vspace{0.2cm} \textbf{3. Validation strategy:} ``i have BIRAFFE2 dataset with 102 subject... what is best validation strategy?'' \newline Answer: recommended leave-one-subject-out (LOSO) or grouped 10-fold cross-validation, nested CV for hyperparameter tuning, and reporting pooled AUC plus per-subject AUC distribution.} \\
+ChatAI University Duisburg-Essen & Structuring and wording support for thesis sections & {\small Representative prompts and generated answers: \par \vspace{0.2cm} \textbf{1. Feature extraction:} ``how can i extract HRV features from ECG for a binary classification task?'' \newline Answer: recommended the \texttt{heartpy} library; listed time-domain (RMSSD, SDNN, pNN50), frequency-domain (VLF/LF/HF), and non-linear HRV features; advised subject-specific normalization. \par \vspace{0.2cm} \textbf{2. Classifier choice:} ``which classifier is good for biosignal classification?'' \newline Answer: compared Random Forest, SVM, XGBoost, and CNN/LSTM; recommended tree-based models for tabular HRV features with LOSO validation. \par \vspace{0.2cm} \textbf{3. Validation strategy:} ``i have BIRAFFE2 dataset with 103 subject... what is best validation strategy?'' \newline Answer: recommended leave-one-subject-out (LOSO) or grouped 10-fold cross-validation, nested CV for hyperparameter tuning, and reporting pooled AUC plus per-subject AUC distribution.} \\
 \hline
 DeepL Write and Translate & Grammar and style checking of English text passages & No chat history was retained. The tool was used to review English phrasing and accept spelling, grammar, and style suggestions. \\
 \hline
@@ -246,7 +241,7 @@ The following semi-structured interview guide was used during the Phase~1 requir
 
 \subsubsection*{C.2 Phase 3 --- Dashboard Co-Design Interviews}
 
-The post-game dashboard was co-designed with competitive \textit{League of Legends} players through a series of online co-design interviews. This section documents the procedure, the collaborative tool, the creative methods, and the analysis plan.
+The post-game dashboard will be co-designed with competitive \textit{League of Legends} players through a series of online co-design interviews. This section documents the planned procedure, the collaborative tool, the creative methods, and the analysis plan.
 
 \paragraph{Tool: Microsoft Whiteboard.}
 The interviews used \textit{Microsoft Whiteboard} as the collaborative canvas. It was chosen because it is free with a Microsoft/university account, supports shareable links (participants can join via a link without creating an account), allows real-time collaboration during the video call, and provides sticky notes, freehand drawing, shapes, and images. Data remain within the university's Microsoft infrastructure, which simplifies data protection. If Microsoft Whiteboard is not technically feasible, the planned alternatives are Miro, FigJam, or Excalidraw.
@@ -275,7 +270,7 @@ We planned 2--3 co-design interviews with competitive LoL players, ideally Diamo
     \item Save the updated whiteboard state as the starting point for the next interview (if applicable).
 \end{itemize}
 
-After the final interview, the resulting whiteboard represents the empirically grounded dashboard design.
+After the final interview, the resulting whiteboard will represent the empirically grounded dashboard design.
 
 \paragraph{Creative brainstorming methods.}
 The following methods were used directly on the whiteboard to make the sessions productive:
@@ -301,10 +296,10 @@ The following methods were used directly on the whiteboard to make the sessions 
 The exact times are flexible: if a participant generates many ideas early, more time can be spent on refinement; if they need more warm-up, the creative exercises can be shortened.
 
 \paragraph{After the interviews.}
-The final whiteboard is exported as PDF/image for the thesis appendix. Audio/video recordings are transcribed, and the transcripts and visual changes are analysed thematically. The whiteboard design is then translated into concrete dashboard mock-ups and implementation decisions, which are reported in Chapter~\ref{chap:design}, Section~\ref{subsec:dashboard_coding} and Chapter~\ref{chap:evaluation}, Section~\ref{subsec:dashboard_eval}.
+The final whiteboard is exported as PDF/image for the thesis appendix. Audio/video recordings are transcribed, and the transcripts and visual changes are analysed thematically. The whiteboard design will then be translated into concrete dashboard mock-ups and implementation decisions, which will be reported in Chapter~\ref{chap:design}, Section~\ref{subsec:dashboard_coding} and Chapter~\ref{chap:evaluation}, Section~\ref{subsec:dashboard_eval}.
 
 \paragraph{Placement in the thesis.}
-The co-design interviews complement the Phase 1 requirements interviews. Phase 1 answers the question ``what should the system do?'' and produced requirements AF-01 to AF-10. Phase 3 answers ``how should the post-game dashboard look and which information should be prioritised?'' The dashboard layout reported in Chapter~\ref{chap:design} was therefore developed empirically with the target users rather than imposed by the researcher.
+The co-design interviews complement the Phase 1 requirements interviews. Phase 1 answers the question ``what should the system do?'' and produced requirements AF-01 to AF-10. Phase 3 answers ``how should the post-game dashboard look and which information should be prioritised?'' The dashboard layout to be reported in Chapter~\ref{chap:design} will therefore be developed empirically with the target users rather than imposed by the researcher.
 
 \subsection*{D. Exported Model List and Hyperparameters}
 
